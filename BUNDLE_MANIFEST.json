@@ -1,8 +1,15 @@
 {
  "builder_sha256": "ef6076b68e05b2f8213d822250f9f1ef0eae3dbc455a1b812104e6a82d70bb62",
  "claim": "a(6) = 872",
- "file_count": 126,
+ "file_count": 127,
  "files": [
+  {
+   "bytes": 44,
+   "mode": "0644",
+   "path": ".gitignore",
+   "role": "other",
+   "sha256": "9aac107911b3e704e7e511ceb6b14f1e481750b81cf887f4e853df586754018a"
+  },
   {
    "bytes": 1836,
    "mode": "0700",
@@ -888,5 +895,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 1875202
+ "total_bytes": 1875246
 }
