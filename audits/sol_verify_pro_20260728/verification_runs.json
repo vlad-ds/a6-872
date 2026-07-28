@@ -1,0 +1,145 @@
+{
+  "audit_date": "2026-07-28",
+  "runs": [
+    {
+      "command": "python3 independent_claim12_ports.py",
+      "exit_code": 0,
+      "result": {
+        "states": 720,
+        "virtual_input_candidates_per_state": 6,
+        "class_disjoint_candidates_per_state": 1,
+        "class_disjoint_ordered_pairs": 720,
+        "q_orbits": 180,
+        "q_orbit_size": 4,
+        "failures": 0,
+        "verdict": "HOLDS"
+      }
+    },
+    {
+      "command": "python3.12 check_proper_incidence_cycles.py",
+      "exit_code": 0,
+      "result": {
+        "anchored_full_tree_counts_1_to_3_loops": [
+          1,
+          15,
+          260
+        ],
+        "proper_cycle_lengths": [
+          5,
+          10,
+          15
+        ],
+        "failures": 0,
+        "verdict": "HOLDS"
+      }
+    },
+    {
+      "command": "python3 check_pro_reset_ports.py",
+      "cwd": "../sol_gaps_task_a_20260728",
+      "exit_code": 0,
+      "result": {
+        "ordered_cut_state_pairs": 518400,
+        "exact_weight_3_pairs": 4320,
+        "exact_weight_3_class_disjoint_pairs": 720,
+        "same_q_orbit": 720,
+        "exactly_q_of_source": 720,
+        "counterexamples": 0,
+        "verdict": "HOLDS"
+      }
+    },
+    {
+      "command": "python3 verify_pro_reset.py",
+      "cwd": "../../pro/theorems/pro_reset_release",
+      "exit_code": 0,
+      "result": {
+        "q_orbits": 180,
+        "skip_cycle_cases": 720,
+        "full_port_exact_weight3_cases": 720,
+        "ribbon_tree_embeddings_checked": 3258,
+        "abstract_component_words_checked": 2785,
+        "abstract_eta_decompositions_checked": 8355,
+        "all_passed": true
+      }
+    },
+    {
+      "command": "python3 src/verify_pro_l3.py",
+      "cwd": "../../../a6-872-proof/a6_872_proof_package",
+      "exit_code": 0,
+      "result": {
+        "h_orbits_checked": 720,
+        "transfer_pairs_checked": 3600,
+        "cycle_subsets_checked": 31,
+        "failures": 0
+      }
+    },
+    {
+      "command": "python3 src/port_theorem.py",
+      "cwd": "../../../a6-872-proof/a6_872_proof_package",
+      "exit_code": 0,
+      "result": {
+        "q_states_checked": 720,
+        "skip_cases_checked": 720,
+        "oriented_triples_checked": 120,
+        "p3_profile_states_checked": 720,
+        "p3_profile": [
+          3,
+          3,
+          5,
+          5,
+          5,
+          5
+        ],
+        "failures": 0
+      }
+    },
+    {
+      "command": "python3 src/verify_f2_proof.py",
+      "cwd": "../../../a6-872-proof/a6_872_proof_package",
+      "exit_code": 0,
+      "result": {
+        "full_macro_run_cap_histogram": {
+          "4": 720
+        },
+        "p3_profile_states_checked": 720,
+        "p3_profile": [
+          3,
+          3,
+          5,
+          5,
+          5,
+          5
+        ],
+        "reported_unverified_branch": "(1,0,j=1) in the paper copy; current ledger records a later analytic closure"
+      }
+    },
+    {
+      "command": "python3 p6_arithmetic.py",
+      "exit_code": 0,
+      "result": {
+        "weighted_component_words_checked": 13009,
+        "eight_cells_checked": 8,
+        "failures": 0,
+        "beta_independent": true
+      }
+    },
+    {
+      "command": "python3 sanity_p6_objects.py",
+      "exit_code": 0,
+      "result": {
+        "real_n6_objects_checked": 7,
+        "objects": [
+          "Houston-872",
+          "campaign-873",
+          "corpus-e0_l5",
+          "corpus-e1_l4",
+          "corpus-e2_l3",
+          "corpus-872-1",
+          "corpus-872-2"
+        ],
+        "failures": 0,
+        "nonzero_eta_int_objects": 0,
+        "nonzero_eta_rev_objects": 0
+      }
+    }
+  ]
+}

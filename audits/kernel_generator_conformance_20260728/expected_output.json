@@ -1,0 +1,10 @@
+{
+  "broken_r_ge_2_total_missed": 3456,
+  "independent_only_count": 0,
+  "production_only_count": 0,
+  "receipt_sha256": "c1db01737887ec08860f4743ee546dcc0175ff80cea54197ef9cf7cb5ccb90fd",
+  "status": "PASS",
+  "strata": 423,
+  "symmetric_difference_count": 0,
+  "work_assignments": 10219660
+}

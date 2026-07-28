@@ -1,0 +1,1156 @@
+[
+ {
+  "id": "conflict:l2-orbit-count",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "RESOLVED: 31 and 32 count orbits of two DIFFERENT S_6 actions",
+  "note": "Both are automorphisms of the incidence design, but they are inequivalent permutation representations. Action 1 = original SYMBOL relabeling, transported through the isomorphism ('twisted'), arc stabilizer C_6 -> 32 orbits. Action 2 = natural K_6 VERTEX relabeling, arc stabilizer S_3 -> 31 orbits. C_6 is not isomorphic to S_3 so they cannot be conjugate. USE 32 FOR ANY ROUTE SEARCH: only symbol relabeling is certified to preserve the physical dynamics, and we verified Pro's definitive test here -- g(shift p) = shift(g p), g(tau2 p) = tau2(g p) and wt(g p, g q) = wt(p,q), all with ZERO failures. Quotienting by the 31 natural orbits would merge configurations that need not be equivalent under ports, shift, tau2 or chronology. Both threads were right. THREE-WAY now: Sol#3 independently reaches the same conclusion -- both counts correct for different actions, and physical relabelling requires the 32-orbit twisted action.",
+  "checker": [
+   "@PY",
+   "src/verify_action.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "corpus:874-e1l6",
+  "kind": "lemma",
+  "tier": "receipts",
+  "receipts": "sol3/SOL3_5_REPORT.md",
+  "statement": "42,288 exact-simple length-874 (e,l)=(1,6) words; 11.4e9 relocations found nothing <= 872",
+  "note": "Sol#3 tested 11,421,056,160 relocations. NONE reached length 872 or below -- a large but LOCAL negative, consistent with a(6)=872 and proving nothing. It did produce 42,288 distinct exact-simple 874-words at (e,l)=(1,6) (delta=7), verified on two machines. That is a NEW stratum: our census held only 872 at (0,5),(1,4),(2,3), so this partially fills the corpus gap between the near-optimal census and the ~925 probes. The three unpopulated 872 strata (3,2),(4,1),(5,0) remain unpopulated."
+ },
+ {
+  "id": "defect:components-block-parser",
+  "kind": "lemma",
+  "tier": "receipts",
+  "statement": "CONFIRMED DEFECT: components.Path merges same-component blocks across weight-3 junctions",
+  "note": "Found by the adversarial audit. src/components.py's block parser merges two blocks of the SAME component across a weight-3 junction instead of keeping them separate, corrupting B, J_int, j and x on any object where a component is split. A minimal reproduction is at audits/redteam_1/reproduce_components_internal_splice.py. *** WHY NO CELL MOVES: the dependent cell releases do not use this parser -- they carry their own block logic -- and all of them replay successfully. But this parser IS what we use for ad-hoc structural reads of witnesses, and B/j/x are exactly the coordinates the campaign reasons in. Treat any number this parser produced for a SPLIT-component object as suspect until re-derived. The audit explicitly declined to sign 'the claimed parser fix'. *** Note the counterexample to thm:872-saturated was read with this parser, but its profile (0,5,23) Delta=2 has beta=0 and the refutation turns on Delta and kappa, which the audit cross-checked independently.",
+  "deps": [],
+  "checker": [
+   "@PY",
+   "audits/redteam_1/reproduce_components_internal_splice.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "defect:confinement-cells-l0-default",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "CONFIRMED DEFECT, ours: src/profile_table.py's confinement_cells drops l=0 by default and we quoted the dropped figure",
+  "note": "Found by pro3 while auditing a census scope we had handed it. confinement_cells(delta) takes drop_l0=True by default -- documented in its own docstring as 'l = 0 is dropped by default: it is dead unconditionally by the reset theorem' -- so confinement_cells(5) returns 190 while confinement_cells(5, drop_l0=False) returns 196. WE QUOTED THE DEFAULT AS IF IT WERE THE FULL UNIVERSE: we told pro3 the delta=5 census runs '190 -> 15 -> 5'. The correct chain over the whole universe is '196 -> 21 -> 6 -> 5'. *** BLAST RADIUS AT delta <= 4: NONE. The l=0 stratum there is carried explicitly as cellclass:l0, 12 cells, dead by the reset theorem and a 789,180,586-node exhaustion, so no cell was silently dropped from any rung. The damage was confined to a scope statement in a brief. *** THE GENERAL LESSON, and it is the same one as thm:872-saturated and wip:l3-s3-reduction: a true statement written into a tool as a DEFAULT becomes an invisible premise the moment someone quotes the tool's output without the premise. A silently narrowed universe is the unsound direction for a completeness claim. Any future census scope must state drop_l0 explicitly.",
+  "deps": [],
+  "checker": [
+   "@PY",
+   "src/verify_confinement_l0_default.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "defect:d4-l3-highs-unsound",
+  "kind": "lemma",
+  "tier": "receipts",
+  "statement": "CONFIRMED UNSOUND CERTIFICATE: cellclass:d4-l3-highs omits 1,840 one-hole port tuples",
+  "note": "Found by the adversarial audit. The d_A=1 'relaxation' in cellclass:d4-l3-highs enumerates only PROPER two-block ports and omits 1,840 tuples from the exact one-hole catalogue, including a concrete beta-zero deficiency-one tree whose improper skip is locally first-occurrence-compatible. The certificate is unsound as written. *** NO CELL REOPENS: all three affected base cells are redundantly killed by later independent theorems -- s=12 and s=13 by the universal two-/three-hole theorem, s=14 by the one-hole maximal-split theorem. So a certificate owner and a proof-DAG edge die, not a verdict. The row should be re-attributed to those theorems rather than repaired. *** This is the same failure mode as the campaign's other inherited-catalogue defects: a proper-only enumeration standing in for a relaxation that must include improper transitions.",
+  "deps": [],
+  "receipts": "audits/redteam_1/REPORT.md"
+ },
+ {
+  "id": "defect:s3-kernel-join-scope",
+  "kind": "lemma",
+  "tier": "receipts",
+  "statement": "CONFIRMED DEFECT: certify_solb11_s3_r4_d4_kernel_join.py is invalid at x=0 -- it invents a cyclic C2-W4-C0 seam on an open all-W3 route",
+  "note": "Found by the round-2 adversarial audit. solb/certify_solb11_s3_r4_d4_kernel_join.py treats the route as if it closed into a cycle, manufacturing a C2-W4-C0 seam. At x=0 every block boundary has weight exactly THREE (thm:defect-coordinates), and the route is open, so that seam does not exist. *** BLAST RADIUS ZERO: the final archive does not use this script, and cellclass:d4-l3s3 rests on l3_s3_final_release, which the same audit attacked and signed. So a helper dies, not a verdict. *** RELATED, AND STILL OPEN: the separate Hall shard proof verifies after independently checked normalization, but only for root16/profile-e3/r4-d4, and no finalized receipt exists. That is narrower than its filename suggests and should not be cited as general. *** This is the second defect of the campaign in which a CYCLIC assumption leaked into an OPEN-route argument; compare the withdrawn improper-transition inference, where the mistake ran the other way -- assuming a split ribbon cycle must yield two interval macros.",
+  "deps": [
+   "finding:redteam-r2",
+   "thm:defect-coordinates"
+  ],
+  "receipts": "audits/redteam_2/s3_kernel_join_scope_defect.md"
+ },
+ {
+  "id": "finding:full-tree-transfer",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "receipts": "runs/sol3_3/full_tree_transfer_exceptions.json",
+  "statement": "'full tree => transfer in <P>' is FALSE as written; needs a one-B-block qualifier",
+  "note": "Pro's section-6 census assertion, which we relayed in SEND_TO_SOL3_3. Seven independently confirmed counterexamples. Scope matters: the 3 n=6 flags have TWO chronological visits and are P-family per visit, but the 4 n=5 flags have ONE visit and are still outside <P>, so revisit bookkeeping cannot explain them. ALL SEVEN are fragmented into THREE B-blocks -- the failure is specifically about MULTI-BLOCK full trees. The qualified one-B-block form has 0/42,941 failures, so lemma:pro-L3 (a ONE-block component) is untouched. Surviving correct statement: for a full beta_H=0 component the multiset of physical B-block exits equals the multiset of tau2^{-1}(B-block entries), and every boundary cut pairing and cycle closure is P^0. CONSEQUENCE FOR ENGINES: a colored engine must NOT assume component-global transfer lies in <P> for multi-block components -- which is exactly the j>=1 regime of all 50 open cells."
+ },
+ {
+  "id": "finding:gamma-girth",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "checker": [
+   "@PY",
+   "src/outer_k6.py"
+  ],
+  "statement": "Gamma has girth 3, not 5 -- the l=1 theorem is right for a different reason",
+  "note": "CORRECTION to the proposal. Gamma contains 40 directed 3-cycles and 90 directed 4-cycles. The l=1 conclusion survives anyway: a mass-5 nonnegative circulation decomposes into simple directed cycles of length >= 3, and 5 admits no such partition except (5), so q IS a single directed 5-cycle. But the reasoning does NOT extend upward: mass 10 admits FIVE partitions (3+3+4, 3+7, 4+6, 5+5, 10) and mass 15 admits 17, so the l=2 and l=3 classifications cannot rest on a girth argument and must be carried by the enumeration plus the parity/code conditions -- exactly the counts the proposal itself says to reproduce before promotion.",
+  "checker_needs": "core"
+ },
+ {
+  "id": "finding:l3-beta1-closed",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "every beta=1 branch of the (1,3) j=1 x=0 column is exact canonical UNSAT; the frontier is 14 beta=0 shape families",
+  "note": "Sol-B's round-8 audit, done instead of resuming SAT, and it is stronger than the bridge we proposed. WE ASKED it to re-derive our seven-row branch table before trusting it; it rebuilt the table independently and CONFIRMED IT, then went past it. THE BRANCH TABLE (v=27, Delta=15-s, kappa=27-s+beta, B=28-s, B-kappa=1-beta, sum_H (v_H-1)=s-beta, exposed budget Q=Delta+5(B-kappa)): every branch has M(Q) < B, shortfalls 2/2/7/1/6/2/7 down the seven rows. At beta=1, B-kappa=0 so every component is one-block and the unique rank-one cyclic component is the only possible non-macro. *** ALL BETA=1 IS NOW CLOSED. Exact two-slot capacity first forces the cyclic component FULL; enumerating every labelled full connected rank-one kernel with 2 <= r <= s gives 360 (r=2), 8,160 (r=3), 158,400 (r=4) = 166,920 kernels and ZERO metric one-path covers. Owner and independently-written replay both return COMPLETE_EXACT_NEGATIVE / UNSAT_BETA1 with scope exactly e1_l3_s2_j1, e1_l3_s3_j1, e1_l3_s4_j1. This is stronger than the pro1 bridge we suggested, which would have covered only two-loop cyclic components; Sol-B covers two, three and four loops. Both proper and improper weight-2 moves retained, starts and exits unrestricted. *** CROSS-THREAD BRIDGE, and it is a good one: Sol-B re-ran pro1's generator against its OWN independently implemented metric path-cover primitive, after first checking the two threads agree on all 120 class IDs, 144 loop IDs and 720 incidence-to-generator mappings -- exactly the coordinate hazard that burned us on the homology work. It then derived pro1's rooted counts from its own labelled counts via L_d = 360*C(6,d) and R_d = L_d(10-d)/720, giving 5,27,60,70,45,15,2 -- pro1's numbers EXACTLY, from a different normalization. VERIFIED HERE: 360+8,160+158,400 = 166,920; the L_d/R_d derivation reproduces pro1's rooted counts exactly; and our own general_kernel_generator returns 360 labelled two-loop rank-one kernels at deficiency 0, matching Sol-B. *** PROVENANCE CAVEAT IT RAISED ITSELF, and correctly: pro1's release contains no frozen beta=1 receipt -- kernel_catalog_s2.catalogue() is hard-coded to target_beta=0 -- so the pro1 replay bypasses the release and calls GeneratorSpec directly. Sol-B therefore treats pro1 as CORROBORATION and uses its own owner/independent receipts as the campaign-grade negative. That is the right call and we have recorded it that way. *** WHAT REMAINS: no cell closes, because every cell still has a beta=0 family. The live frontier is 14 ABSTRACT SHAPE FAMILIES -- 1, 2, 4, 7 at s=1,2,3,4 -- in each of which the unique split component must be MULTI-LOOP (a singleton split makes every component an interval macro, killed by M(Q) < B). OPERATIONAL: do not run further beta=1 SAT; existing beta=0 proofs are proofs of supersets and remain valid; but the s=2 and s=4 partition axes DO NOT RECORD WHICH COMPONENT OWNS THE SPLIT, so their manifest keys alone cannot certify whole-cell emptiness and need recomposition under the multi-loop constraint before more SAT. The s=1 pair-split plan already models its sole surviving shape exactly. Preserved: 456/480 local s=2 cells, 108/120 refined s=3 cells, 84/7,492 representatives in the relevant s=4 shard. No SAT launched, all eight raw DRAT files intact. *** ROUND 9 RECOMPOSITION RESULT: the forced multi-loop-owner theorem closes ZERO of the 13 beta=0 shape families through the existing manifests (0/13). The completed work is valid and now has an exact shape-level reading -- s=2's 456/480 fine proof cells all lie inside the A3+24S slice, s=3's 108/120 inside A4+23S, and s=4's 84/7,492 representatives split as 576 overlap subshards of type A5 plus 262 disjoint subshards covered for both split owners A4+T2 and A2+T4. But the completed keys are NOT partitioned by d_A: some fix an owner allocation and hence a value, others leave it free, so each UNSAT applies to every d_A its exact key represents while the manifests lack the accounting to certify a complete allowed deficiency stratum. That is the gap between 'proofs of supersets, still valid' and 'a family is closed'.",
+  "deps": [
+   "table:M",
+   "thm:confinement",
+   "gap:beta-le-s-minus-1",
+   "lemma:H2-prime"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd solb && @PY audit_solb8_branch_reduction.py >/dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:l3-properness-false",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "ANSWERED, NEGATIVELY: properness does NOT hold at l=3; the l=1 argument has no analogue",
+  "note": "We asked pro2 whether its l=1 properness theorem extends to l=3, since that would make the whole a(6)=872 result metric/all-object rather than canonical. THE ANSWER IS NO, on two independent grounds. (1) THE OUTER CENSUS PERMITS IT. At l=1 the entered-loop multiplicity excess is a mass-five circulation, Gamma has no cycles of length one or two, so every mass-five circulation is a single directed 5-cycle, forcing d(C) in {0,1} and k_C <= mu(C) <= 2 -- against the three selected generators in one rotation class an improper transition needs. At l=3 the circulation has mass 15 and realizable orbits ATTAIN d(C) = 2, hence mu(C) = 3, which is exactly the three entered-loop owners required. The bound fails, and it fails on realizable orbits from our own table:mass15, not on a hypothetical. (2) LOCAL IMPROPER RECORDS GENUINELY EXIST. pro1's complete one-hole two-block catalogue has skip-using two-path covers at 3, 4 and 5 loops: 40, 1,640 and 44,080. That does not prove one embeds in a complete l=3 candidate, but it does prove properness cannot follow from the multiplicity vector alone. Any global theorem would have to couple the circulation, the selected-incidence overlay AND component routing. *** CONSEQUENCE: the remaining (1,3) cells close as CANONICAL kills, which is all the rung needs via scope:canonical-suffices. pro2's replacement strategy is better than the theorem we asked for: LOCALIZE every possible improper transition to the unique j=1 anomaly, then eliminate that anomaly with the complete metric catalogue. In a j=1 cell all exceptional dynamics can be concentrated into one small component. That is targeted, tractable, and exactly aligned with the cells that remain.",
+  "deps": [
+   "table:M",
+   "thm:confinement",
+   "lemma:pro-L3"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_l3_s3_reduction.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "finding:m-gamma-exception-s6",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the M(Gamma) < B step is UNAVAILABLE at (1,3) s=6, where M(14) = 22 = B exactly; no cell reopens",
+  "note": "Found by the paper rewrite while checking a theorem statement we had been carrying in general form. The (1,3) column has B = 28 - s and Gamma = 20 - s, and the first step of the multi-loop argument is 'if every block were an interval macro the B blocks would form one exact chain of budget Gamma, against M(Gamma) < B'. THAT INEQUALITY IS STRICT AT EVERY s IN 1..14 EXCEPT s = 6, where Gamma = 14, M(14) = 22, and B = 22 -- EQUAL, not less. So at s = 6 the step gives nothing and |L_A| >= 2 is NOT available from it. Verified here against table:M. *** NO CELL REOPENS. cellclass:d4-l3-s6-j1 was closed by Sol-B's exact residual exhaustion (8,590 physical = 3,488 R0/R1 conflicts + 5,102 residuals, 4,100 exact kernels, 59,560 metric path covers, 488 fixed-start covers, ZERO four-port completions), which never used this step. What was wrong is a THEOREM STATEMENT, not a verdict. *** WHY IT MATTERS ANYWAY: g = 14 is the same budget unit that keeps (0,4) alive, and M has a plateau there -- M(14) = M(15) = M(16) = 22. A general claim of the form 'M(Gamma) < B throughout the column' is false, and any future reuse of that step must check the value rather than assume strictness. This is exactly why the M table had to be computed rather than bounded.",
+  "deps": [
+   "table:M"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_l3_s3.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "finding:no-phase-transport",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "an anomalous block induces NO map on Q-orbits -- the phase filter is dead",
+  "note": "Answers our Ask A with a hard NO. A transfer T induces a well-defined map on Q-orbits iff T normalizes <Q>. Verified here: |<Q>| = 4 and |N_{S6}(<Q>)| = 16 (= S_2 x D_8, since Q is a 4-cycle on positions 3456 fixing 1,2), and NO nontrivial P^q lies in it because P is a 5-cycle on positions 2..6. Explicit failure: z=123456 and Qz=124563 share a Q-orbit but P^2 z = 156234 and P^2 Qz = 163245 do not. Of the 25 exceptional E_(a,b) maps only E_(3,3) normalizes <Q>. CONSEQUENCE: the proposed collapse kappa <= 4*Delta + 4 + j cannot be justified by phase propagation, and the 23-cell filter built on it is abandoned. What survives is only the exact break state z, the physical exit u = Tz, and the shared colored component context.",
+  "checker": [
+   "@PY",
+   "src/verify_phase_transport.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "finding:portfolio-convolution-pass",
+  "kind": "lemma",
+  "tier": "receipts",
+  "statement": "PASS: the j>=2 engines compute a LAZY convolution, not an independent composition. No cells reopen.",
+  "note": "The rank-1 risk from the round-2 adversarial audit, now audited at source level and cleared. THE QUESTION: at q >= 2 more than one component is split, and their port states and masks must be convolved before the clean complement is applied; independent composition would be a silently narrowed universe and would reopen the (2,2) and (3,1) cells. THE VERDICT: the local catalogues are generated independently but combined LAZILY INTO ONE JOINT ROUTE STATE. The route evolves as H, clean_0, clean_1, K-transported-to-its-actual-first-start, clean_2..4, and only then calls finish(global_union), which requires all 120 classes and the target entered-loop count. THERE IS NO finish(H + clean_for_H) AND NO finish(K + clean_for_K). At K's first chronological occurrence the code computes the unique symbol transporter from the normalized first start to the actual one and applies it to ALL of K's ports and its complete mask. So the search is the Cartesian product after physical transport -- convolution, computed in a different order. *** NONE OF THE SEVEN UNSAFE PATTERNS WAS FOUND: no component is required to be separately completable, none is tested against its own class complement rather than the union, and there is no independent Q-normalization losing relative phase. Component-local rejections are either exact disjointness on a known complete mask, or permissive omission-budget necessities that include the other component and the accumulated clean mask. Shared-deficiency branches use an explicitly JOINT forest routine that picks both roots simultaneously and terminates only at a global 120-class count. *** AND SEVERAL BRANCHES NEVER REACH COMPLETION AT ALL: in (2,2) s=2 j=2 every two-colour job returns visible=0, so no candidate survives the joint port equations far enough to invoke hidden-loop completion, and the result cannot depend on a completion routine being right. *** VERIFIED HERE (src/verify_portfolio_shuffles.py), because a wrong shuffle count is the exact shape of the defect we hunt: q=2 has 6 labelled words, the H<->K exchange is FREE (zero fixed words), giving the 3 production classes HHKK/HKHK/HKKH; profile (2+1) has 5!/(3!2!) = 10 words for each of T^3S^2 and T^2S^3; and THE 45-VERSUS-90. Production uses 45 patterns where the raw labelled count is 90, and halving a universe is normally the signature of the defect -- but here the two singleton components are structurally identical and named by FIRST CHRONOLOGICAL OCCURRENCE, the S<->K exchange has ZERO fixed words (a fixed word would need its S positions to equal its disjoint K positions), so the 90 fall into 45 free orbits and 'first S before first K' picks EXACTLY ONE representative from each. Checked orbit by orbit. The 33 deficiency triples and 33 x 45 = 1,485 jobs also reproduce, and the quotient stays exact when d_S != d_K because deficiencies attach after the naming. *** OVERLAPPING-MASK TUPLES ARE REJECTED CORRECTLY, not lost: two separate two-block components give q = 2, while the same four blocks in one component give q = 4-1 = 3, so a merged object has a different connected-component decomposition and lives in another branch -- which the j=3 campaign enumerated separately as the four-block and 3+2 forms. *** WHAT THIS DOES NOT DO: it does not upgrade thm:defect-coordinates' companion Q^4 = 1, which remains a SKETCH. The audit establishes only that the finite enumerations did not ADDITIONALLY divide out relative phases. Tier stays at receipts and no cell tier moves until the recommended joint-portfolio key census is added -- an independent regeneration of the pre-clean portfolio set compared by SET EQUALITY, not by an assumed uniform 4^(h-1) fibre count, since exact seam equations can make the number of surviving relative offsets nonuniform.",
+  "deps": [
+   "thm:defect-transfer"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_portfolio_shuffles.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "finding:redteam-r2",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "round-2 adversarial audit: the final cell SURVIVES attack; four of our claims corrected; the ledger validator shown semantically blind",
+  "note": "An independent red team attacked the closed proof. *** THE FINAL ARCHIVE SURVIVED. l3_s3_final_release (cd6123ae...) : all 422 checksums pass; all 705,944 records pass SEMANTIC validation; independent catalogue counts match every sector including the new four-loop d=4 count of 122,372; all 154 load-bearing shards replayed to 2,795 side pairs and zero residuals; a fresh full replay ran all 1,419 jobs in 319.83s with zero residuals; and a SEPARATE CLEAN-ROOM ENGINE returned zero for the hardest sector. It hunted specifically for this campaign's known failure modes -- hidden proper-only restriction, forced nonempty region, missing forest shape, W4 seam, unsafe normalization -- and found NONE. It confirms the envelope is all 15 combinations. *** ITS VERDICT: it signs the final canonical cell closure but NOT a referee-grade global a(6)=872 certificate. *** FOUR CORRECTIONS TO US, all accepted. (1) cellclass:d4-l3s1-metric's ALL-OBJECT label is withdrawn: the canonical zero is signed, but the repeated-component reduction invokes the skip-free one-block lemma whose safe form is H2-prime, canonical-only. Nothing moves -- scope:canonical-suffices already bridges it. (2) OUR 'THE CELL IS SIGNED' on (3,1) s=2 j=3 was too strong: beta=1 is signed, but the beta=0 h=3 J_good=1 kill is a claimed 182,460-overlay sweep with no archived source, receipt or second replay. No mathematical gap; an evidence gap. (3) Stale prose in wip:l3-s3-reduction said |L_A| <= 3; the correct bound is FOUR and the archive covers it. (4) A THIRD FALSE COUNTER: published T2_d5 = 96 is really 92 two-loop records plus the four one-loop S2_d0 records; both the original and v2 archives retain it. We reproduced this from arithmetic alone -- the archive's own T2_records total of 1,060 forces 968 + 92, not 968 + 96. The downstream search used the 96-record SUPERSET, so its zero survives. Joins the s4 loader and s5 double-count as published counters that are wrong while their zeros hold. *** THE MOST IMPORTANT FINDING IS ABOUT OUR OWN TOOLING: src/ledger.py's validator ACCEPTED FOUR SEMANTICALLY DESTRUCTIVE MUTATIONS -- marking a counted cellclass OPEN, redistributing cell counts between rows, RETAGGING EVERY CANONICAL-ONLY KILL AS ALL-OBJECT, and DELETING scope:canonical-suffices FROM rung:871'S DEPENDENCIES. All four returned '0 problems'. The validator checked schema, dependency existence and scalar totals -- not partition meaning and not the induction. *** FIXED, PARTLY: validate now rejects (a) any rung whose closure contains an OPEN cell class at the level it claims to close, and (b) any rung resting on canonical-only kills without scope:canonical-suffices in its closure. Both mutations now fail. The other two CANNOT be caught from the ledger alone: count redistribution is caught at delta=4 by src/verify_d4_priced.py's ownership map but not at lower levels, and blanket retagging is not structurally detectable at all. Recorded rather than papered over. *** scope:canonical-suffices survives as MATHEMATICS -- the audit signs it, conditional on the prior all-object rung and a semantically complete fixed-level partition.",
+  "deps": [],
+  "checker": [
+   "@PY",
+   "src/verify_redteam_r2.py"
+  ],
+  "receipts": "audits/redteam_2/REPORT.md",
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:release-audit-r10",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "the s1_j2 large generations replayed from source: 209 categories, 2,675 and 749,745 cases, byte-identical",
+  "note": "Sol-B round 10, task C, and it closes by name the largest single item finding:release-audit-r9 had listed as STILL TRUSTED RATHER THAN REPLAYED. Round 9 verified all 15 outer hashes and ran all 13 shipped verifiers, but explicitly recorded that the big generations were checked only through frozen files, headers and ledgers -- 'for s1_j2 alone that is the 2,675 one-colour and 749,745 two-colour case generations'. Round 10 regenerated them. The clean-chain catalogue rebuilds to 209 categories, the one-colour generation to 2,675 cases and the two-colour generation to 749,745, BYTE-IDENTICAL to the shipped artifacts. *** WHY THIS ONE MATTERS MORE THAN ITS SIZE. The (3,1) s=1 j=3 kill was nearly lost to exactly this class of defect: pro1 found its inherited clean-chain catalogue OMITTED 13 VALID CATEGORIES, discarded every provisional zero, and rebuilt the B<=4 universe from first principles (125 categories, 2,141 records). A short catalogue is the campaign's most repeated failure mode -- it appears again in defect:d4-l3-highs-unsound (1,840 omitted one-hole port tuples) and in pro1's own fourth self-catch at (1,3) s=4 (an under-generating deficiency prune). Category counts are the thing to replay, and 209 is now replayed rather than trusted. *** SCOPE: this is s1_j2 only. The cyclic catalogues, the one-component and beta-one searches and the 24.58-billion-orientation matrix in that same archive remain frozen-file trust, as do the corresponding generations in the other fourteen. See finding:residual-replay-r1 for the independent thread that attacked the same debt from the other end and signed 16 of 20 cells.",
+  "deps": [
+   "finding:release-audit-r9"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd solb && @PY replay_solb10_s1_j2_case_generation.py >/dev/null"
+  ],
+  "receipts": "solb/SOLB_10_REPORT.md",
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:release-audit-r9",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "all 15 staged Pro releases audited: no mathematical contradiction, four reproducibility defects",
+  "note": "Sol-B round 9, task C, and it is the single largest reduction of the campaign's replay debt. ALL 15 outer ZIP hashes match incoming/releases/SHA256SUMS.txt; all ZIP member names are traversal-safe; all 13 available verify_release.py programs PASS; the two archives without that entry point were replayed directly. Internal checksum totals across the fifteen: 6,931 entries, ONE mismatch -- the already-known regenerated .pyc in s1_j2. NO MATHEMATICAL RECEIPT OR RELEASE CLAIM WAS CONTRADICTED. *** FOUR REPRODUCIBILITY DEFECTS, none of which changes a zero: (1) the s1_j2 .pyc checksum mismatch, already known. (2) *** s1_j2 CANNOT FINISH MANIFEST-CLEAN, and this one is genuinely new: the unchanged C++ builder regenerates every component file byte-identically, but run_all.py then calls export_all_k2.py which overwrites T2_d0..3 with the same fixed-width records in PYTHON order. Record counters are exactly equal, every multiplicity is one, and every search counter is identical after removing timing -- but the byte hashes differ on all four files. THE RELEASE VERIFIER CHECKS BINARY HEADERS AND MISSES THIS. A byte-reproducibility failure invisible to the shipped checker is exactly the class of defect an outside replay exists to find. (3) six_hole_j1_d1_probe.py:72 writes a hard-coded /mnt/data path, so the unmodified driver completes the expensive full branch AND the d_A=1 computation and then raises FileNotFoundError; a path-only rebind in a disposable copy reproduces every published count and the UNSAT conclusion. (4) pro2's 'portable' delta2_l1 recut is only half portable -- the verifier is portable and passes, but its CHECKSUMS.sha256 is still absolute-path-bound. *** DEEPEST REPLAYS: block_packet_sharp got all 2,880 cut/q cases (see lemma:block-packet), and l2_j1_column got the deepest direct treatment because it ships no verifier and supports three cells -- every advertised scalar reproduced. *** WHAT IS STILL TRUSTED RATHER THAN REPLAYED, per archive, and this is the residual debt: the large generations. For s1_j2 alone that is the 2,675 one-colour and 749,745 two-colour case generations, the cyclic catalogues, the one-component and beta-one searches, and the 24.58-billion-orientation matrix -- all checked only through frozen files, headers or ledgers. The sixteenth release, l3_s1_complete_release.zip, is still absent, as are l3_s2_complete_release_v2 and the re-cut s1_j2 manifest. All eight raw proof_*.drat files preserved.",
+  "deps": [
+   "table:M"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd solb && @PY audit_solb9_recomposition_and_releases.py >/dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:releases-obtained-r1",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the four missing release archives are obtained, hash-bound, and their own verifiers pass",
+  "note": "The four archives finding:residual-replay-r1 named as the reason it would not sign three of its four withheld cells are now in hand. Pulled from the author's library, staged at incoming/releases/, and appended to SHA256SUMS.txt -- which now verifies clean across TWENTY archives. *** ALL FOUR OUTER HASHES MATCH THE PUBLISHED VALUES EXACTLY: l3_s1 49a603a4..., l3_s2_v2 bcd08f01..., s1_j2_x0_v2 (the recut manifest) 68161b17..., l3_s4 281ecff6.... All member names traversal-safe (21 / 59 / 48 / 106 members). *** ALL FOUR SHIPPED VERIFIERS PASS, and their output reproduces every scalar the ledger records: l3_s1 -- 968 kernels, 609,987 kernel/layouts, 84 chain specs, 112,922 raw templates, 63,782 distinct external records, 0 class-complement matches; l3_s2_v2 -- T2 1,060 and U2 30,462 records; s1_j2_x0_v2 -- 58,047 compact records, 60 matrix jobs, 20 viable pairs, one_component_zero; l3_s4 -- 16 branches, layouts [909,438,171,45], L5 catalogues 1,839,000 / 3,245,404 / 3,728,348 / 3,487,814 and five-loop kernels 76,625 / 1,670,256 / 16,861,783 / 104,683,172. Every cell coordinate dict matches ours field for field. *** WHAT THIS IS NOT: an independent replay. Each verify_release.py is the AUTHOR'S code checking the AUTHOR'S frozen logs and binaries. It proves internal consistency and a checksum bound, not that the enumeration is right. The four dependent cell rows therefore move L -> receipts, NOT to V-orch. *** ONE PORTABILITY DEFECT, fifth of its family: l3_s1's l3_s1_search.cpp includes <bits/stdc++.h>, which is libstdc++-only and absent under Apple libc++, so its verifier cannot compile out of the box here. Compare the hardcoded /mnt/data path in six_hole_j1_d1_probe.py and the absolute-path CHECKSUMS in pro2's 'portable' delta2_l1 recut (finding:release-audit-r9). We did NOT patch the release: src/verify_release_archives.py puts a shim header on CPLUS_INCLUDE_PATH so the UNMODIFIED verifier runs. Worth telling the authors -- a release that only builds under libstdc++ is not portable, and portability is the whole point of a release. *** A FIFTH ARCHIVE came with them, superperm_all872_stage1_release.zip (279fca89..., 5.96 MB), pro3's stage 1. It carries PROOF_J0.md, PROOF_L0_J0.md and an n=5 artifact set. No hash was ever published for it, so there is nothing to bind it against; and its j=0 proof is the one invalidated by the thm:872-saturated retraction. Staged but not replayed. *** REMAINING REPLAY DEBT: the fourth withheld cell, (2,2) s=3 j=2, is NOT fixed by this -- its deep searches replay only against frozen state databases whose source tables are absent. That one is a genuine gap, not a missing download.",
+  "deps": [
+   "finding:residual-replay-r1",
+   "finding:release-audit-r9"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_release_archives.py"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:residual-replay-r1",
+  "kind": "lemma",
+  "tier": "receipts",
+  "statement": "16 of 20 cells independently signed; 4 withheld; two published numerical claims false",
+  "note": "The residual replay thread regenerated the large generations rather than re-running shipped verifiers, and returned a signature list. SIGNED, 16 cells: (3,1,4,1,3,0), (2,2,9,1,2,0), (2,2,5,5,1,1), (3,1,1,4,3,0), (3,1,3,2,3,0), (2,2,3,7,1,1), (2,2,2,8,1,1), (2,2,1,9,1,1), (2,2,8,2,2,0), (2,2,7,3,2,0), (2,2,6,4,2,0), (2,2,5,5,2,0), (2,2,4,6,2,0), (2,2,1,9,2,0), (2,2,2,8,2,0), (2,2,4,6,1,1) -- backed by block-packet and hole-obstruction replays, a complete Delta-two replay, an independent L2/J1 engine, and FULL SOURCE EXECUTION of the large (3,1) and (2,2) matrices including all 24,579,993,906 orientations for s2_j2. *** NOT SIGNED, 4 cells, and three of the four are missing archives rather than mathematics: (3,1,2,3,3,0) -- beta-one is an unavailable scratch result; (2,2,3,7,2,0) -- deep searches replay only against frozen state databases whose source tables are absent; (1,3,1,14,1,0) -- L3/S1 archive not downloaded; (1,3,2,13,1,0) -- L3/S2 archive not downloaded. *** TWO PUBLISHED NUMERICAL CLAIMS ARE FALSE, though replacement replays preserve the mathematical zeros: s4's frozen loader parses NONE of its 260 cases, so its systems=0 and pairs=0 counters are invalid -- the corrected replay finds 9,292,356 systems, 438,564 partial pairs and zero complete quads; and s5 DOUBLE-COUNTS retry shards, the correct disjoint aggregate being 711,244,800 orientations rather than the published 711,536,400, with zero residuals. *** Mechanical frozen-artifact audit: 9 archives PASS, 4 NOT CHECKABLE, 2 FAIL; replacement source replays resolve all but the s3 state-generation gap. Final manifest binds 1,246 evidence files and 2,846,301 bytes. Work confined to replay_1/; no archive or tracked file modified. *** THE OPERATIVE SENTENCE: a(6) = 872 is not yet independently checkable, and three of the four gaps close by downloading archives we already know the hashes of.",
+  "deps": [],
+  "receipts": "replay_1/RESIDUAL_REPLAY_REPORT.md"
+ },
+ {
+  "id": "finding:residual-replay-r2-beta1",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the (3,1) s=2 j=3 beta=1 branch is SIGNED -- the unreproducible scratch run is replaced by a fresh source replay",
+  "note": "The residual replay thread's round 2, and it closes one of the two gaps that a download could not fix. finding:residual-replay-r1 withheld this cell because its beta=1 result was an unavailable SCRATCH RUN -- no artifact, no receipt. A fresh source replay now enumerates the COMPLETE fixed-Lambda completion rectangle and isolates every beta=1 identity without omission, so the scratch run is no longer needed at all. *** CENSUS: 8,780 fixed-Lambda covers -> 1,756 quotient cover orbits x 80 completions = 140,480 completion identities, splitting 127,056 at beta=0 (23 components) and 13,424 at beta=1 (24 components). Every completion has 25 entered loops. The ten eight-completion groups per orbit come from one split mask and all eight owner-bit assignments; all 17,560 groups were MECHANICALLY PROVED beta-homogeneous -- ZERO mixed-beta groups -- which is what licenses running only the 1,678 beta-one groups. Their identity sets are pairwise disjoint and their union equals the independently regenerated 13,424-element beta-one set, so the restriction loses nothing. *** VERDICT: 13,424 UNSAT, 0 SAT, 147,055,373 owner reachable states, 130,914,774 successor arcs, ZERO accepting states. TWO closure engines -- the owner's iterative DFS and an independent layered BFS -- agree on the regenerated instance digest, the initial-state digest, every layer digest and count, terminal status, and the full transcript digest. *** TIER V-orch, NOT V-2impl, and the thread argued itself down rather than up: the two implementations SHARE the frozen physical incidence/local-factor primitives, so this is not clean-room agreement. Combined with the beta=0 branches already replayed in replay_1, the whole cell is signed. Verified here: replay_2/beta1_s2_j3/verify_beta1_s2_j3.py returns PASS with aggregate 908f4835fce16784ca99707153b8525563233da36df790acedfcf1e5be3ed1c8.",
+  "deps": [
+   "finding:residual-replay-r1"
+  ],
+  "checker": [
+   "@PY",
+   "replay_2/beta1_s2_j3/verify_beta1_s2_j3.py"
+  ],
+  "receipts": "replay_2/beta1_s2_j3/REPLAY_REPORT.md",
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:s4-nine-sector-refuted",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "REFUTED: M(budget) < B does not force an improper transition; a split full tree supplies the non-macro by itself",
+  "note": "Sol-B round 10, and it caught an error of OURS before it cost a sector search. We had told Sol-B that (1,3) s=4 collapses to nine sectors, by transferring pro2's s=3 chain: M(16)=22<24 forces an improper transition; a full tree is skip-free so the split component A is deficient (d_A >= 1); an improper transition needs local surplus >= 2 so |L_A| >= 3; hence {3,4,5} x {1,2,3}. THE FIRST STEP IS WRONG. M(budget) < B excludes only the configuration in which EVERY block is an interval macro. A full multi-loop tree is genuinely skip-free -- Sol-B verified that lemma holds, on 720 generators with shared-class histogram {2:720} and 720 full-loop four-cycles -- but cutting its proper ribbon cycle into two chronological blocks NEED NOT make either piece an interval macro. THE WITNESS, frozen and reproduced here: loops L6 = (marker 6, pentad class 12345) and L1 = (marker 1, pentad class 23465), sharing the single rotation class 123465, giving 2 loops, 9 classes, 10 incidences, beta=0, deficiency 0, and ZERO selected improper targets. Its proper 10-arc cycle splits into blocks of 6 and 4 arcs (32 and 22 states, 54 physical) whose cut states z1 = 651234 and z2 = 134652 lie in DIFFERENT P-orbits -- z1's orbit is (651234, 645123, 634512, 623451, 612345) and z2 is not in it. So the split alone supplies the non-macro. *** CONSEQUENCE: the unexcluded s=4 envelope is |L_A| in {2,3,4,5} x d_A in {0,1,2,3} = SIXTEEN parameter combinations, not nine, with no existence claim -- the witness is local and is not a global route survivor. The same unsupported implication is in pro2's recorded s=3 six-sector reduction; its beta=1 kill is unaffected but its beta=0 count needs relicensing. Both cells remain open. *** Sol-B did NOT launch a sector run, correctly, because our brief made the step an explicit honest flag and required ambiguous readings to weaken its own result. Re-overlaying the existing 456/108/84 work certifies no complete s=4 deficiency sector under EITHER the 16-combination envelope or the hypothetical nine-sector premise. *** THE LESSON: putting an unlicensed inference in a checker's message text made it pass while asserting something false. src/verify_l3_s3_reduction.py has been corrected -- the condition M(17)<25 was always true, only the claim attached to it was wrong.",
+  "deps": [
+   "table:M",
+   "lemma:pro-L2"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd solb && @PY audit_solb10_s4_nine_sector_claim.py >/dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:sf0-child-multiplicity",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "MEASURED: one SF0 parent refines into 1,049,690,948 fixed-port children",
+  "note": "Sol-C's answer to the one question we asked before any verdict -- how many fixed-port v2 children does a single alive SF0 skeleton refine into -- measured on the first live parent of e3_l1_s4_j2, the SMALLEST live cell at the time. By loop count n = 1..6 (the cap is exactly sum_H |L_H| <= s + j - beta = 6, and the table stops there): kernels 1 / 15 / 260 / 4,500 / 76,625 / 1,238,678, covers-per-kernel 12 / 72 / 182 / 342 / 552 / 812, children 12 / 1,080 / 47,320 / 1,539,000 / 42,297,000 / 1,005,806,536. TOTAL 1,049,690,948, of which 95.8% sits in the n=6 stratum alone. With 53 alive parents that is order 5.6e10 children for the smallest cell. VERIFIED HERE, and this is genuinely two implementations: (a) all arithmetic reproduces -- every kernels x covers product, the total, and the loop cap; (b) their closed form for the cover count, 2*C(5n-1,2), reproduces all six path factors and they validated it the right way round by computing n=1,2,3 directly first; (c) OUR OWN general_kernel_generator reproduces the kernel counts exactly at n=1..4 -- we get 144 / 1,080 / 12,480 / 162,000 labelled connected beta=0 full kernels, and since the 144 marked loops are transitive a kernel with n loops contains a FIXED loop in n/144 of labelled cases, giving 144*1/144=1, 1080*2/144=15, 12480*3/144=260, 162000*4/144=4500, matching 1/15/260/4500 exactly. Their audit's own proof notes are also consistent with our machinery: h(a,b,c,d,e,f)=(b,c,d,e,a,f) is the five-cycle on every full marked loop, and genLoop(y)/genLoop(shift(y)) share exactly two classes on 720/720 states. WHAT IT MEANT AT THE TIME: not a compute problem but a RECEIPT problem -- v2 requires every child produced twice and compared byte-exactly, so a billion-record production-plus-independent replay is not tractable in that format, and Sol-C correctly refused count-only completeness and returned UNKNOWN rather than a fast empty. The architectural diagnosis: the SF0-parent-then-refine decomposition MATERIALIZES BEFORE IT PRUNES, whereas Pro's direct enumerations prune structurally first and never materialize 1e9 objects. *** MOOT FOR CLOSURE: Pro killed all four target cells by direct enumeration while this was being measured, and no x >= 1 cell remains. Recorded because the measurement is sound, was the right question to ask, and the materialize-before-pruning lesson transfers to any future layer built the same way. ***",
+  "deps": [
+   "table:separator-skeletons"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd pro/r0r1/superperm_certificate_pipeline && @PY -c \"from math import comb\nK=[1,15,260,4500,76625,1238678]; F=[12,72,182,342,552,812]; C=[12,1080,47320,1539000,42297000,1005806536]\nassert all(2*comb(5*n-1,2)==F[n-1] for n in range(1,7))\nassert all(K[i]*F[i]==C[i] for i in range(6))\nassert sum(C)==1049690948\nfrom general_kernel_generator import GeneratorSpec, enumerate_kernels\nfor n in range(1,4):\n    s=GeneratorSpec(target_loops=n,target_beta=0,target_delta=0,canonical_root=True); s.validate()\n    lab=sum(1 for _ in enumerate_kernels(s))\n    assert lab*n%144==0 and lab*n//144==K[n-1], (n,lab)\n\""
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "finding:six-skeletons",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "coverage alone cannot kill the six delta=3 cells -- explicit skeletons attain tau(R)=s",
+  "note": "STRATEGICALLY DECISIVE NEGATIVE. Pro constructed explicit incidence-forest skeletons for ALL SIX cells, built from the complete marker-1 fiber plus one or two marker-2 loops, each satisfying the complete-E_H root-transversal condition with EQUALITY: (l,s) = (1,1),(1,2),(1,3),(2,1),(2,2),(2,4) give |R| = 4,8,12,4,8,16 and tau(R) = s = 1,2,3,1,2,4. Five of the six have all roots in ONE fiber. CONSEQUENCE: no theorem depending only on the resolvable design, the complete E_H, the root fibers, (l,s,Delta,beta) and the root-transversal cover number can eliminate these cells. The missing ingredient must be physical ports, chronological reuse, skip precedence, or permutation support. This kills the fibers+coverage strategy BEFORE we built a search around it."
+ },
+ {
+  "id": "finding:sol-provenance-r1",
+  "kind": "lemma",
+  "tier": "receipts",
+  "statement": "(1,3) s=10,11 independently replayed; the (2,2) s=3 j=2 producer regeneration STOPPED 19,087 rows short; risk D is unresolvable post hoc from the released artifacts",
+  "note": "Three tasks, one pass and two informative stops. *** TASK 2 PASSED and promoted cellclass:d4-l3-support from L to V-orch: an independent reconstruction, importing no project modules and using no frozen caches as inputs, reproduced every recorded figure for (1,3) s=11 and s=10 including the exact 265-chunk one-hole scan. *** TASK 1 STOPPED AT THE MANDATED CHECKPOINT, which is the correct behaviour and was instructed. The 211 reconstructed shard ranges form an EXACT DISJOINT COVER of [0, 9880); every completed shard has a valid count header, 65-byte rows, sorted order and no within-shard duplicates. But the fresh cover contains 703,317 shard-local input rows against the frozen merge receipt's 722,404 -- a difference of MINUS 19,087. No merge, no byte comparison, and no ordering diagnosis was attempted, per the brief. *** WHAT THE DIRECTION MEANS, and it matters. The regeneration came up SHORT: the frozen run consumed MORE input rows than we can now regenerate. For a ZERO result that direction is SAFE -- the frozen search examined a superset of what we can reproduce, so the cell's emptiness is not threatened by this. What is not established is PROVENANCE: we cannot reproduce the producer's input, so the merge cannot be certified, which is exactly the gap that was already recorded. The shortfall is not concentrated -- roughly 90 rows per shard across 211 shards -- so a single bad shard does not explain it. One pre-existing calibration shard, revpart_2025_2068.bin, was not rerun because the brief required an immediate stop. *** THE FROZEN DATABASE IS UNCHANGED: 547,754 rows, 35,604,018 bytes. *** TASK 3 IS BLOCKED GLOBALLY, AND THAT IS ITSELF THE FINDING: the released artifacts do NOT preserve the raw-to-packed fibres or a declared global continuation signature, so continuation congruence CANNOT be established after the fact from what was shipped. A scoped s1_j2 diagnostic found no split fibres but is not a global proof. This confirms the round-2 audit's warning that a flat compressed record list with no raw-preimage provenance cannot settle risk D post hoc -- the information was already erased. Closing D requires regenerating local preimages, not reading the releases. *** The optional full/full scan was interrupted; zero ranges are credited complete.",
+  "deps": [],
+  "receipts": "docs/REPORT_SOL_PROVENANCE.md"
+ },
+ {
+  "id": "finding:sol-recut-r1",
+  "kind": "lemma",
+  "tier": "receipts",
+  "statement": "three replacement releases shipped, superseding two defective archives and the unrepairable (2,2) s=3 j=2 provenance",
+  "note": "Sol, 2026-07-28. The re-cut brief's premise was that reproducing the frozen artifacts was the wrong target because they are DEFECTIVE, and that superseding them was the right one. Three releases shipped at ship/sol_recut_20260728/, all twelve shipment files hash-verified here. *** S4 POSITIONAL: the corrected -1 encoding so producer and consumer agree on four slots, carrying the ordered four-slot occupancy field whose absence invalidated the original. 134,222,920 configurations, 9,292,356 port systems, 438,564 partial pairs, ZERO complete quads. *** S3 EMPTY-AWARE: all 1,290 previously skipped empty HKKH layouts included, 77,632 unique states, ZERO completions. *** COMPLETE (2,2) s=3 j=2 RECUT: 606,950 precise-source states. Against the frozen 547,754-row database the delta is +62,476 / -3,280, and the arithmetic closes exactly (547,754 + 62,476 - 3,280 = 606,950, verified here). *** THE BEST DECISION IN THE RUN: the 3,280 historical rows it could NOT explain were RETAINED FAIL-CLOSED rather than dropped, giving a 610,230-state proof database with zero completions. Keeping unexplained rows in is the safe direction for a zero; dropping them would have been the campaign's characteristic failure. *** rev_segment_manifest_fixed.txt -- the per-shard manifest the original release omitted, and the sole reason none of this was replayable -- is now included and inside the checksum manifest. *** All archives rebuild byte-identically, pass clean-extraction verification, reject missing inputs nonzero with the path named, and contain no umbrella header or embedded absolute path. *** A CHEAP CONTINUATION-SCOPE EXTENSION passed 4,435,346 checks and CORRECTS A STATED RULE: reversal does NOT preserve deficiency on HHKK and HKHK -- it SWAPS them; only palindromic HKKH preserves. See finding:portfolio-convolution-pass, whose coverage argument invoked reversal preservation. The correction appears harmless because build_cases.py enumerates every ORDERED (d_H, d_K) pair, so a swap lands inside the enumerated set -- but that is our reasoning, not a checked claim, and it should be confirmed. *** TWO LIMITS STATED BY SOL: 210 nonempty shards came from the prior fresh invocation with only the sole provenance gap rerun, and global forward simulation across all 21 releases remains unproved. Old archives preserved, not deleted.",
+  "deps": [
+   "finding:sol-provenance-r1"
+  ],
+  "receipts": "docs/REPORT_SOL_RECUT.md"
+ },
+ {
+  "id": "finding:tie-cert-gap",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Pro's tie certificate omits a premise (membership in an entered loop != service)",
+  "note": "CORRECTED. We first read this as a refutation; it is not. k_C <= mu(C) (MATH.md:1060) is NECESSARY only, and satisfying a relaxation does not make a cell nonempty. At j=0 confinement makes blocks biject with components, so an arc with genLoop=L lies in the block of L's component; a gap-skipped class drawing from its own boundary loop would grow or break the interval and destroy the P^q transfer. So membership != service, all 28 hidden classes need fresh loops, and Pro's 8>7 count STANDS (margin 1). The support-vs-loop distinction remains the correct semantics at j>=1, where fullness fails -- which is exactly the 44 open cells. Orientation completeness verified here: every pair split sweeps n(b1)*n(b2)*720, the full S6 orbit, and the Delta=8 residual is unique up to relabeling. FINAL: our set-cover computation used the wrong target set (the 20 mu=0 classes instead of the 28-class residual R). With R, tau(R)=8>7 and the cell dies by the bare theorem. Pro was right throughout.",
+  "checker": [
+   "@PY",
+   "src/audit_pro_ties.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "fix:revisit-accounting",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "checker": [
+   "@PY",
+   "-m",
+   "pytest",
+   "src/test_superperm.py",
+   "-q",
+   "-k",
+   "revisit_accounting"
+  ],
+  "statement": "src/components.py conflated blocks with chronological runs",
+  "note": "Found by Sol#3. eta_rev used sum(t_H - 1) instead of sum(r_H - 1), charging an internal splice as a revisit and then charging its defect again in eta_conn. Invisible on our entire corpus because all 11 witnesses have eta_rev = 0 -- the same 'corpus lacks the feature' shape as the seen_p and load_cases bugs. FIXED, with j = beta + eta_rev + J_int asserted so a regression is self-detecting. Strict no-op on every witness, so no recorded result moves; it would have corrupted the delta=3 revisit work now starting.",
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "gap:beta-le-s-minus-1",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "CLOSED: beta <= s - 1 for s > 0 is PROVED, and beta <= s - mu in general",
+  "note": "Found 2026-07-27 while assembling the authoritative live-beta input Sol-C's fail-closed coverage manifest demands, and it is exactly the kind of omission that design exists to force into the open. cells_39.json emits, per cell, a list of beta branches; every downstream consumer -- the separator skeleton enumerator, its 'complete' flag, and every SF0 containment kill -- is complete only RELATIVE to that list. Checked against all 39 cells with zero mismatches, the list is exactly beta <= min(j, s-1). The beta <= j half is thm:confinement (V-2impl). THE beta <= s-1 HALF HAS NO CITATION ANYWHERE, and cells_39.json carries no provenance field at all. It bites visibly once in the live frontier: e3_l1_s2_j2 has beta=2 in neither the live nor the dead list -- not alive, not dead-by-citation, simply never emitted. WE BELIEVE IT IS TRUE and the argument is visible: an incidence cycle contains at least two split class vertices, so beta >= 1 requires s >= 2, and each further independent cycle needs one more split class, giving beta <= s-1. Pro states EXACTLY the s=1 base case of this as the opening structural reduction of the s1_j2_two_colour release ('An incidence cycle contains at least two split class vertices, so beta=0'), so the base case is his and is sound. The GENERAL form has never been written down, never been checked, and is silently load-bearing under every cell in the campaign, not merely the separator families. WHAT TO DO: prove and check the general form, then give cells_39.json a provenance field citing it. Until then Sol-C has been told (docs/UPDATE_FOR_SOLC_3.md) to carry the e3_l1_s2_j2 beta=2 exclusion as a NAMED HYPOTHESIS rather than fabricate a citation, and to start work on e3_l1_s3_j2 and e3_l1_s4_j2, whose beta partitions of {0,1,2} are complete with no hypothesis at all. NOTE this does not weaken any existing kill: excluding beta branches SHRINKS the enumerated universe, so it is the unsound direction for a ZERO and the safe direction for nothing. Every SF0 'complete' and every cell zero built on this artifact inherits it. *** STATUS 2026-07-27: the one VISIBLE live instance (e3_l1_s2_j2 beta=2) is gone with the cell, and Sol-C no longer needs the named hypothesis. THE GAP IS NOT CLOSED. The rule still silently governs the beta branches of all 39 cells including the 17 that remain open, and it is still uncited. It got easier to ignore and no more true. *** *** CLOSED 2026-07-27 by pro2, with a three-line graph proof, AND our stated rule was wrong at s=0. THE PROOF: the selected class/loop incidence graph D has 120 class vertices, v loop vertices, 120+s edges (every class is covered, so sum_C deg(C) = 120 + s by the definition of class surplus) and kappa components. Cycle rank is E-V+kappa, so beta = (120+s)-(120+v)+kappa = s-v+kappa, giving the EXACT IDENTITY  s - beta = v - kappa = sum_H (v_H - 1),  and per component s_H - beta_H = v_H - 1. Then: if s=0, -beta = v-kappa >= 0 and beta >= 0 force beta=0 (and v = kappa, every component a single loop). If s>0, some class has degree >= 2; D is SIMPLE because a (class, marked-loop) pair supports at most one selected incidence, so that class joins two DISTINCT loops in one component, giving some v_H >= 2, hence v - kappa >= 1 and beta <= s-1. *** OUR STATEMENT WAS IMPRECISE: we recorded 'beta <= min(j, s-1)', which at s=0 evaluates to -1 and admits no beta at all. The correct rule is: s=0 => beta=0; s>0 => beta <= min(j, s-1). Our CHECKER happened to carry a max(s-1,0) guard and so tested the right thing, but the prose did not, and 19 cells in the ledger have s=0. No result changes -- beta=0 is what the guard already enforced -- but the rule now has a proof instead of a hope. *** VERIFIED HERE INDEPENDENTLY: the component identity s_H - beta_H = v_H - 1 holds on 87,344 connected kernels generated by our own general_kernel_generator across loops 1-4, beta 0-2, deficiency 0-2, with ZERO violations, and both consequences (s_H=0 => beta_H=0 and v_H=1; s_H>0 => beta_H <= s_H-1) hold with zero violations on the same set. *** CLOSED 2026-07-28. The proof came from a unification pass and is verified here (src/verify_beta_le_s_minus_1.py). From confinement, kappa = v - s + beta gives s - beta = v - kappa; the components partition the entered loops, so v - kappa = sum_H (m_H - 1) where m_H = |L_H|. If beta = 0 the bound is immediate for s > 0. If beta > 0 some component carries a cycle, and A ONE-LOOP COMPONENT IS A STAR IN THE LOOP-CLASS INCIDENCE GRAPH, HENCE ACYCLIC -- so the cyclic component has m_H >= 2, giving v - kappa >= 1, s - beta >= 1, beta <= s - 1. *** THE STRONGER FORM IS FREE: with mu the number of multi-loop components, v - kappa >= mu, so beta <= s - mu. *** THE ONLY PROPERTY OF THE OBJECT THE PROOF CONSUMES is that the incidence graph is SIMPLE -- a loop meets a class at most once. If it were a multigraph, one loop and one class joined twice would form a 2-cycle, a one-loop component would have cycle rank 1, and the argument would collapse. CHECKED EXHAUSTIVELY rather than assumed: all 144 marked loops have 5 generators mapping to 5 DISTINCT classes, zero multi-edges, and every class lies in exactly 6 loops. *** THIS WAS THE CAMPAIGN'S OLDEST STANDING GAP: cells_39.json silently implements beta <= min(j, s-1), the j half is thm:confinement, and the s-1 half was uncited and load-bearing under EVERY cell. Excluding beta branches shrinks the enumerated universe -- the unsound direction. It is now proved rather than assumed, and no cell verdict changes because the filter it licenses was already in use.",
+  "deps": [
+   "thm:confinement"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_beta_le_s_minus_1.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "gap:d2-beta1",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "the beta=1 stratum of (1,1,s=2,j=1) is CLOSED",
+  "note": "CLOSED by Sol#2: a beta=1 route needs 1 closed cyclic core; the exhaustive sigma=2 census has 11 OPEN cyclic cores and ZERO closed, forcing a minimum of 25 global blocks against B=24. Partition over global beta tiles {0,1}, both with 0 normalized routes. They re-derived beta<=min(j,s-1) independently rather than accepting our brief.",
+  "deps": [],
+  "receipts": "runs/sol2_blocks/positive_beta1_sigma2.json"
+ },
+ {
+  "id": "gap:j2-onecolour-dead",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "in (3,1) s=1 j=2 x=1, the one-colour-in-three-blocks branch is empty",
+  "note": "Pro, alongside the six-hole kill. NOT a cell kill -- a branch reduction on the nearest j=2 cell. If the two extra block occurrences belong to ONE component in three blocks, capacity plus the four-full wall force that component to be full; at s=1 the complete three-block catalogue is 1,092 normalized kernels (full singleton-loop and full two-loop-tree), and the exhaustive relaxed calculation gives 104,832 kernel/layout pairs -> 8,952 nonempty port systems -> 3,818 accepted region extensions -> 0 residuals. CONSEQUENCE: any survivor in that cell must use TWO DISTINCT two-block colours. So the large search tail there is not hidden one-colour complexity -- it is specifically the two-open-colour H/K interleaving problem. STRATEGIC (Pro): 'the next structural step is no longer extend the one-component argument. That extension is exhausted. It is: two jointly open anomalous colours with shared incidence context.' *** SUPERSEDED 2026-07-27: this was the (3,1) s=1 j=2 x=1 one-colour branch, and Pro has now closed the two-colour branch as well, killing the whole cell (cellclass:d4-s1j2-twocolour). The row is retained because the separator enumerator still cites it as a dead_by tag on 20 e3_l1_s1_j2 skeletons, and because its 'any survivor needs two distinct two-block colours' conclusion is what told us where to point the next round. *** *** The whole family it pointed into is now dead (s=1,2,3,4). Retained for the enumerator's dead_by citation and as the record of the call that aimed the next four rounds correctly. ***",
+  "deps": [
+   "lemma:H2-prime",
+   "table:M"
+  ]
+ },
+ {
+  "id": "gap:continuation-abstraction",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "OPEN soundness obligation: continuation abstraction must be a forward simulation -- an abstract record may over-generate, but must not omit any continuation of any raw member. Evidence: 14,464 collided packed fibres, including 2,110 with different trailing phase histories; deficiency, budget, chain count, ports, and phases are uncheckable without fibres; the replacement audit verdict is PARTIAL_SCOPE_EXTENSION_ONLY__GLOBAL_FORWARD_SIMULATION_UNPROVED with 14 explicitly unexamined scopes.",
+  "note": "Added 2026-07-28 to make Risk D visible to weakest-link propagation. Primary evidence: superperm_n6/audits/continuation_congruence/REPORT.md and its provenance receipt; superperm_n6/audits/sol_gaps_task_b_20260728/REPORT.md and task_b_dependency_manifest.json; superperm_n6/docs/REPORT_SOL_RECUT.md and ship/sol_recut_20260728/audits/CONTINUATION_SCOPE_EXTENSION.md. The direct consumer set is the clean-chain, component/metric-kernel, residual-incidence-forest, and case/layout families. Conservatively wired rows: cellclass:d4-l1s1j3-metric, d4-l1s3j3-delta2, d4-l2j1-column, d4-l2j2-column, d4-l2s1j2-metric, d4-l2s2j2-column-end, d4-l3s1-metric, d4-l3s2, d4-l3s3, d4-l3s4, d4-s1j2-twocolour, d4-s2j2-twocolour, d4-s3j2-twocolour, and d4-s4j2-twocolour. cellclass:d4-l1s2j3-f1pp is also wired fail-closed because its beta-zero overlay-to-packet-key branch consumes a packed interface and the alternative beta-one evidence does not discharge that branch. Roll-up rows are not duplicated when propagation through these owners already reaches the rung. The l3 residual s5..s9 engines retain raw clean chains in JSONL and generate exact kernels in memory, so they remain under gap:kernel-generator-conformance rather than this serialized-catalogue gap; Phase 2 may narrow or expand this boundary with receipts.",
+  "deps": []
+ },
+ {
+  "id": "gap:kernel-generator-conformance",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "RESOLVED for the production incidence-kernel generator consumed by the l3 residual engine: independent 3-loop and 4-loop brute-force strata agree exactly, the r>=1 continuation rule is unconditional, and the generator/consumer state keys cover the fields read",
+  "note": "thm:general-kernel is proved and its small-case predictions verified. THIS ROW IS THE DIFFERENT QUESTION: does the production implementation actually honour it? Two conditions are unverified, both in the campaign's characteristic failure direction. *** (1) THE r >= 1 RULE AT THREE OR MORE LOOPS. A cyclic kernel may carry tree-like attachments, so a generator must permit r = 1 at every addition even when the FINAL kernel has beta > 0; requiring r >= 2 would under-generate. src/verify_general_kernel_audit.py measured what that mistake costs and found it costs NOTHING at two loops -- every two-loop cyclic kernel closes its cycle at the second loop, so the naive rule reaches all 23,040 of them. THE MISTAKE IS THEREFORE INVISIBLE TO A SMALL CENSUS and bites only at three or more loops, where a tree attachment can follow the cycle. That is precisely why it needs a source audit rather than more brute force, and it is the single sharpest under-generation risk left in the campaign. *** (2) THE DEDUPLICATION SCOPE CONDITION. Merging intermediate states on the selected-edge mask is sound only if future transitions depend on nothing but the edge set, the unused loop set and the remaining resource targets. If states carry distinguished physical ports, block roles, skip-order obligations or chronology labels, those must join the key -- the pure-kernel theorem does NOT license merging differently annotated route states. This is the same question as the continuation-abstraction risk (D) approached from the generator side. *** (3) Check 7 of the recommended audit is mathematics, not inspection: every implementation prune needs a separately cited monotonicity proof. Given this campaign's repeated under-generation failures, pruning correctness must not be absorbed silently into the completeness theorem. *** THIS ROW, NOT THE THEOREM, IS WHAT SHOULD HOLD THE DEPENDENT CELLS AT L, and the cells are wired to it. *** RESOLVED 2026-07-28 FOR THE NAMED PRODUCTION GENERATOR/CONSUMER PATH and promoted L -> V-orch. audits/kernel_generator_conformance_20260728 independently rebuilds all 120 rotation classes, 144 loops, and 720 flags from permutations, then compares exact selected-edge-mask sets with the frozen production generator. It covers the original 10-loop 3-loop regression, a widened 12-loop 3-loop production configuration, and an 8-loop 4-loop deficiency-at-most-one spot: 10,219,660 incidence assignments, an exhaustive safe grid of 423 (beta,delta) strata including zero-count strata, and symmetric difference zero in every stratum. A deliberately broken r>=2 rule misses 3,456 valid kernels, so the oracle detects the feared under-generation. Source audit: pro/r0r1/superperm_certificate_pipeline/general_kernel_generator.py lines 268-276 permits every r>=1 addition unconditionally (span SHA-256 78b9207eee1ec5056afeefb1f442371c2e068a22857488d9119e666fd9a4b0ff); its frozen _State at lines 105-112 and state sets at lines 215-221 retain root, loop mask, class mask, edge mask, beta, and delta. Consumer solb/solb5_l3_residual_engine.py lines 173-182 (span SHA-256 41d1a936bc1ae6f7b698908be0da22346873c56cd5ff3d45270de3d024c34049) keys d_a, class/loop masks, required incidences/loops, full loops, and max_loops -- exactly the generator inputs it reads. Receipt SHA-256 c1db01737887ec08860f4743ee546dcc0175ff80cea54197ef9cf7cb5ccb90fd. This receipt does not promote unrelated path-cover, port, chronology, packed-catalogue, or implementation-prune claims.",
+  "deps": [
+   "thm:general-kernel"
+  ],
+  "checker": [
+   "@PY",
+   "-B",
+   "audits/kernel_generator_conformance_20260728/check_receipt.py"
+  ],
+  "checker_needs": "core",
+  "receipts": "audits/kernel_generator_conformance_20260728/SHA256SUMS"
+ },
+ {
+  "id": "gap:port-theorem-sketch",
+  "kind": "lemma",
+  "tier": "sketch",
+  "statement": "CONTESTED STATUS: is Q^4 = 1 in the surviving dependency closure? Our graph says no; a source audit says it is load-bearing in the packet and phase-cactus reductions. 2026-07-28 NAME SPLIT: the finite L4 premise is closed by lemma:pro-reset-l4-premise; the general multi-loop Q-chain (G1) remains open at tier sketch and remains outside the rung closure.",
+  "note": "Recorded as an addressable row on 2026-07-28. It had been cited as a standing caveat in CLAIM.md and GAPS.md and referenced by the round-2 audit's risk C, but no ledger row owned it. *** THE GAP (G1): L2's Q-chain is verified only for single-loop STAR components. Once s >= 1, split classes merge loops into multi-loop full components, and the recurrence is unproved there -- which is precisely the regime s >= 1 creates. Closing (G1) would give a genuine second proof of a(6) >= 869; until then that rung rests on the computational route. *** IT REMAINS LOAD-BEARING in the packet and phase-cactus STRUCTURAL reductions. finding:portfolio-convolution-pass establishes only that the finite enumerations did not ADDITIONALLY divide out relative phases; it does not upgrade this theorem. The recommended treatment is to remove it from the trusted core rather than prove it: retain raw phase and port state, and use Q^4 = 1 only as an optional state compression. Failure to prove a symmetry should INCREASE the state space, never remove branches. *** A FIGURE IN 8.12 WAS ALSO WRONG AND IS CORRECTED: it described Houston's forest as containing a '21-loop component', contradicting 8.22.3 and 8.26.1 which say 25. Computed directly from the witness with our own parser, the component loop-counts are [25, 2, 1, 1] over v = 29 loops in kappa = 4 components, consistent with l = v - 24 = 5, e = 0, delta = 5, i.e. 872 = 867 + 5. So 25 is right. The figure is illustrative and the sketch's argument is unaffected, but a wrong number in published mathematics is worth correcting. Found by an agent cross-reading the sections while writing the publication package. *** A PAPER REVIEW RAISED THIS AS A CONTRADICTION IN OUR OWN LABELLING, and it is one. Under the weakest-link rule, if Q^4 = 1 is load-bearing then the effective tier of rung:872 is SKETCH, not L. The review named three possible resolutions: (1) it is load-bearing and the tier is sketch; (2) the tier is L and Q^4 = 1 is not in the surviving closure; (3) the VERIFIED FINITE Q facts and the unproved GENERAL structural theorem are two different claims sharing one name. *** WHAT OUR GRAPH SAYS: this row is NOT in rung:872's dependency closure. The packet and phase-cactus cells -- d4-delta1-exactboundary, d4-l1s2j3-f1pp, d4-l1s3j3-delta2 -- depend on lemma:block-packet and lemma:pro-reset, both V-orch and both proved independently of the port theorem. And finding:no-phase-transport (V-orch) records that an anomalous block induces NO map on Q-orbits, so the Q-orbit phase filter is DEAD and was abandoned rather than used. *** WHAT A SOURCE AUDIT SAYS: finding:portfolio-convolution-pass states Q^4 = 1 'remains load-bearing in the packet and phase-cactus STRUCTURAL reductions'. *** THESE DISAGREE, AND WE ARE NOT RESOLVING IT BY PICKING THE CONVENIENT SIDE. The dependency graph has already been wrong twice in exactly this way -- the hidden pro-L3 edge and the schema:obligation-hierarchy edge -- so 'the graph does not contain it' is weak evidence, not proof. Resolution (3) is the likely truth and is testable: state precisely what MATH 8.12 proves, what the packet reductions actually consume, and split the name accordingly into a finite verified claim and any genuinely more general one. Until that is done the paper must not assert 'mathematics complete, evidence incomplete' without qualification, because an unproved load-bearing lemma is a MATHEMATICAL gap, not an evidence gap.",
+  "deps": []
+ },
+ {
+  "id": "gap:portfolio-deficiency-additivity",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "RESOLVED: deficiency is additive over components by disjointness, so chi = 0 identically and the summed-deficiency budget is exact",
+  "note": "Found by inspecting the q >= 2 manifests, as the round-2 unification pass recommended. It named a CONDITIONAL PROMOTION: 'if any kill certificate contains Delta - sum_i d_i, or rejects sum_i d_i > D_max, then B becomes rank 1 alongside A.' *** THE CONDITION IS MET, AND SYSTEMATICALLY: s1_j2_x0/build_cases.py line 34 `layouts(modes, 9-dh-dk, 23)`; s2_j2_x0/src/build_cases.py line 35 `layouts(modes, Dtot-dh-dk, 22)`; s3_j2_x0/src/s7_j2_geometry.py line 37 `Dc = Dtot-dH-dK`. The clean-side budget is literally Delta minus the SUM of the two exceptional components' local deficiencies. *** WHY THAT IS A RISK AND NOT A DEFECT. Write chi := d_joint - (d_H + d_K). If chi >= 0 the clean side is given at most its true budget and every kill stands. If chi < 0 -- the local charges overlap, so that after gluing, two separately-charged exposed ends meet and only one global charge remains -- then the clean budget is UNDERSTATED, F_r capacity is understated, and a branch could be killed that should have survived. That is the unsound direction. WE HAVE NOT SHOWN chi < 0 OCCURS; we have shown that nothing in the releases proves it cannot. *** THE UNION OVER SPLITS DOES NOT RESCUE IT. The loops do range over every (d_H, d_K) with d_H + d_K <= Delta, so no split was fixed in advance -- one of the specific hazards is therefore absent. But a realization whose components carry local deficiencies (d_H, d_K) is only ever tested at clean budget Delta - d_H - d_K. If its true joint deficiency were smaller it would need a LARGER clean budget and is never tested there. *** WHAT THE INSPECTION FOUND IN OUR FAVOUR, and it is substantial. (1) All three chronological block words HHKK, HKHK, HKKH are enumerated -- the block-shuffle coverage the audit asks for, and up to H<->K naming that is the full (h+q)!/prod(q_i+1)! = 6. (2) The loop-size profiles SS, ST, TS, TT, SU, US are enumerated with an explicit 'no other loop-size pair is possible'. (3) The clean side is split into FIVE regions, which is exactly r = 1 + x + h + q at x=0, h=2, q=2 -- the release independently used the count that thm:defect-transfer derives. (4) The region `mode()` function is SEAM-AWARE: it reads BOTH components' deficiencies to set endpoint-safety, so the clean regions are not treated as independent of the adjacent anomalous charges. (5) Relative symmetry transport is present and VERIFIED, not assumed: the reversal anti-isometry is checked on all 518,400 ordered permutation pairs and all 720 incidence flags, and is used to carry the omitted SU instances of HHKK and HKHK onto covered US instances. *** SO OF THE AUDIT'S FOUR MARKERS, three are present in substance -- portfolio layout ID (the `pat` word), ordered hole signature (the ordered `modes`/`lay` tuple over five regions), and relative symmetry transport (the verified reversal). THE MISSING ONE IS THE JOINT DEFICIENCY. *** WHAT WOULD SETTLE IT: for every compatible portfolio, the histogram of chi by profile and layout, its minimum, and -- if any chi < 0 exists -- whether replacing the assumed budget by the true one changes the capacity decision. A complete seam table proving d_joint = sum d_i + sum_seams chi_seam with every chi_seam >= 0 would also do it, provided the seam type carries relative phase and layout state. *** NO CELL REOPENS ON THIS. It identifies exactly where a coverage argument must be supplied for the (2,2) j=2 column, which is 6 cells at cellclass:d4-l2j2-column plus s1/s2 endpoints. *** RESOLVED, SAME DAY, AND IT DISSOLVES RATHER THAN SURVIVES. Deficiency is defined PER COMPONENT as an incidence shortfall: |E_H| = 5 m_H - d_H, equivalently |C_H| = 4 m_H + 1 - d_H for an incidence tree (both verified in cellclass:d4-l3s1-metric, and the tree identity |C_H| = |E_H| - m_H + 1 re-derived here with zero mismatches). COMPONENTS PARTITION the entered loops and the selected incidences, so v = sum_H m_H and |E| = sum_H |E_H| are additive, hence sum_H d_H = 5v - |E| is additive BY DISJOINTNESS. *** AND THAT SUM IS EXACTLY Delta: v = 24 + l and |E| = 120 + s (120 rotation classes plus the class surplus s), so sum_H d_H = 5(24+l) - (120+s) = 5l - s = Delta. Checked over 200,000 (l,s) pairs, zero mismatches. *** CONFIRMED AGAINST THE CODE: the releases' Dtot IS Delta -- 9, 8, 7 for (2,2) at s = 1, 2, 3, matching 5l - s exactly. So `layouts(modes, Dtot-dh-dk, ...)` is not an approximation of a joint quantity by a sum; it is an EXACT PARTITION of an additive one, allocating d_H and d_K to the two exceptional components and the remainder to the clean side. *** THEREFORE d_joint = d_H + d_K identically, chi = 0, and there is no seam term that could be negative. The unsound direction the audit identified -- understating the clean budget and manufacturing a kill -- cannot occur. *** WHAT REMAINS TRUE AND WORTH KEEPING: the audit's reasoning was correct and the conditional promotion rule fired exactly as designed; it is the OBJECT that fails to have a seam correction, not the argument that fails to apply. Had deficiency been a budget-consumption notion rather than an incidence count, the risk would have been real. THE OTHER THREE RISKS -- A (portfolio convolution), C (Q-orbit quotienting), D (continuation abstraction) -- ARE UNAFFECTED BY THIS AND REMAIN OPEN.",
+  "deps": [
+   "thm:defect-transfer"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_portfolio_deficiency_pattern.py"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "gap:r0-provider",
+  "kind": "lemma",
+  "tier": "sketch",
+  "statement": "the R0 candidate PRODUCER is unwritten and is the last blocker to the sweep",
+  "note": "Pro shipped the filter, not the producer. example_r0_provider.py raises NotImplementedError ('wire the complete project R0 enumerator here') and r0_r1_known_adapters.py states its adapters 'exist only to provide hard regression targets'. What is missing is the per-cell complete port-only enumeration: clean-chain budget/length layouts across 2j-beta+1+x slots, anomalous colour configurations over <=j colours and 2j-beta occurrences with all chronological words, and the resulting port tuples. The schema is fixed (r0_candidate_schema.json), the adapters are worked examples, and the acceptance suite (1576 and 2448) is a ready-made correctness test."
+ },
+ {
+  "id": "gap:sf0-not-decisive",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "STRATEGICALLY DECISIVE NEGATIVE: SF0 kills only by resource arithmetic; the kernel must enter",
+  "note": "The separator layer was built to produce cell zeros -- for a cell's complete skeleton list, either a cited kill or an empty reference join for every skeleton. Run to completion on the four live (3,1) j=2 x=1 cells it CANNOT GET THERE, and that is the useful result. LEDGER: 858 skeletons, 120 dead by citation, 738 alive, 160 killed EMPTY, 578 BUDGET; per cell (skeletons/dead/EMPTY) = s1_j2 245/20/0, s2_j2 298/12/92, s3_j2 207/33/68, s4_j2 108/55/0. Every EMPTY is via layout-zero = COROLLARY L: verify_join requires sum(deficiency)=D_clean and sum(component_count)=N_clean, so if no assignment of (b,L) to the route's sub-slots meets both, every shard and hence the join is empty. Pure resource arithmetic, no search. THE NEGATIVE: for a live undecided skeleton of EACH of the four cells the reduced join is NONEMPTY, witness certified by Pro's UNMODIFIED verify_join -- s2_j2 SF0-0a17edca2267f246 (N=22,D=2) 1.5s; s3_j2 SF0-4ac5d4f59f3dd17f (N=21,D=2) 36.7s; s4_j2 SF0-1f466aaefdbae6e6 (N=20,D=0) 2.7s; s1_j2 SF0-07a13bce938b024b (N=22,D=0) 0.0s, the two-two-block shape. A NONEMPTY verdict is NOT a route and NOT a SAT claim -- at SF0 neither clean-vs-kernel disjointness nor kernel-internal legality is enforced, it is an R1/R2 residual -- but a skeleton that joins nonempty is a skeleton SF0 cannot kill. COST: Delta<=4 does not make these tractable; the driver is N_clean in [19,22] and chain products run 1.9e14 to 6.9e22, median 3.5e19. On e3_l1_s1_j2 the cheapest-by-chain-product skeleton did NOT decide in 20M nodes (317s) -- the shape that decides instantly is a different one, so even choosing what to run is not cheap. => BUILDING A BIGGER SF0 JOINER WILL NOT PRODUCE A CELL ZERO. cell_zero_claim is false on all four ledgers. SOUNDNESS OF THE 160: re-derived by a DIFFERENT algorithm (early-exit witness DFS, not the counting DP) with ok=true, problems=[] on all four ledgers; the exact-total cost probe independently reports zero_exact_layouts = 0,92,68,0 matching cell for cell; and the unproven 'pure-clean segments are nonempty' hypothesis is NOT LOAD-BEARING -- recomputing the sweep with that constraint dropped entirely gives 0,92,68,0 again, 160=160 (verified here independently of the agent's report). The kills are permanent under SF0 containment: an empty join kills a skeleton for every future kernel refinement. MOVES NO CELL: 209/188/21 unchanged. It removes a strategy, which is why it is recorded as a gap. WHAT IS INHERITED AND UNVERIFIED, in the order it would hurt: (1) every non-separator block junction has weight EXACTLY 3 -- if a legal route could have a weight-1 or -2 junction, P2 becomes a RESTRICTION and the whole layer is unsound; the single largest inherited assumption, not re-derived; (2) P1 gauges the first anomalous occurrence rather than the route start, valid only because S_6 is transitive on the 720 and the quotient is taken exactly once; (3) clean_permutation_mask / clean_incidence_mask are always 0 so predicate 5's permutation-disjointness is unenforced -- a relaxation, sound for kills only. RESTRICTED BATTERY: 10/10 at a declared 12-port universe (size 24 abandoned at 1.8GB and climbing), 563,191 joined routes, sequential == joined exactly. Entries 2 and 5 returned 0 == 0; a route identity over zero routes is not evidence of faithfulness, so both now carry route_identity_vacuous and record pass=false despite checks_ok=true, their segment cross-checks (730,104 and 26,220 records) retained. Full-universe battery after all edits 3/3, 103,680 routes. Both counts reproduce here. *** SHARPENED 2026-07-27 by an outside result. e3_l1_s1_j2 is the cell where SF0 did WORST: 245 skeletons, 20 dead by Pro's cited one-colour kill, 225 alive, and ZERO EMPTY -- resource arithmetic bought nothing at all there. Pro then killed that entire cell by finite joint-kernel enumeration, metrically. That is the cleanest possible statement of this gap: on the one cell where the SF0 layer was completely powerless, the kernel enumeration was decisive. LIVE SCOPE is now the three cells e3_l1_s2_j2, e3_l1_s3_j2, e3_l1_s4_j2 (613 skeletons, 100 dead, 513 alive, 160 EMPTY, 353 BUDGET); e3_l1_s1_j2's 245-skeleton ledger is retained as a historical receipt. NOTE the 160 EMPTY kills all live in s2/s3 and are unaffected. *** *** SUPERSEDED FOR CLOSURE PURPOSES 2026-07-27: THERE ARE NO x >= 1 CELLS LEFT. Pro finished the entire (3,1) j=2 x=1 family (s=1,2,3,4) by direct enumeration, and every one of the 17 survivors has x=0. The connector-separator factorisation, the SF0 skeleton index, the projection reduction and the v2 fixed-port refinement layer all apply ONLY to x >= 1, so none of them gates any open cell. Retained as verified machinery and as an honest record of what was built; it is not on the critical path and no further work should be spent on it unless an x >= 1 cell reappears. ***",
+  "deps": [
+   "thm:sf0-projection",
+   "table:separator-skeletons",
+   "gap:j2-onecolour-dead"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd pro/r0r1/superperm_certificate_pipeline && @PY separator_cell_zero_driver.py check >/dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "gap:two-colour-needs-enumeration",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "no universal non-interleaving theorem; the 13 two-colour cells require finite joint-kernel enumeration",
+  "note": "Pro's verdict, 2026-07-26, answering our j=2 question. There is NO universal non-interleaving theorem: the already-verified canonical H,K,H,K example proves two colours can genuinely cross, which falsifies the natural scalar candidates. The cross-colour omission pricing already in R0/R1 is therefore not the whole two-colour content, but it is the strongest scalar consequence he trusts. What remains is irreducibly joint: one shared (E_H, sigma_C) context across all blocks of H and likewise for K; disjoint selected class and loop ownership; recursively forced cross-colour omissions; four or more physical port equations; skip-old precedence; and possible crossing chronology. He sees no evidence those collapse to another short numerical inequality. RECOMMENDED STRENGTHENING, adopted: a FIXED-POINT obligation closure rather than a new scalar bound -- repeatedly propagate mandatory incidences of one colour into forced omissions of the other until no masks change or a deficiency budget is exceeded. Strictly stronger than the current one-pass cross-colour R1, and still exact finite preprocessing. CONSEQUENCE for planning: the 13 cells in (2,2) j=2 x=0 and (3,1) j=2 x=1 are an enumeration problem, not a theorem problem. See [[gap:j2-onecolour-dead]], which already showed any survivor in the nearest such cell needs two distinct two-block colours. *** RESOLVED BY EXECUTION 2026-07-27, one cell at a time rather than by theorem. Pro ground out (3,1) s=1 j=2 x=1 with exactly the finite joint-kernel enumeration he predicted would be necessary -- 24 logical branches, 34 shards, 135,162,624 oriented K-kernel trials, zero residuals (cellclass:d4-s1j2-twocolour). So his verdict stands and is now demonstrated: there is no non-interleaving theorem, the two-colour sector is ground out, and it IS grindable at s=1 scale. Open question this raises rather than settles: s=1 is the cheapest member of its family (smallest surplus, beta forced to 0, all transitions proper). Whether the same enumeration survives s=2,3,4 -- where beta=1 branches are live and transitions need not be proper -- is not established by this result. *** *** FULLY RESOLVED 2026-07-27: all four two-colour cells ground out, none by theorem. s=1 (metric), then s=2, s=4, s=3 (canonical). His verdict that there is no universal non-interleaving theorem stands unrefuted and unneeded -- the finite joint-kernel enumeration simply worked, at every s in the family. THE ONE PIECE OF REUSABLE MATHEMATICS TO CARRY FORWARD is the s=4 subtlety: a proper-only model is NOT sufficient for a one-hole component split into two blocks, because such a split CAN use an improper weight-2 transition. He therefore built the complete physical-port catalogue instead of assuming the P^q relation -- 3,246 normalized two-block port tuples over one-hole trees with |L_H| <= 5 -- and the skip-using cover counts (0, 0, 40, 1,640, 44,080 at 1..5 loops) show improper transfers are not hypothetical: they appear from three loops up. ANY future multi-occurrence work at j >= 2 that assumes P^q without checking this is wrong. The 17 remaining cells are all x=0 multi-occurrence kernel completion, which is exactly where that trap lives. ***",
+  "deps": []
+ },
+ {
+  "id": "lemma:F1F2",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "filters F1 Delta+delta>=5 and F2 3Delta+4delta+5(j-beta)>=20",
+  "deps": [
+   "lemma:reset-steps",
+   "lemma:F2-proof"
+  ],
+  "note": "Killed counts 11/15/14 reproduced exactly; both tight on Houston and on every n<=5 optimum.",
+  "checker": [
+   "@PY",
+   "-m",
+   "pytest",
+   "src/test_superperm.py",
+   "-q",
+   "-k",
+   "pro_filters"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "lemma:F2-proof",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "checker": [
+   "@PY",
+   "src/verify_f2_proof.py"
+  ],
+  "statement": "F2 3Delta+4delta+5(j-beta)>=20, via the exact tree-chain lemma N <= 4(D+1)",
+  "note": "Pro's proof. INDEPENDENT OF THE RESET THEOREM, which matters: at delta=2 F2 kills every filter cell F1 does, so a proved F2 takes the unverified reset step 5.4 off the critical path for a(6)>=870. Finite steps verified here: TC1 (Q-orbits are exactly 180 of size 4, so a full run has length <=4); no improper skip in a full component (the alternating 4-cycle premise, 720/720); TC2 (after a four-full run the six possible incoming boundary loops share EXACTLY the profile (3,3,5,5,5,5) with the preceding class union of size 20, for all 720 states -- hence Delta_H >= 3); and the step-3 algebra 4(D+1)-(4m+t+4) = 4D-4m-t >= 7t >= 0. The A2 (j=0) branch is thus fully checked. The A3 anomaly-excision branch is NOT verified here. A3 BRANCH NOW CLOSED for the one cell that needed it: at (e,l,s,j)=(1,0,0,1), s=Delta=0 forces beta=0, B-kappa=1 puts exactly one component in two blocks, removing its two occurrences leaves <=3 packets, x=0 makes each an exact weight-3 chain, Delta=0 makes every component full, and TC1 caps each packet at 4 -- so kappa <= 1+12 = 13 against kappa = 24. Verified here. a(6)>=869 is now proved arithmetic end to end, with no search anywhere in it.",
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:H2-prime",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "H2': first-occurrence canonical + beta_H=0 + t_H=1 ==> H is an interval macro",
+  "note": "Pro's corrected hypothesis, and the resolution of the H2 alert. The FALSE statement was the unrestricted-metric one ('beta_H=0, t_H=1 ==> interval macro' for an arbitrary metric path); the sigma=2/sigma=3 exceptional records refute THAT and not this. Proof turns on choosing the EARLIEST improper transition: its skipped generator y=shift(u) must be old by first-occurrence normal form, so with t_H=1 the arc at y is earlier in the same block; at that earlier moment z=shift(y) was NOT yet old, so that transition was forced proper to h(z); the block segment from h(z) to the next arc in z's rotation class is a path in D(H) minus incidence (C,L), and adding (C,L)=z closes a cycle, contradicting beta_H=0. Earlier attempts failed because they did not pick the earliest skip. The metric exceptions evade it precisely because their earliest improper transition is a FORWARD skip -- legal metrically, forbidden canonically. COMPUTATIONALLY CONFIRMED HERE at sigma=2: Pro's audit reproduces 25 exceptional records with deficiency distribution 1,2,3,4,5,4,3,2,1 over Delta_H=4..12, every one with skip-old pattern (forward, old), and the decisive predicate all_skips_old = 0. So none of the 25 is first-occurrence clean, exactly as the lemma requires. DEPENDENCY AUDIT 2026-07-26: the written proof derives SKIP-FREENESS (an improper skip contradicts beta_H=0); the step from skip-free to 'interval macro with transfer P^q' is exactly lemma:pro-L3 (via lemma:pro-L2's corollary), so both are now recorded as deps -- previously the anomaly ledger reached L3's content through this row without an edge. SIGMA=3 OUT-OF-SAMPLE TEST, PARTIAL AND STOPPED: the audit was extended to sigma=3 to test Pro's prediction on the 357 exceptional records he did not himself audit. It reached Delta_H = 0..6 of 18 in 6h51m before being stopped for memory (1.09 GB on a contended box), and per-Delta cost was growing. Result over that range: 23, 42, 59 exceptional records at Delta_H = 4, 5, 6, EVERY one with skip-old pattern (forward, old), i.e. all_skips_old = 0 throughout -- the prediction holds out-of-sample as far as it was tested. Not resumed because the question stopped being load-bearing once the L-tier audit line-checked H2' and the sigma=2 audit became a ledger checker. PROMOTED 2026-07-26. Pro's pro-L3 proof settles it: H2-prime = pro-L2 + pro-L3, both now V-orch. H2' is NOT primitive -- it is the composition of skip-freeness (pro-L2, from acyclicity in the canonical setting) with the interval-macro classification (pro-L3, which needs neither beta_H=0 nor any local-surplus bound). That is exactly the hidden edge the L-tier audit found, now closed with a proof rather than a graph repair. Its sigma=2 audit remains a ledger checker.",
+  "deps": [
+   "lemma:pro-L1",
+   "lemma:pro-L2",
+   "lemma:pro-L3"
+  ],
+  "checker": [
+   "@PY",
+   "pro/r0r1/superperm_certificate_pipeline/h2_sigma2_exception_audit.py",
+   "--deltas",
+   "0-12"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "lemma:R1",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "covering walks short-cut to covering simple paths (decision form)",
+  "note": "Weight is a metric; an L-string yields via first occurrences a covering simple path of length <= L. Audited specifically: correct for the DECISION problem, not only the optimum.",
+  "checker": [
+   "@PY",
+   "-m",
+   "pytest",
+   "src/test_superperm.py",
+   "-q",
+   "-k",
+   "weight_is_a_metric"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "lemma:anomaly-ledger",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "safe anomaly ledger -- valid for first-occurrence canonical paths under H2'",
+  "note": "RESTORED. Pro withdrew his blanket 'old H2 is false' and replaced it with a distinction we had missed: the unrestricted-metric H2 is false, the first-occurrence canonical H2' is true, and H2' is exactly what this ledger consumes. See lemma:H2-prime. Every component outside the anomalous set A = {beta_H>0 or t_H>1} is therefore a genuine interval macro on a canonical path, so every residual exact weight-3 packet is one of the chains already counted by table:M. The bound kappa <= h + F_{1+a+n4}(Delta_clean) stands with NO change of arithmetic and table:M needs NO recomputation. An exceptional transition on a canonical path is either excised (its skipped generator was made old in an earlier block, so t_H>1) or noncanonical (earliest skip is forward) -- it never enters an M(D) packet. SCOPE: its 35 dependent cells (cellclass:d3-priced 17, cellclass:d4-priced 18) are CANONICAL-CELL kills, which is how they were already recorded; they do NOT give arbitrary-metric-cell UNSAT. Via scope:canonical-suffices that is sufficient for the rung. PROMOTED 2026-07-26: the L-tier audit decomposed this into H2' + pro-reset's packet bookkeeping + the F_r arithmetic over table:M. H2-prime is now V-orch (= pro-L2 + pro-L3, both proved), pro-reset is now V-orch (phase-packet theorem proved), and table:M is V-2impl. Nothing L-tier remains beneath it. CHECKER: the ledger's two formerly-missing pieces now each have one -- pro-reset's phase-packet checker and our pro-L3 verifier -- plus the L-tier identity checks under pro-L2/H2'. The F_r arithmetic rides on table:M (V-2impl).",
+  "deps": [
+   "lemma:H2-prime",
+   "lemma:pro-L1"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd pro/theorems/pro_reset_release && @PY verify_pro_reset.py > /dev/null && cd ../../.. && @PY src/verify_pro_l3.py > /dev/null && @PY src/verify_ltier_identities.py > /dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "lemma:block-packet",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "BP: sum over GOOD components of t_H <= 4(1+h+eta) -- pro-reset strengthened from components to BLOCKS",
+  "note": "pro2's strengthening of lemma:pro-reset, and the load-bearing new ingredient of the whole exact-boundary programme. A component is GOOD when it is an incidence tree with every loop vertex full; h counts non-good components, eta = e - beta, t_H is the number of blocks of good component H. THE PROOF, three steps: (1) skip-freeness plus the one-boundary-cycle theorem give that H's t_H blocks come from cutting ONE proper boundary cycle at t_H distinct cut states, so |Z_H| = t_H; (2) cut states from different blocks or different components are distinct permutations, because the covering path is simple; (3) every Q-orbit has exactly four states, so sum_H t_H = |union Z_H| <= 4|Omega|. Combined with the ESTABLISHED auxiliary phase-graph bound |Omega| <= 1 + h + eta -- which is exactly what our own pro-reset record already states ('q-1 <= h+eta, and since each Q-orbit holds exactly four states, g <= 4q') -- this gives BP. It strictly strengthens the old #{H good} <= 4(1+h+eta), because the old estimate charged one cut state per COMPONENT where BP charges one per BLOCK. It also yields a refined F1: J_good := sum_{H good}(t_H - 1) satisfies J_good <= 4(Delta + delta - 5), so ordinary F1 is just the case J_good >= 0, and at delta=4 it reads J_good <= 4(Delta-1) -- low deficiency now explicitly forbids revisits of full tree components. WHY IT IS LOAD-BEARING: in the Delta=1 exact-boundary theorem, pro-reset alone would force g = 4(6-l) but NOT force every good component into a single block. BP is what gives J_good = 0, which is what makes the four-full-run counting close. *** VERIFIED HERE: the two ingredients are ours and both reproduce -- exactly 180 Q-orbits of size four, and the bidirectional four-full overlap profile (3,3,5,5,5,5) on 720/720 states. BP ITSELF holds on every object we possess (n=4 minimal, all eight n=5 minimals, Houston, our 873), together with both distinctness steps, and Houston sits at EXACT EQUALITY sum t_H = 4 = 4(1+h+eta), so the bound is sharp. *** BUT THE EMPIRICAL TEST DOES NOT DISCRIMINATE: on every one of those objects sum_H t_H = kappa, i.e. every good component occupies exactly one block, so BP degenerates to the old component-counting bound and the regime where it is STRICTLY stronger is never exercised. That is expected -- all known objects are unsplit -- but it means the strengthening rests entirely on proof steps (1)-(3), which are short and sound-looking but have no second implementation and no witness. TIER L until an independent argument or a constructed split-component test case exercises it. CAUTION: pro2 retracted an earlier draft in this same region for linearizing the phase graph (a split good component can itself change Q-phase, so its blocks need not be consecutive); BP is the corrected foundation, but the retraction shows the area is error-prone. *** THE EMPIRICAL GAP IS DISCHARGED 2026-07-27. Asked for a split-component witness, pro2 built one: a legal first-occurrence-normal simple-path fragment with h=0, eta=1, SEVEN good components occupying EIGHT blocks (one component split, t_H=2), 210 distinct permutation vertices, eight maximal weight-2 blocks, seven exact weight-3 boundaries, no new permutation in any bridge interior, and the split component a full singleton-loop tree. Its good cut states fill exactly two complete Q-packets, so sum_H t_H = 8 = 4(1 + h + eta) -- EXACT EQUALITY, i.e. BP is SHARP. And 8 > 7 = #{good components}, so the witness sits STRICTLY beyond anything the old component-counting bound can see: this is precisely the regime we recorded as unexercised. A second implementation exhaustively enumerates the equality shape and finds 1,440 labelled sharp witnesses, with independent Python and C++ agreeing on every structural quantity. VERIFIED HERE: the witness arithmetic reproduces exactly -- 4(1+0+1) = 8 = sum t_H, equality; 8 > 7, strictly beyond the old bound; and 8/4 = 2 complete packets. WHAT THIS DOES AND DOES NOT DO: it does not prove BP. The proof still rests on the distinct full-component cut states, the four-state Q-orbits, and the auxiliary phase-graph bound q - 1 <= h + eta. What it does is remove the specific objection we raised -- that nothing we owned exercised the strengthening -- and it does so at the sharpest possible point. If BP were false one would expect a violation among 1,440 equality witnesses; there is none. TIER STAYS L until the release (sha b4c9d8cc80ac61fa4720576f02061d8d20a1578596d45888c6103c38fa4d91b9) is downloaded and the witness enumeration replayed here; at that point V-orch is defensible for 'BP is sharp and holds wherever tested', though the general argument remains one implementation. *** WITNESS INDEPENDENTLY REPLAYED 2026-07-28, and the tier moves L -> V-orch. Sol-B's round-9 release audit gave block_packet_sharp_audit_release its deepest treatment: verifier PASS, then a direct replay of ALL 2,880 cut/q cases returning 0, 720, 720, 0 -- total 1,440, matching pro2's sharp-witness count exactly -- plus the packet, class, vertex, component and bridge counts and the reset-theorem finite premises. So the sharpness witness is now two-implementation, and the empirical gap we flagged (nothing we owned exercised BP where it is strictly stronger) is closed from both directions: pro2 constructed the witness, Sol-B reproduced it independently. WHAT REMAINS SINGLE-SOURCE: the general graph implication -- BP's proof steps (1)-(3) -- is still prose with one implementation. That is why this is V-orch and not V-2impl.",
+  "deps": [
+   "lemma:pro-reset",
+   "lemma:pro-reset-l4-premise",
+   "lemma:reset-steps"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd pro/theorems/boundary_theorem && @PY verify_boundary_progress.py >/dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "lemma:extremal-composability",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the six delta=4 j=0 ties cannot lift -- so any 871 has j >= 1",
+  "note": "Conclusion confirmed TWICE: Pro's covering certificate (margin 1, once its omitted premise is supplied) and our 8.18 extra-loop test (margin 5). Orientation enumeration verified complete over the full S6 orbit.",
+  "checker": [
+   "@PY",
+   "src/audit_pro_ties.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:pro-L1",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "first-occurrence normal form for a shortest superpermutation",
+  "note": "GPT-Pro. NOT verified here, and a(6)>=870 rests on it. Scope caveat: the normalization is NOT cell-preserving -- valid for proving a global rung impossible, not for an individual cell. OPERATIONAL CONTENT NOW TWO-WAY: Sol#2 reproduced the canonical first-occurrence counts 5/165/4193/100443 exactly against the metric baseline 5/165/4278/104984 (runs/sol2_blocks/positive_first_occurrence.json), independently confirming the column that had only Pro as a source. PROMOTED 2026-07-26 on the L-tier audit: the recorded sketch is a complete proof once its one unstated step is closed -- at termwise equality R equals the trimmed S character for character (machine-checked on every witness), after which the old-window property is definitional. No fixed-point iteration and no normal-form uniqueness needed. Checker src/verify_first_occurrence.py.",
+  "checker": [
+   "@PY",
+   "src/verify_first_occurrence.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:pro-L2",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "a same-block improper skip forces beta_H >= 1; one-block trees are skip-free",
+  "deps": [
+   "lemma:pro-L1"
+  ],
+  "note": "GPT-Pro. NOT verified here. OPERATIONAL CONTENT NOW TWO-WAY: Sol#2 reproduced the canonical first-occurrence counts 5/165/4193/100443 exactly against the metric baseline 5/165/4278/104984 (runs/sol2_blocks/positive_first_occurrence.json), independently confirming the column that had only Pro as a source. PROMOTED 2026-07-26: line-audited end to end in the L-tier audit, with its finite steps machine-checked in src/verify_ltier_identities.py (genLoop(tau2 x) = genLoop(shift x) 720/720; h(z) lies on z's marked loop 720/720; flag-generator uniqueness). 'Earliest' is a WLOG in the canonical setting; the metric exceptions escape precisely because their earliest skip is forward, over a NEW generator, which pro-L1 forbids.",
+  "checker": [
+   "@PY",
+   "src/verify_ltier_identities.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:pro-L3",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "t_H=1 + skip-free ==> interval macro A_q(z) with exit P^q(z), q=Delta_H -- needs neither beta_H=0 nor any local-surplus bound",
+  "deps": [
+   "lemma:pro-L1",
+   "lemma:pro-L2"
+  ],
+  "note": "PROVED. Pro's sigma-bijectivity argument, delivered 2026-07-26 after our L-tier audit identified this as the campaign's last irreducible lemma besides pro-reset. It is STRONGER than the archived statement: it requires neither beta_H=0 nor any restriction on local surplus. Acyclicity enters one step earlier, through pro-L2, to give skip-freeness. THE ARGUMENT: cyclically order each rotation class's selected generators, giving a bijection sigma on E_H. One block makes the arc starts x_1..x_m list E_H exactly once, so the y_i = sigma(x_i) do too. Skip-freeness forces x_{i+1} = tau2(shift^-1(y_i)) = h(y_i), yielding the set identity h(E_H \\ {y_m}) = E_H \\ {x_1}. So at most one selected generator has an unselected h-successor; since h preserves marked loops, sum_L b(L) <= 1, where b(L) is the selected-to-unselected boundary count. Hence every loop is full except at most one, and that one's selected set is a single cyclic h-interval -- with q = Delta_H. The transfer then falls out of shift^-1(h^-q(shift z)) = P^q(z). WORDING CORRECTION he supplies: there is at most one deficient loop, and exactly one iff Delta_H > 0; at Delta_H = 0 every loop is full and the same argument gives q = 0. VERIFIED HERE (src/verify_pro_l3.py), all four finite inputs, independently of his checker: 720/720 h-orbits of size exactly 5; h^-1(tau2 z) = shift(z) on all 720; shift^-1(h^-q(shift z)) = P^q(z) on all 3,600 (z,q) pairs; and the boundary-count/interval equivalence on all 31 nonempty subsets of a five-cycle. Zero failures throughout. The connecting algebra is prose but short and line-checkable, hence V-orch not V-2impl. STRUCTURAL CONSEQUENCE: H2-prime = pro-L2 + pro-L3. H2' is NOT primitive, which is exactly the hidden edge our audit found -- now closed with a proof rather than just a graph repair. See [[lemma:H2-prime]], [[lemma:anomaly-ledger]].",
+  "checker": [
+   "@PY",
+   "src/verify_pro_l3.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:pro-reset-l4-premise",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Exhaustive finite L4 premise: 518,400 ordered cut-state pairs; 4,320 at exact weight 3; 720 with class-disjoint boundary-loop incidence, every one with target exactly Q(source); zero counterexamples. Scope: the finite L4 premise of lemma:pro-reset; does NOT establish the general multi-loop Q-chain (G1).",
+  "note": "Added 2026-07-28 from the independently authored Task A audit and freshly re-run before packaging. The checker enumerates the full S_6 x S_6 ordered-pair universe, compares its complete JSON result to expected_output.json, and fails closed on any mismatch. The in-package artifact is hash-bound by audits/sol_gaps_task_a_20260728/SHA256SUMS. lemma:block-packet names this premise directly as well as transitively through lemma:pro-reset because its derivation consumes the same cut-state/Q-packet fact; the redundant edge is deliberate fail-closed over-inclusion.",
+  "deps": [],
+  "receipts": "audits/sol_gaps_task_a_20260728/SHA256SUMS",
+  "checker": [
+   "@PY",
+   "audits/sol_gaps_task_a_20260728/check_pro_reset_ports.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:pro-reset",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the general phase-packet inequality g <= 4(1+h+eta), giving F1: Delta+delta >= 5",
+  "note": "PROVED, and this was the LAST standing hypothesis of the result. Pro's phase-packet argument, delivered 2026-07-26 in answer to SEND_TO_PRO_23. THE THEOREM: with h the number of reset-BAD components (positive cycle rank, or a marked-loop vertex of degree below five), g = kappa - h the reset-good ones, and eta = e - beta = eta_conn + eta_int + eta_rev, the inequality is g <= 4(1+h+eta), hence kappa <= 5h + 4(eta+1). Since each bad component consumes a unit of Delta or of beta, h <= Delta+beta, giving kappa <= 5Delta + beta + 4e + 4; with kappa = 24-4l+Delta+beta this is exactly Delta + delta >= 5, i.e. F1. VERIFIED HERE symbolically: the identity 5(Delta+beta)+4(eta+1) == 5Delta+beta+4e+4 holds identically, and 24-4l+Delta+beta <= 5Delta+beta+4e+4 <=> Delta+e+l >= 5 on every (Delta,e,l). THE MISSING STEP, now supplied: build an auxiliary graph on Omega = union of the Q-orbits of each good component's cut states, with a spanning tree on each Omega_H, one edge per internal chronological corridor of a bad component, and one edge per direct good-to-good boundary of weight >= 4. Exact weight-3 good-to-good boundaries need NO edge, because the full-loop port theorem puts their two cut states in the same Q-orbit. A left-to-right induction over the block sequence proves the graph connected; its edge count is bounded by h + eta; so q-1 <= h+eta, and since each Q-orbit holds exactly four states, g <= 4q. CHECKER (pro/theorems/pro_reset_release/verify_pro_reset.py, output matches his frozen JSON byte for byte, 18 internal checksums OK): 180 Q-orbits all of size 4; 720/720 skip-cycle premises with exactly two shared classes; 720/720 full/full port cases where the unique incidence-disjoint exact-W3 target is Q(z); 3,258 ribbon-tree embeddings each with exactly one boundary cycle; 2,785 abstract component-run words; 8,355 eta-decomposition checks. TIER: V-orch, not V-2impl, and Pro says why himself -- the checker validates every finite local premise, but the arbitrary-size CONNECTIVITY statement is the graph induction in the note, and a finite sweep cannot replace that universal bookkeeping. The induction is short and line-checkable.",
+  "deps": [
+   "lemma:reset-steps",
+   "lemma:pro-reset-l4-premise"
+  ],
+  "checker": [
+   "@PY",
+   "pro/theorems/pro_reset_release/verify_pro_reset.py"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "lemma:reset-steps",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "checker": [
+   "@PY",
+   "src/verify_reset_proof.py"
+  ],
+  "statement": "the finite structural steps of Pro's reset proof",
+  "note": "Verified here from our own primitives: Q-orbits are exactly 180 of size 4 (step 5.5); genLoop(y) and genLoop(shift y) share exactly 2 rotation classes for all 720 y, so an improper skip in a full-loop component closes an alternating 4-cycle and forces beta_H>=1 (step 5.1); the full-loop port identity z -> tau2(Q(z)) has metric weight 3 for 720/720 states (step 5.3); and the algebra of step 5.6 yielding F1.",
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:reuse-determinacy",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "chronological reuse CAN reset the phase -- REFUTED",
+  "note": "REFUTED by Sol#3 on complete n=5 delta=3 data: two engines agree on 45,889 metric routes; among 26,737 distinct exact canonical routes, 3,939 revisit events include 1,052 PHASE RESETS, with an explicit witness and a clean-room auditor reporting zero discrepancies. Holds (zero resets) on the complete delta<=2 corpus: 108 canonical events, all exact-Q. CONSEQUENCE: the c=0 pricing is unsound, so the delta=4 reduction 68 -> 6 is NOT available. Our ledger never used it -- the 18 dead delta=4 cells come from PARANOID c=2j pricing, which Pro proved locally sharp -- so no recorded count moves. This retires an assumption that had been UNASSIGNED to any thread.",
+  "receipts": "sol3/SOL3_2_REPORT.md"
+ },
+ {
+  "id": "measure:census-j0",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "every known 872 has j = 0 and beta = 0; every open cell has j >= 1",
+  "note": "Measured over 4,414 sampled census 872s across all three populated strata, plus Houston and our 873: j = 0 and beta = 0 on every single one. All 24 currently open cells have j >= 1 (7 at j=1, 13 at j=2, 4 at j=3), which is FORCED since the six-tie certificates proved any 871 has j >= 1. So a hypothetical 871 would be structurally unlike every object this campaign has ever held, at any length. Whether that is evidence or an artefact of how the census was generated is an open question put to Pro. If j >= 1 objects are genuinely absent at delta=5, where there is slack, that is a prior against their existing at delta=4, where there is none. PRO'S CALIBRATION, and it is sharper than ours: 4,414/4,414 is 'meaningful evidence against an 871, but not 4,414 independent Bernoulli trials -- the generation procedures probably remain inside broad saturated-forest basins'. He recommends a modest but real Bayesian penalty to j>=1 candidates rather than treating the absence as near-conclusive. Our original framing overstated it.",
+  "checker": [
+   "@PY",
+   "src/verify_census_j0.py"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "measure:mass10-census",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "checker": [
+   "@PY",
+   "src/verify_gamma_iso.py"
+  ],
+  "statement": "the l=2 census independently reproduced: 216,324 mass-10 circulations, exactly 14,400 admissible",
+  "note": "Fable originally flagged the l=2/l=3 circulation censuses as unverified enumerations underpinning 27 of the then-39 open cells -- the campaign's signature failure mode waiting to happen. Now discharged for both layers. For l=2, enumerating nonnegative integral circulations of mass 10 on Gamma by the five cycle-length partitions (10, 7+3, 6+4, 5+5, 4+3+3) over its 40 three-cycles, 90 four-cycles, 144 five-cycles, 480 six-cycles, 1,440 seven-cycles and 34,164 ten-cycles, deduplicated by vector, gives 216,324. Applying the parity condition q mod 2 in im(A) leaves EXACTLY 14,400, matching Pro and SOL-B. Max arc multiplicity 3, also as claimed. NOTE the parity condition does 93% of the filtering -- it is not decorative, and any engine that omits it over-counts by 15x. The mass-15 l=3 census and 6,408,453-cover entered-loop database are now independently verified (table:mass15-covers); only the four low-s (1,3) cells s=1..4 remain open.",
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "measure:orbit-cost",
+  "kind": "lemma",
+  "tier": "receipts",
+  "receipts": "runs/solb_3/s3_j2_x0_euler_closure_orbit_state_costs_receipt.json",
+  "statement": "the completed (2,1) x=0 closures cost exactly 622,185,073 states at s=3 and 1,416,575,257 at s=2",
+  "note": "The hashed s=3 receipt has status COMPLETE_VERIFIED (SHA-256 57b73d1b9dd976f1f02ce1908b1b9333e9e2adefd100c617ef3998a96ed41389): across 1,756 cover orbits its exact total is 622,185,073, with min 95,561, median 311,708.5, mean 354,319.5176537585 and max 2,138,876; the TSV sum, 70,240 kernel-record sum, closure audit and frozen expected total all agree. Orbit 0 costs 1,813,764 states, 5.12 times the mean, explaining why the earlier 8.79-billion single-cell extrapolation was 14.1 times too high for this cell. The completed s=2 receipt separately records 1,416,575,257 states, so 622,185,073 is not a universal x=0 cell cost. Interpretation correction: the historical count of 26 open x=0 cells meant the two then-open delta=3 cells plus 24 delta=4 cells; after the two exact closures the SOLB_3 report snapshot had 24 delta=4 x=0 cells. The later (1,3) s=11,10 support kills reduced the then-current delta=4 x=0 count to 22 = 9 at l=3 + 9 at l=2 + 4 at l=1, and closing s=9 made the historical checkpoint 21. The exact s=7,6,5,8 sweep now leaves 17 open x=0 cells = 4 at l=3 + 9 at l=2 + 4 at l=1. Multiplying 26 by the s=3 cost (~16.2 billion) was only a scale illustration, not a justified forecast across cells with different l, s and kernel populations."
+ },
+ {
+  "id": "obs:fiber-confinement",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "checker": [
+   "@PY",
+   "src/fiber_sweep.py"
+  ],
+  "deps": [
+   "thm:resolvable-design"
+  ],
+  "statement": "fiber pricing: marker changes c <= Delta, sharp -- too weak to filter cells",
+  "note": "SCOPE CORRECTED, and the correction is substantial. Our first form -- 'no object changes fiber at a free junction' -- is FALSE. On 1,111 regenerated probe parents (an independent thread's corpus, length ~925, genuine simple covering paths at 720/720) there are 18,736 marker changes at weight-3 junctions. Broken down by component type: good->good 1,293 preserved / **0 changed**; good->def 2,776 changed; def->good 1,041; def->def 14,919. So the marker is pinned ONLY between full (reset-good) components -- exactly the port theorem's hypothesis, which is what forces the transfer to be Q P^q. The 22,062-object census sweep saw zero violations because near-optimal objects are dominated by full components. USEFUL RESIDUE: a fiber change must be PAID FOR by a deficient component, and deficiency is a resource we already price by Delta. That is a sharper and more usable statement than the original, but it is weaker: every open cell has Delta >= 1, so every open cell contains deficient components. NOW PRICED EXACTLY AND CLOSED OUT. Pro's port calculation gives the local law z_1 != z'_1 => q+q' >= 2, hence c <= sum q = Delta, hence #fibers <= 1 + Delta + x in the j=0 sector. IT IS SHARP: a three-block chain 123456/0, 214563/2, 621453/0 has markers 1->2->6, both boundaries at weight exactly 3, disjoint supports, 78 vertices, and c = 2 = Delta -- a single q=2 component buys TWO marker changes. Verified here. VERDICT: fiber count is not a viable filter for the six cells (their deficiencies run 2..9 against only six fibers), and no bound charging one fiber change per two deficiencies, nor any floor(s/2) term without Delta, can be correct. DROPPED. REFINED A SECOND TIME by Sol#3, on a larger corpus (174,547 unique exact-simple words from 361,912 relocations): there ARE full-to-full weight-3 marker changes -- 552 of them -- so our 'full->full: 0 changed' on 1,111 parents was again a small-corpus artefact. Every one is REVISIT-PAID, and none survives the unrevisited or one-face restriction. Consistent with finding:no-phase-transport: a revisited component's transfer need not normalize <Q>. Correct statement is now: full->full weight-3 preserves the marker in the UNREVISITED sector only.",
+  "checker_needs": "core"
+ },
+ {
+  "id": "plan:l3-zdd-reuse",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "one mass-15 ZDD serves all nine (1,3) cells, not just s=1,2,3",
+  "note": "SUPERSEDED AS AN IMPLEMENTATION PLAN. Pro's structural economy was correct: d(C) = mu(C) - 1 is a circulation of mass 5l, so the outer multicover universe depends on l, not on s. But the exact mass-15 census and all 6,408,453 entered-loop realizations were materialized directly, so no outer ZDD is needed. The four open low-s cells s=1..4 must begin at selected-incidence overlays, kernels, ports and chronology; the s=5..9 queries are exact regression certificates."
+ },
+ {
+  "id": "plan:mass15-direct",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "the mass-15 census is tractable by direct enumeration: 110,126,456 raw tuples",
+  "note": "COMPLETED, with a more efficient implementation than this forecast. Pro reconstructed Gamma's directed simple cycle counts: 40/90/144/480/1,440/4,230/11,880/34,164/92,160/228,840/579,600/1,412,640/3,211,152 for lengths 3..15 (the first six match our own count exactly). Across the 17 partitions of 15 into parts >= 3 there are exactly 110,126,456 raw unordered cycle-multiset tuples before deduplication. The implemented parity-aware generator collapses that stream during generation rather than writing the forecast ~5.3 GB: 1,328,208 parity-admissible circulations, 1,865 orbits, 1,860 realizable. The entered-loop layer is also fully materialized and independently checked (table:mass15-covers)."
+ },
+ {
+  "id": "pred:871-candidate",
+  "kind": "lemma",
+  "tier": "sketch",
+  "statement": "Pro's named candidate if an 871 exists: (e,l,s,j,x,beta) = (1,3,9,1,0,0)",
+  "note": "HISTORICAL PREDICTION, now tested and dead: cellclass:d4-l3-s9 is exact canonical UNSAT. Delta=6, kappa=18. His reasoning was that (1,3) is the closest 871 profile to the observed l-heavy 872 population; it needs one anomalous colour and no long connector; s=10 had a genuine complete port-level configuration and died only because the repeated component's mandatory boundary support collided with the clean chains; moving to s=9 adds one unit of deficiency and permits Delta_A=2, the smallest change capable of repairing that service conflict. It was explicitly not positive evidence of nonemptiness. SUPERSEDED PIPELINE NOTE: s=5..8 are now exact canonical UNSAT and the mass-15 outer database is complete; only s=1..4 remain, beginning at the selected-incidence/kernel/port overlay."
+ },
+ {
+  "id": "proof:four-lemmas",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "Pro discharged the four L-tier lemmas: three written line-checkable, one declared false",
+  "note": "Answering our publication-tier question, he refused to leave ANY of the four as a standing hypothesis. (1) FIRST-OCCURRENCE NORMAL FORM -- a short theorem: list permutations by first-occurrence position, wt(pi_i, pi_{i+1}) <= t_{i+1} - t_i, so overlap-concatenation gives a superpermutation of length n + sum wt <= |S|; minimality forces termwise equality, hence every internal bridge permutation occurred earlier. (2) CANONICAL-TO-ALL-OBJECT SCOPE -- a paragraph: a minimum-length counterexample canonicalises without increasing length, so excluding all canonical paths up to L excludes all strings up to L; present it as minimal-counterexample induction, and state explicitly that the transformation is RUNG-preserving but not CELL-preserving. (3) OLD H2 -- false, see lemma:anomaly-ledger. (4) RESET STEP 5.4 -- a graph-bookkeeping lemma: a left-to-right scan of the block sequence is literally a walk through the auxiliary phase graph visiting every phase, hence it is connected, and the edge count gives q - 1 <= h + eta. Recommended proof stack: two theorems, one certified catalogue replacing H2, and the finite cell enumerations."
+ },
+ {
+  "id": "receipt:euler-x0-verified",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "receipts": "sol3/SOL3_5_REPORT.md",
+  "statement": "SOL-B's x=0 Euler certificate independently verified: 80/80 UNSAT",
+  "note": "Sol#3 re-verified all 80 x=0 instances over 5,005,681 states with code sharing nothing with the producing engine. This is the first artifact in the campaign that is both a negative result at j>=1 AND independently machine-checked -- the format that could go into a published proof. TWO CAVEATS: verification must RECONSTRUCT the closure, so it is checkable but not cheaply checkable; and the x=1 result (1.97e9 DP states) remains AGGREGATE-ONLY, i.e. not independently verified. The three (2,1) cells blocking a(6)>=871 are all x=0, so they fall in the verified regime."
+ },
+ {
+  "id": "risk:rooted-tree-completeness",
+  "kind": "lemma",
+  "tier": "sketch",
+  "statement": "Pro's self-identified weak point: completeness of the rooted incidence-tree generator",
+  "note": "HIS WORDS, unprompted: the place to attack his result is not the arithmetic but enumeration completeness at the interface between the clean-chain catalogue, the rooted incidence-tree generator, and the exact multi-path-cover generator. The completeness argument is that in a rooted bipartite incidence tree a non-root loop has a unique parent class -- zero earlier intersections would disconnect it, two would create a cycle. He asks for a SECOND IMPLEMENTATION to reproduce it first. The s=10 checker deliberately uses no symmetry quotient and allows metric improper transitions, removing two common sources of false zeroes. ACTION: assign this to a verification thread."
+ },
+ {
+  "id": "schema:obligation-hierarchy",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "METHODOLOGICAL NOTE, not a dependency: the four-level closing schema R0 -> R1 -> R2 -> R3, which organises the computations but proves no cell",
+  "note": "Pro's answer to 'what is the minimal refinement'. NOT 'restore all support'. Four levels: R0 port-only (superset of realizable port tuples; a zero is conclusive); R1 mandatory incidence obligations -- every physical block-start incidence is selected, a full boundary loop needs all five, and the boundary conflict cost omega <= Delta_A; R2 exact anomalous kernel with all joint path covers; R3 global support completion (circulation orbit, root-transversal, Gamma-TU dual, chronology, permutation support). R1 alone killed s=11 entirely and the full branch of s=10. Refinement policy by s: at s<=4 enumerate exact support immediately since sum |L_H| <= s+j <= 7; at 5<=s<=9 run R0 then R1 then exact kernels for residuals; at s>=10 R1 is extraordinarily effective. Sound at j=2,3 provided retained port tuples are a SUPERSET; colours share one kernel record each so HKHK needs no exception. At j=3, beta=0 the occurrence words number only 1 (multiplicity 4), 6 (3+2), 11 (2+2+2) up to renaming and reversal. *** DEMOTED FROM LOAD-BEARING 2026-07-28. This row was a tier-propagating dependency of cellclass:d4-l3-s9 and, by the weakest-link rule, was the single thing holding the effective tier of rung:872 -- the headline result -- at L. A fresh review found the edge should never have existed. THE SCHEMA IS AN ORGANISING DESCRIPTION of several independently sound computations; it contributes no completeness theorem to the verdict. Nothing claims 'R0..R3 are the only conceivable refinements, therefore stopping at R2 is complete', and nothing needs to: a genuine candidate cannot vanish under a sound NECESSARY-CONDITION filter, and once the complete R2 lift set is empty a further R3 cannot resurrect it. The implication actually used is thm:refinement-zero-soundness, which is elementary and now proved. *** THIS IS THE SECOND DEPENDENCY-GRAPH DEFECT OF THE SAME KIND, after the hidden pro-L3 edge: the graph must point at the IMPLICATION BEING USED, not at an umbrella description of the workflow. The row is retained as documentation and its relation to the cells is 'organised-as', not 'depends-on'."
+ },
+ {
+  "id": "scope:canonical-suffices",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "canonical-only cell kills still give ALL-OBJECT rung lower bounds",
+  "note": "Pro's clarification, and it settles a question we had been carrying. Any hypothetical superpermutation can be replaced by its first-occurrence representative without increasing length. That representative may land in a different (e,l,s,B) cell, but it stays on the same or a lower rung. So eliminating EVERY canonical cell at a fixed length eliminates every string of that length. Metric promotion improves the per-cell statement and makes the archive cleaner, but is NOT logically required for a global a(6) lower bound. This is why the ladder's 'canonical objects only' scope tag is a per-cell caveat, not a weakening of the rungs. PROMOTED 2026-07-26 on the L-tier audit: induction on length. Given a(6) >= L, any covering string of length L is shortest, hence canonical after trimming by pro-L1; its canonical parse lands in some cell of the delta level by confinement plus enumeration (V-2impl, metric, so it applies to any parse); all cells at that level dead for canonical objects gives the contradiction. The not-cell-preserving caveat on L1 does not bite because the argument only ever uses the UNION over a level -- which the ledger enforces mechanically via scope_of propagation, dead_for tags on all twelve L1-descendant cell classes, and the TOTAL_CELLS closure count. CHECKER: the argument's machine-verifiable content is the ledger's own scope discipline -- that every cell class descending from pro-L1 carries an explicit dead_for tag and that the per-delta closure counts are complete (TOTAL_CELLS). `ledger validate` enforces exactly that and is wired here as the checker; the induction itself is the line-checkable prose audited above. *** CHECKER AUDITED 2026-07-28 AND FOUND WEAK. Its checker is `ledger validate`, and the round-2 adversarial audit showed that validator accepting the DELETION OF THIS VERY ROW from rung:871's dependency closure, plus a blanket retag of every canonical-only kill as all-object. So the row claimed V-orch while its checker tested nothing about it. validate now rejects the deletion -- a rung resting on any canonical-only cell class must carry scope:canonical-suffices in its closure. IT STILL DOES NOT TEST THE INDUCTION ITSELF, and blanket retagging remains undetectable from the ledger. The MATHEMATICS is separately signed by that audit, conditional on the prior all-object rung and a semantically complete fixed-level partition; the tier rests on that, not on the checker.",
+  "checker": [
+   "@PY",
+   "-m",
+   "src.ledger",
+   "validate"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "table:M",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "the M(B) interval-gap chain table, B = 0..20",
+  "note": "Python and a C port agree on every value AND every unpruned prefix count; B=14..19 by full unpruned enumeration. M(B)-B reaches 8 only at B=14. EXTENDED 2026-07-26: M(6..9) = 11, 13, 14, 15, three-implementation verified -- bootstrapped by induction on budget, confirmed by an unpruned exhaustive census at budget<=9 (199,245 nodes, adjacency re-derived from the metric, max-chain counts 4/2/2/20 matching six_clean's EXPECTED_CHAIN_COUNTS), and reproduced by port_macros.enumerate_chains here. B=10..14 REPRODUCED 2026-07-26 by src/d3_cert_lib.m_table, the unpruned enumerator written for the delta=3 replay, run as `src/verify_d4_priced.py --rederive 14` (290s): 16, 17, 19, 19, 22, agreeing digit for digit. NOT counted as a third implementation at these budgets and the tier is unchanged -- that enumerator cross-checks its macro supports against port_macros, so the low-level semantics are shared; what it does add is a differently-written chain search over the range cellclass:d4-priced needs.",
+  "checker": [
+   "@PY",
+   "-m",
+   "pytest",
+   "src/test_superperm.py",
+   "-q",
+   "-k",
+   "M_table or interval_gap"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "table:mass15",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "the mass-15 l=3 outer circulation census: 1,860 realizable orbits",
+  "note": "Pro computed it; verified here. Pipeline: 110,126,456 raw cycle multisets over the 17 partitions of 15 into parts >=3 -> 1,640,928 syndrome-zero -> 1,328,208 distinct parity-admissible circulations -> 1,865 orbits under the twisted symbol action (sizes 144x7, 240x22, 720x1836) -> 1,860 integrally realizable by 27 distinct entered loops. Five orbits are NOT realizable, sizes (144,144,240,720,240) summing to 1,488, so labelled realizable = 1,328,208 - 1,488 = 1,326,720. VERIFIED HERE: both bundle checksums and all 22 internal checksums match; Pro's census verifier reproduces 1,328,208/1,865/rank 82/exact size distribution; his realization checker reproduces 1,860 realized, 5 unrealized with exact zero-state counts; the full mass-15 census REGENERATED from scratch in 11s gives a BIT-IDENTICAL admissible file. Crucially the mass-10 calibration path reproduces 216,324 distinct and 14,400 admissible -- numbers our own independently written src/verify_gamma_iso.py produced -- so this is genuine two-implementation agreement, not a replay. DEFECT: mass15_census_orbit_reps.bin is NOT order-reproducible (same set, 1,864 of 1,865 positions differ between runs; the quotient iterates a hash set). The five non-realizable orbits are identified by INDEX, so those IDs are meaningless after regeneration -- shipped 36 lands at regenerated 699. Use canonical keys, recorded in MATH 8.31.6, not indices. SCALE: 11s and ~475 MB, not the ~5.3 GB multi-hour job our spec predicted -- the syndrome filter cuts 110M to 1.6M during generation so nothing large reaches disk. The planned M5 Max bundle was cancelled as unnecessary.",
+  "deps": [
+   "thm:outer-k6"
+  ],
+  "checker": [
+   "/usr/bin/make",
+   "-C",
+   "pro/mass15/mass15_census_bundle",
+   "CXX=clang++",
+   "CXXFLAGS=-O3 -std=c++20 -mcpu=native"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "table:mass15-covers",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "the complete l=3 entered-loop realization database: 6,408,453 normalized 27-loop covers",
+  "note": "Pro materialized every 27-loop realization of the 1,860 realizable mass-15 circulation orbits. Totals 6,408,453 covers; per-orbit min 4, median 2,423, mean 3,445.4, max 9,576; 153,921,960 bytes packed, 31 MB compressed. CONSEQUENCE: the entered-loop layer of the l=3 family needs NO ZDD -- it fits in a direct memory-mappable database, and cover discovery leaves the low-s pipeline entirely. The frontier representation should start one layer later, at selected-incidence overlays t<=d, anomalous kernels, ports and chronology. All four remaining (1,3) cells s=1..4 share this one exact outer database; s=5..9 are now exact canonical UNSAT. VERIFIED HERE: both release checksums match, all 20 internal checksums OK, and Pro's independent verifier reproduces {\"orbits\":1860,\"covers\":6408453,\"verified\":true} on our hardware -- it re-derives each record's full 120-coordinate multiplicity vector rather than trusting the enumeration path or the earlier witnesses. SCOPE: kills no cell. It removes the largest missing discovery step from the l=3 family. See [[table:mass15]].",
+  "deps": [
+   "table:mass15"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd pro/mass15cover/mass15_cover_db_release && shasum -a 256 -c CHECKSUMS.sha256 >/dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "table:separator-skeletons",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "complete outer-branch skeleton index for the separator families: 1,078 skeletons",
+  "note": "The outer-branch enumerator, and the architectural choice that made it possible. A literal branch list fixing concrete ports is 720^(2*m_occ) -- not enumerable. Pro's CONNECTOR_SEPARATOR_THEOREM Section 5 licenses the alternative: data not fixed globally moves into the frontier records. So the branch space factors into a SKELETON (beta x anomaly shape x colour word x deficiency split x composition x cut positions -- exhaustively enumerated, completeness-critical) and PORTS (policy support-free-open-v1, enumerated inside segment records). CONTAINMENT is what makes it sound: every port rule preserves or enlarges the universe relative to any kernel-realizable route, so an EMPTY reference join over one skeleton kills that skeleton for every future kernel refinement. A cell zero = every alive skeleton joins empty + a cited kill for every dead skeleton. Sol-C's providers can therefore tighten the port policy later without invalidating anything already closed. VERIFIED HERE: 1,078 skeletons over the ten cells live when it started -- 923 alive, 155 dead by cited theorem (one-hole, F2, capacity sweep, at branch and shape-q granularity, sweep file sha-pinned). Every cell has multiset_match=True against an independent Cartesian re-enumeration and closed_form_ok=True against #words x C(Delta+q,q) x C(m_occ+m_sep,m_sep) per group; totals reconcile exactly. Three of those ten cells (e2_l2_s4_j1, e2_l2_s6_j1, e3_l1_s1_j1) have since died to Pro's Delta=4 and Delta=6 theorems, so the LIVE index is 857 alive / 116 dead over 7 cells. The open-port cross-check caught a genuine divergence -- its own sequential DFS wrongly intersected the policy-exact W3S sets with the restricted harness universe; producer and joiner were right, the validator was wrong, and it surfaced as only_joined>0 exactly as designed. SCALE CAVEAT, unresolved: open frontiers carry x720 P3/P5 factors. A tiny synthetic branch already yields a 182,664-record segment; real (2,2) cells plausibly reach 1e6-1e8 records per segment, needing signature-bucket sharding or a tighter port policy before materialization. The skeleton layer and its completeness proof are unaffected -- the scale problem lives entirely inside per-skeleton production. OPEN QUESTION for Pro (in SEND_TO_PRO_22.md): is SF0 the granularity his branch.json containment layering intends, or does he want port-fixed branches only downstream of kernel enumeration? Contract for Sol-C's providers is frozen at runs_segment/skeletons/INTERFACE-v1.json. SF0 CONFIRMED by Pro: support-free open ports are the correct outer-branch granularity and port-fixed branch.json objects are not required, PROVIDED five predicates hold -- (1) the skeleton list is exhaustive; (2) every frontier enumerates a superset of all physically realizable port assignments for that skeleton; (3) every interior boundary inside a segment is checked at its exact physical weight; (4) every separator-facing physical exit/start is retained in the segment record so the unmodified joiner recomputes the connector; (5) occurrences of one anomalous colour retain a common colour ID, so later kernel refinement binds them to one shared incidence context. Under those, an empty SF0 join is a valid kill for every future refinement, and port fixing belongs downstream. *** HIS WARNING, RELAYED: 'forget the interior anomalous exit' must NOT be taken literally. The chosen physical exit may be existentially unrestricted, but must still EXIST as a field in each segment record wherever it participates in a checked boundary. Omitting it from both record and local checker would be UNSOUND. Our P4 rule is phrased the way he cautions against, so this may have prevented an unsound kill. *** *** P4 WARNING RESOLVED 2026-07-27 (MATH 8.40): the audit found NO live soundness bug. Every boundary falls into an exhaustive taxonomy and no interior anomalous exit participates in a checked boundary -- clean-chain exit -> occurrence start is checked exactly via W3S/chain_before and uses the CHAIN's exit; occurrence exit -> chain start and occurrence -> occurrence across an empty sub-slot are relaxed to a free 720-start (a genuine superset); segment exit -> next segment start is always checked by the joiner with the exit always present; the route end has no boundary. But Pro's caution landed on the RECORD: there was no field and no checker to stop a later provider from tightening P4 and silently inheriting a relaxation it no longer makes, and physical_exit at the route end held a SENTINEL -- a wrong value in a rightly-named field. Repaired: P4 restated existentially; records carry occurrence_exits[] (null exactly where the exit commits to nothing, the permutation where load-bearing) and physical_exit_role in {chain-exit, occurrence-exit-enumerated, route-end-sentinel}; local_check_record recomputes each record from its own source description and REFUSES one that hides or over-commits an exit. Every emitted record is checked. *** SCALE CAVEAT ALSO RESOLVED, and not by tightening ports -- see thm:sf0-projection. *** SCOPE: LIVE_CELLS is now the four (3,1) j=2 x=1 cells; the index over them is 858 skeletons, 120 dead by citation (including Pro's one-colour-in-three-blocks kill as a cited dead_by tag on e3_l1_s1_j2, 20 skeletons), 738 alive. Enumerator selftest 4/4 with exact multiset and closed-form identities. *** SCOPE 2026-07-27: e3_l1_s1_j2 is DEAD as a whole cell (Pro, metric) so LIVE_CELLS is now the three cells e3_l1_s2_j2 / e3_l1_s3_j2 / e3_l1_s4_j2 -- 613 skeletons, 100 dead by citation, 513 alive. These are also the ONLY cells left in the entire frontier that have a separator at all: every other open cell has x=0. All three have x=1, so the single ordered composition of x into parts 1..3 is [1] and no multi-separator geometry survives anywhere. *** COMPLETENESS CAVEAT, see gap:beta-le-s-minus-1: this index is complete only RELATIVE to cells_39.json's beta branches, which silently implement beta <= min(j, s-1) with the s-1 half uncited. e3_l1_s2_j2 beta=2 is emitted by nothing. *** *** SUPERSEDED FOR CLOSURE PURPOSES 2026-07-27: THERE ARE NO x >= 1 CELLS LEFT. Pro finished the entire (3,1) j=2 x=1 family (s=1,2,3,4) by direct enumeration, and every one of the 17 survivors has x=0. The connector-separator factorisation, the SF0 skeleton index, the projection reduction and the v2 fixed-port refinement layer all apply ONLY to x >= 1, so none of them gates any open cell. Retained as verified machinery and as an honest record of what was built; it is not on the critical path and no further work should be spent on it unless an x >= 1 cell reappears. ***",
+  "deps": [],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd pro/r0r1/superperm_certificate_pipeline && @PY -c \"import json,glob,sys; bad=[]\nfor f in glob.glob('runs_segment/skeletons/*-skeletons-receipt.json'):\n    c=json.load(open(f))['crosscheck']\n    if not (c['multiset_match'] and c['closed_form_ok'] and c['alive']+c['dead']==c['independent']): bad.append(c['cell_id'])\nsys.exit(1 if bad else 0)\""
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "thm:872-saturated",
+  "kind": "lemma",
+  "tier": "sketch",
+  "statement": "RETRACTED -- FALSE. Not every length-872 superpermutation is saturated",
+  "note": "*** RETRACTED 2026-07-28. THIS THEOREM IS FALSE. *** An adversarial audit found a literal counterexample and we confirmed it with our own Path parser and is_superpermutation, sharing no code with the audit: data/witnesses_872/e0_l5.txt line 192, also present in data/872-nonstandard.txt, sha256 0beb1c3e927e6c7bb12844496c126928e4d0bb34109f3bf507fd0ccfe9fb20af. It is a genuine exact-simple length-872 superpermutation, 720/720 windows, waste 147, with (e,l,s) = (0,5,23), Delta = 2, beta = 0, kappa = 6. The theorem asserted Delta = 0 and kappa = 4(e+1) for EVERY 872; here Delta = 2 and kappa = 6 > 4. *** IT IS SYSTEMATIC, NOT A ONE-OFF: of 22,062 symmetry-distinct classes in the local corpus, 21,550 are saturated and 512 are NOT, and those 512 are exactly the 512 numerical failures of kappa <= 4(e+1). Sample profiles (e,l,s,Delta,kappa): (0,5,20,5,9), (0,5,21,4,8), (0,5,22,3,7), (0,5,23,2,6), (1,4,18,2,10). *** THE ERROR: the derivation universalized a bound that holds only for reset-GOOD objects. The corpus shows ZERO failures of the generalized reset bound kappa <= 5h + 4(eta+1) and zero failures of h <= Delta + beta, so the generalized form is the correct instrument and the raw 4(e+1) form is not. *** AND ITS CHECKER PASSED ANYWAY, as did ledger.py check with 0 failures and an [ok] on this row. The checker asserted the conclusion instead of testing it against the 44,121 stored renderings that refute it. This is the systematic-error mode we warned the red team about and then walked into ourselves. *** BLAST RADIUS: ZERO ledger rows depend on this one, and it is NOT a dependency of any delta=4 cell closure, so no cell verdict and no rung moves. What it does invalidate is the all-872 classification and pro3's census scope: its chain 196 -> 21 -> 6 -> 5 begins with saturation, and its j=0 proof feeds on Delta=0, beta=0, kappa=4(e+1). pro3 has been told. beta=0 and j=0 revert to empirically supported CONJECTURES (measure:census-j0). *** The beta=0 conjunct is not refuted by the corpus -- zero failures -- but it was not established by this proof.",
+  "deps": []
+ },
+ {
+  "id": "thm:anomalous-kernel-tiny",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "uniform anomalous-kernel theorem: the 50-cell frontier is one algorithm in (s,j,x,beta)",
+  "note": "Pro's answer to Ask B: what is scarce in the high-Delta cells is NOT deficiency and NOT the 720 vertices -- it is SPLIT SURPLUS s. For beta_H = 0, sigma_H = |L_H| - 1 and sum sigma_H = s, so the unique two-block component A has |L_A| <= s+1, |E_A| <= 5(s+1), |C_A| <= 4s+5. For s = 1,2,4 that is at most 2,3,5 loops and 9,13,21 classes. So a large Delta does NOT create a large anomalous object. The residual problem is: enumerate two-path covers of a tree component on <= 5 loops, then certify that its four physical ports admit no three-chain completion C_0, A_1, C_1, A_2, C_2. Pro also notes permutation support is NOT an independent bottleneck -- the cut system already partitions the 720 vertices. NOW UNIFORM. Pro confirms our proposed extension: sigma_H = |L_H| - 1 + beta_H so |L_H| <= s + 1 - beta_H -- cyclic components are SMALLER -- with |E_H| <= 5(s+1-beta_H) and |C_H| <= 4s+5-5beta_H. Globally: at most a <= j anomalous colours, m <= 2j-beta block occurrences, 4j physical ports, and r <= 2j-beta+1+x clean-chain slots, with sum of |L_H| over anomalous colours <= s + j - beta_A. Our guess of '(2j+1)-chain with 2j ports' was wrong in detail: it is 2j occurrences, 4j ports, 2j+1 slots. Crossing words like HKHK are carried automatically by the colour labels. Since j <= 3 on every open cell, the worst anomalous chronology has six block occurrences. NOW EMPIRICALLY CONFIRMED AT SCALE: Sol#3 reports ZERO failures across 244,674 objects and 1,419,277 components, with 69,532 components TIGHT -- so the bound is attained often and is the right bound, not a loose one. We spot-checked the identity sigma_H = |L_H| - 1 + beta_H and sum sigma_H = s on all 11 of our own witnesses: 0 failures, and Houston sits at max|L_H| = 25 against s+1 = 26. NOTE this is the first load-bearing claim of ours to SURVIVE Sol#3's corpora, which had refuted the marker hypothesis twice.",
+  "receipts": "sol3/SOL3_5_REPORT.md"
+ },
+ {
+  "id": "thm:confinement",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "B >= kappa = v - s + beta; B = v-s+j, x = e-j, 0 <= beta <= j <= e",
+  "note": "Derived independently by GPT-Pro (Euler characteristic on D) and by Sol #1. Verified on all 10 witnesses including Houston at B = v-s = 4 exactly.",
+  "checker": [
+   "@PY",
+   "-m",
+   "pytest",
+   "src/test_superperm.py",
+   "-q",
+   "-k",
+   "confinement"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "thm:connector-separator",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "long connectors are separators; x >= 2 factors as a meet-in-the-middle join",
+  "note": "Pro's answer on the four x>=2 cells: there is NO second resource that two long connectors must consume, and he advises against building a scalar theory for them. The right handle is that the m <= x long boundaries SEPARATE the route into m+1 exact weight-3 segments, joined only through physical boundary signatures: w=4 has just 30 ordered 2-symbol signatures, w=5 has 6, w=6 uses the exact relation on 720 endpoints. At x=2 only the decompositions 2 and 1+1 exist, the latter with <= 900 signature pairs. So enumerate segment records independently, key by boundary signature and open anomalous colour, join by disjoint union of class/loop/incidence masks. 'Sequential DP is carrying correlations through boundaries at which the problem can instead be factored.' This is an ARCHITECTURAL fix for the engine, not a theorem. *** SUPERSEDED FOR CLOSURE PURPOSES 2026-07-27: THERE ARE NO x >= 1 CELLS LEFT. Pro finished the entire (3,1) j=2 x=1 family (s=1,2,3,4) by direct enumeration, and every one of the 17 survivors has x=0. The connector-separator factorisation, the SF0 skeleton index, the projection reduction and the v2 fixed-port refinement layer all apply ONLY to x >= 1, so none of them gates any open cell. Retained as verified machinery and as an honest record of what was built; it is not on the critical path and no further work should be spent on it unless an x >= 1 cell reappears. ***"
+ },
+ {
+  "id": "thm:defect-coordinates",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "delta = l + sum_H (beta_H + t_H - 1) + sum_b (w_b - 3); in particular x = sum_b (w_b - 3)",
+  "note": "pro2's coordinate change, and the strongest candidate we have for a better proof architecture. With t_H the number of maximal weight-2 blocks occupied by incidence component H, B = sum_H t_H, and w_b the metric weight at each boundary between consecutive maximal weight-2 blocks: (i) j = beta + B - kappa = sum_H (beta_H + t_H - 1), immediate once beta and t are decomposed per component; (ii) x = e - j = sum_b (w_b - 3) over EVERY block boundary, whether or not the component colour changes -- this is the substantive step, obtained by matching the routing decomposition eta = eta_conn + eta_int + eta_rev against B - kappa, where a same-component boundary contributes w-2 to eta_int and 1 to t_H - r_H, hence w-3 to x, exactly as a cross-component boundary already does; (iii) delta = l + j + x. HENCE x = 0 IFF EVERY MAXIMAL-BLOCK BOUNDARY HAS WEIGHT EXACTLY 3 -- which is the precise semantic content of x, not the informal 'number of long connectors'. WHY IT MATTERS: every cell on the current frontier has x=0, so the entire remaining problem is ONE statement -- 'if every block boundary has weight 3 then l + sum_H (beta_H + t_H - 1) >= 5' -- rather than 17 cells. It also deletes the separator layer by construction: at x=0 there is no long-connector placement, no separator signature and no meet-in-the-middle resource. VERIFIED HERE on every object we possess: the n=4 minimal 33, all EIGHT n=5 minimal 153s across both populated strata, Houston's 872, and our 873. Both identities hold with zero mismatches, including the informative cases -- our 873 has x=6 with boundary weights {3:18, 4:4, 5:1}, and 4*1 + 1*2 = 6 exactly; Houston has x=0 with all three boundaries at weight 3. NOT VERIFIED: the general derivation of (ii) from our eta definitions is pro2's prose, checked here only by its consequences on 11 objects. The consequences are exact and the objects span every stratum we have, which is strong but is not a proof replay.",
+  "deps": [
+   "thm:confinement"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd src && @PY -c \"import sys,pathlib; sys.path.insert(0,'.')\nimport components as C\nbad=0\nfor name,n,s in C.load_cases():\n  p=C.Path(s,n)\n  if not getattr(p,'simple',True): continue\n  B=len(p.blocks); j=p.beta+B-p.kappa; x=p.e-j\n  sw=sum(r['w']-3 for r in list(p.crossings)+list(p.internals) if r['w']>=3)\n  if x!=sw or p.e+p.l != p.l+j+x: bad+=1\nsys.exit(1 if bad else 0)\""
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:defect-frontier",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "d(n) = 0,1,5 is the SATURATED FACET (n-3)!-1 of a (delta,Delta) frontier; the known a(7) bound forces the n=7 optimum OFF that facet",
+  "note": "A paper reviewer's contribution, verified here. The campaign had recorded d(n) = a(n) - B(n) = 0, 1, 5 as an unexplained sequence appearing nowhere in the literature, with no conjecture for its growth. THE EXPLANATION: F1, which is proved, says Delta + delta >= (n-3)! - 1. A SATURATED optimum has Delta = 0, so for it delta = (n-3)! - 1 exactly. At n = 4, 5, 6 that gives 0, 1, 5 -- the entire known sequence -- and Houston's 872 is indeed saturated, with Delta = 5l - s = 25 - 25 = 0 and delta = 5. So d(n) is not a one-dimensional mystery; it is the first three points of the SATURATED BRANCH of a (delta, Delta) frontier, with F1 as a supporting hyperplane. *** THE n = 7 CONSEQUENCE, WHICH IS NEW AND COSTS NO COMPUTATION: (7-3)! - 1 = 23, but the published a(7) <= 5906 gives d(7) <= 22 against B(7) = 5884. Since 22 < 23, F1 FORCES Delta >= 1. NO OPTIMAL SEVEN-SYMBOL SUPERPERMUTATION CAN BE SATURATED -- the n = 7 optimum is structurally unlike the n = 4, 5, 6 minima, and that follows from a proved inequality plus a known construction. *** A SECOND PREDICTION from F2 the same way: at n = 7 the general F2 reads 4*Delta + 5*delta + 6*q >= 115, so at Delta = 1, delta = 22 it forces q >= 1. A 5906-length optimum at the minimum allowed deficiency must contain CHRONOLOGICAL SPLITTING; with q = 0 it would need Delta >= 2. *** THE REFRAMING: the right general object is the frontier P_n = {(delta, Delta, q) : a covering path exists}, with F1 and F2 as supporting hyperplanes, and d(n) merely its projection onto the delta axis -- which is exactly why the scalar sequence looked unexplained. *** NOT CLAIMED: any improvement to the numerical a(7) interval, that n = 4, 5, 6 are the only saturated optima, or any lower bound on d(7) beyond what F1 and F2 give.",
+  "deps": [
+   "lemma:F1F2",
+   "lemma:F2-proof"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_defect_frontier.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:defect-transfer",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the four rungs are four quotients of ONE component-transfer theory; the anomaly ledger's c=2j is a cut count",
+  "note": "A unification pass, and it answers the question we asked: there is one post-867 mechanism, but it is not one scalar inequality. It is a MULTIGRADED FINITE-STATE COMPONENT-TRANSFER THEORY. *** THE MISSING COORDINATE is the SPLIT RANK q := B - kappa = j - beta. With it the coordinates close into exact additive gradings over components: s = sum_H (m_H - 1 + beta_H) is TOPOLOGICAL excess, q = sum_H (b_H - 1) is CHRONOLOGICAL excess. *** VERIFIED HERE over the WHOLE confinement universe at delta = 1..5, zero violations: B = 24 + delta - x - s (so B is independent of j), kappa = B - q, Delta = 5(delta - q - beta - x) - s, and Gamma := Delta + 5q = 5(delta - beta - x) - s. *** GAMMA IS THE REAL BUDGET and it explains an old retraction: Gamma is the FULLY INTERVALIZED budget, in which every component revisit is cut apart and reimbursed by the five units the revisit manufactures. That is exactly what broke `sum B_i <= Delta` in Sec 8.20 and retracted rung 871 once. Our (1,3) column's 'budget = 20 - s' IS Gamma. At fixed (delta,s,x,beta) both B and Gamma are INDEPENDENT of q -- which is why the same local catalogues recur across ostensibly different cells. *** THE MASTER CAPACITY THEOREM: with E the exceptional portfolio (beta_H > 0 or b_H > 1), h = |E|, and d(E) its certified budget consumption, h <= beta + q = j, the exceptional components occupy exactly h + q blocks, the clean complement lies in at most r = 1 + x + h + q exact chains, and kappa - h <= F_{1+x+h+q}(Delta - d(E)). *** THE ANOMALY LEDGER IS ITS COARSE SHADOW: set d(E) = 0, h <= j, q <= j, and it collapses to kappa <= j + F_{1+x+2j}(Delta) -- the paranoid c = 2j pricing. SO c = 2j IS NOT AN ABSTRACT PRICE PER ANOMALOUS COLOUR; it is the worst-case CUT COUNT h + q <= 2j. A formal sharpening follows, kappa <= j + F_{1+x+2j-beta}(Delta), pending a finite check that the cut lemma hides no phase-dependent cuts. *** THE FOUR RUNGS ARE FOUR QUOTIENTS of the same object, ordered by what they retain: linear resource potentials (F1/F2) < chain count and scalar budget (M, F_r) < exception and cut count (anomaly ledger) < full phase/port/layout/mask state (the delta=4 catalogues). WHAT IS GENUINELY DIFFERENT AT delta=4: at lower rungs the scalar projection is empty with positive margin, so a lossy quotient is harmless; at delta=4 it reaches EQUALITY, so the proof must inspect the fibers. The bespoke enumerations are not inelegant accidents -- they are the first place the proof reaches the integrality/compatibility boundary. Sol-B's frozen two-loop witness is the sharp illustration: scalar non-macro status determines neither impropriety nor P-orbit compatibility. NO THEOREM DEPENDING ONLY ON (delta,Delta,s,j,beta,kappa,B) CAN REPLACE THE delta=4 WORK. *** VERIFIED HERE: every identity above, and the (1,3) column reproduced from the closed forms alone -- B=28-s, kappa=27-s, Delta=15-s, Gamma=20-s, r = 1+x+h+q = 3 (the three exact chains we had been ASSUMING are now DERIVED), and D(s) = 4,5,4,3 exactly. *** NOT ABSORBED, and it says so: the 867 saturation theorem is external and prior; defect coordinates, confinement and the clean-macro lemma are inputs it organizes rather than re-proves; F1/F2 are classified as linear dual potentials but not derived; and the scalar theorem does not close every delta=4 cell.",
+  "deps": [
+   "thm:confinement",
+   "lemma:anomaly-ledger",
+   "table:M"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_defect_transfer.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:gamma-cover",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "circulation-completion certificate lambda(R) <= 5(s-beta) at j >= 1",
+  "note": "Under the Gamma identification the s-beta non-root loops are directed 5-cycles, so their sum is a nonnegative integral circulation of mass 5(s-beta) dominating 1_R. With D_Gamma the 30x120 node-arc incidence matrix, lambda(R) = |R| + min{1^T g : g >= 0, D_Gamma g = -D_Gamma r} is integral by total unimodularity, and feasibility needs lambda(R) <= 5(s-beta). Dual: a rational potential pi on the 30 vertices with D_Gamma^T pi <= 1 and |R| + (-D_Gamma r)^T pi > 5(s-beta) is line-checkable. RELAXATION: the completing circulation may use cycles of length != 5, so failure is conclusive but success proves nothing. Sound at j>=1 only if R is formed from the complete E_H, never one block support."
+ },
+ {
+  "id": "thm:gamma-homology",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "H_1 of the marked-loop 2-complex is Z^9, torsion-free; gives the conservation law [g] = -[t]",
+  "note": "Pro's moonshot, VERIFIED HERE IN FULL. Build X from Gamma (30 vertices, 120 arcs, the nonbacktracking directed-edge graph of K_6) by attaching one 2-cell along each of the 144 marked-loop directed 5-cycles: Z^144 -d2-> Z^120 -d1-> Z^30. Verified: rank(d1)=29 so the cycle lattice is Z^91; every 5-cycle indicator lies in ker(d1); rank(d2)=82; and in a spanning-tree gauge the 91x144 matrix has exactly 82 nonzero Smith invariant factors, ALL EQUAL TO 1. Hence H_1(X;Z) = Z^9 with NO TORSION. Two independent SNF implementations agree (hand-rolled integer SNF and sympy 1.14). Over F_2 this is a CSS code: 120 edge bits, 29 vertex checks, 82 face checks, 9 logical bits -- and the familiar rank-82 face code is exactly the parity condition 'd mod 2 in im(A)' already used by the mass-15 census, so the 9 homology coordinates are precisely what that filter does NOT see. CONSERVATION LAW: with mu the entered-loop multiplicity vector, d=mu-1, t=k-1 the split surplus and g=d-t the gap vector (masses 5l, s, Delta=5l-s), we verified the load-bearing step directly: for each of the six markers the 24 marked loops PARTITION the 120 classes, so all-ones is a sum of loop columns, hence d is in im(d2), hence [g] = -[t] in H_1. This is all-object (not canonical-only), global rather than per-edge additive, additive across separator segments, and Houston passes trivially (Delta=0 so g=0). S_6 STRUCTURE, also verified: the 40 directed triangles of Gamma collapse to exactly 10 homology classes indexed by the ten 3+3 partitions of {1..6}; they sum to zero, span H_1 over Q, and generate a sublattice of index EXACTLY 16 -- a nontrivial numeric prediction we reproduced independently. Suggests the rational homology is the 9-dimensional augmentation representation of S_6 acting on its ten 3+3 partitions, with a 2-adic lattice refinement. NOT YET DONE: annotating the catalogues with lambda(r)=Wr, the refined tables M(D,lambda) and F_r(D,lambda), and the R0/R1 rejection test. Those are the experiment, not the theorem. Gap-signature census over the 720 virtual states (Pro): q=0..4 gives 1/69/131/131/69 distinct integral H_1 signatures, so the invariant is neither trivial nor a mere renaming of the edge mask.",
+  "deps": [
+   "thm:outer-k6",
+   "thm:resolvable-design"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_gamma_homology.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:general-kernel",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "complete kernel generation beyond one-hole trees, including cyclic kernels",
+  "note": "Both extensions we asked for, and neither needs a new structural lemma. Multi-hole: give each selected loop an arbitrary nonempty incidence mask M_L and add L when r = |M_L cap C(S)| >= 1; for a tree r = 1 necessarily (r=0 disconnects, r>=2 creates cycle rank), with deficiency increment 5 - |M_L|. Cyclic: allow r >= 2, giving the exact cycle-rank increment Delta_beta = r - 1. Completeness by rooting at the least loop ID and ordering by distance; exact-once by deduplicating on (loop mask, selected-edge mask, class mask, beta, Delta). Regression counts: 144 one-loop full kernels, 720 one-loop deficiency-one, 1080 full two-loop trees, 360 full two-loop beta=1 -- the last two reproducing the marked-loop pairwise intersection counts of 1 and 2. *** SCOPE CORRECTED 2026-07-28, and s=9 no longer depends on it. The abstract completeness argument is VALID -- root at the least loop ID, order remaining loops by nondecreasing bipartite distance from the root, and every nonroot loop then meets the current selected class union in at least one class, so induction reconstructs any target kernel; the update identities dbeta = r-1 and dDelta = 5-|M| are exact and are re-derived in src/verify_refinement_zero.py from beta = |E|-|V|+1. TWO CORRECTIONS. (1) CYCLIC GENERATION MUST STILL PERMIT r = 1: a cyclic kernel may carry tree-like attachments, so requiring r >= 2 for every loop merely because the final kernel has beta > 0 would UNDER-GENERATE -- the campaign's characteristic failure. This is an implementation audit item, not a flaw in the theorem. (2) Distance ordering proves EXISTENCE of a generating order, not uniqueness; exact-once comes from deduplicating on the complete selected-edge mask, which determines the other state fields. Intermediate-state dedup is sound ONLY IF future transitions depend on nothing but the selected-edge set, the unused loop set and the remaining resource targets -- if states carry distinguished physical ports, block roles, skip-order obligations or chronology labels, those must join the key. The pure-kernel theorem does NOT license merging differently annotated route states. *** IT PROVES COMPLETENESS OF THE INCIDENCE-KERNEL UNIVERSE ONLY, not of the path-cover enumerator, proper/improper transition enumeration, port extraction, chronological skip obligations, symmetry quotienting, or any implementation prune. *** s=9 DOES NOT NEED IT: only Delta_A=0, beta_A=0 reaches R2 there, so the narrower full-incidence-tree case suffices, and the s=9 closure no longer cites this row. *** THEOREM PROMOTED L -> V-orch 2026-07-28, with the IMPLEMENTATION question split off. The abstract completeness argument is proved, and its small-case predictions are now checked against an INDEPENDENT BRUTE FORCE (src/verify_general_kernel_audit.py, 24 s): at two loops the generator and a direct enumeration agree on 437,760 kernels with SYMMETRIC DIFFERENCE ZERO, and all four ledger regression counts reproduce -- 144 one-loop full, 720 one-loop deficiency-one, 1,080 full two-loop trees, 360 full two-loop beta=1. The 31-mask offering, the edge-mask key's faithfulness, and the acyclicity of every one-loop component all hold. *** WHAT THE THEOREM DOES NOT COVER IS NOW A SEPARATE ROW: gap:kernel-generator-conformance. The theorem being true says nothing about whether OUR generator honours it, and the census cannot settle that -- see the next note.",
+  "checker": [
+   "@PY",
+   "src/verify_general_kernel_audit.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:hkhk-crossing",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the crossing pattern H,K,H,K is realizable at j = eta_rev = 2, beta = J_int = x = 0",
+  "note": "Pro's ten-block object, verified here: all 9 boundary weights exactly 3, 8 distinct loops with H at positions 3,9 and K at 8,10 giving the suppressed word HKHK, class supports pairwise disjoint, 210 distinct permutation vertices, budget 15 = Delta + 5*eta_rev = 5 + 10. So engines MUST carry two open colours jointly. Pro's finite enumeration adds that a PROPER INTERVAL-MACRO crossing needs Delta >= 5; the j=2 delta=3 cells have Delta = 2,3,4, so their crossing branch must use an exceptional colored block. BONUS: every loop of this object has marker 1, i.e. it is SINGLE-FIBER -- independent confirmation of obs:fiber-confinement on an object built for another purpose entirely.",
+  "checker": [
+   "@PY",
+   "src/verify_hkhk.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:l1-pentad",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "statement": "at l=1 the doubly-covered classes form exactly one marked loop (the pentad)",
+  "note": "Proposed via the outer-K6 circulation picture: q = Ax - 1 has mass 5, and 5 admits no partition into cycle lengths >= 3 except (5). CONSEQUENCE: all splits and all omissions sit on one pentad, so s is an s-subset of it and Delta = 5 - s -- a single finite statement covering what were then all 15 open l=1 cells instead of a 720-state search; eight l=1 cells remain open now. OUR TEST: an exact search found 7,360 distinct 25-loop covers (every class covered once or twice) and in EVERY ONE the doubly-covered set is exactly one marked loop; zero counterexamples. The search hit a 3M-node cap so it is NOT exhaustive. Note this test is independent of the outer-K6 isomorphism, so the theorem may be provable directly on the design. An earlier greedy sample found ZERO covers and proved nothing -- recorded so the empty-sample result is not mistaken for evidence. NOW A THEOREM given the isomorphism: mu is an integral circulation since every entered loop is a directed 5-cycle and Gamma is balanced, so d = mu - 1 is a nonnegative circulation of mass 5l; at l=1 the only cycle-length partition of 5 into parts >=3 is (5), so d is one directed 5-cycle = one marked loop Z, giving mu = 2 on Z and 1 elsewhere. Pro also confirms 8,780 = 8,390 + 390 covers and 1,756 = 1,678 + 78 orbits, cross-checked by (5/6)*10,068 = 8,390. NOW TWO-WAY: SOL-B gives two independent proofs plus the explicit outer-twisted isomorphism; Sol#3 verifies it in the abstract model with 144 pentads, 8,780 covers per pentad and 1,264,320 globally. The 1,756 C_5-orbits and 8,390/390 split are confirmed by three sources.",
+  "deps": [
+   "thm:outer-k6"
+  ],
+  "receipts": "solb/SOLB_2_REPORT.md"
+ },
+ {
+  "id": "thm:outer-k6",
+  "kind": "lemma",
+  "tier": "V-2impl",
+  "checker": [
+   "@PY",
+   "src/verify_gamma_iso.py"
+  ],
+  "statement": "the marked-loop design matches the directed-5-cycle/arc structure of the nonbacktracking edge graph of K_6",
+  "note": "VERIFIED HERE: Gamma has 30 vertices and 120 arcs, in- and out-degree 4, exactly 144 directed 5-cycles, each arc in exactly 6 of them, and pairwise block intersections {0:8856, 1:1080, 2:360} IDENTICAL to the marked-loop design. The F2 code im(A) is [120,82] with dual dimension 38, and spec(A A^T) = 0^38 2^10 5^16 6^10 8^10 9^16 14^9 18^10 30^1 exactly as claimed. ISOMORPHISM NOW VERIFIED HERE from Pro's explicit map (pro/pipeline/.../marked_loop_gamma_isomorphism.json): incidence preserved on 144/144 loops = 720/720 flags, point_map and loop_map both bijections. The l=1 fibre counts are three-way confirmed. The l=2 census is independently reproduced -- see measure:mass10-census -- and the mass-15 l=3 census is now two-implementation verified with its entered-loop layer materialized. Still unverified here: the 30 weight-8 dual words. ISOMORPHISM NOW PROVED by Pro: an explicit incidence isomorphism classes<->arcs and loops<->5-cycles, all 720 flags checked. So it is a real change of coordinates, not a coincidence of spectra, codes and intersection numbers. BUT the 'outer-twisted S_6-equivariance' is NOT proved and is likely misstated: the stabilizer of an oriented rotation class is C_6 (abelian) and that of a natural Gamma-arc is S_3 (nonabelian) -- both order 6 but NOT isomorphic, and any automorphism of S_6 preserves isomorphism type. Verified here. So the map is not the natural Gamma action precomposed with Out(S_6).",
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "thm:refinement-zero-soundness",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "an empty set at any reached refinement stage is conclusive, because a further refinement can only remove candidates",
+  "note": "The small theorem that REPLACES schema:obligation-hierarchy as the dependency of cellclass:d4-l3-s9. Fix a structural branch, let X be its genuine path candidates, and assume (H0) R0 completeness: every x in X induces a row rho0(x) in U0; (H1) R1 necessity: P1 holds of every R0 row induced by a genuine x; (H2) R2 lift completeness: the exact kernel/path-cover record induced by x occurs among the R2 lifts of rho0(x); (H3) completion soundness: that record passes the port-completion test. THEN either {u in U0 : P1(u)} = empty or {accepted R2 lifts of R1 survivors} = empty forces X = empty. PROOF: a genuine candidate produces a witness at every stage reached; contraposition. *** THE ASYMMETRY THAT LICENSES EARLY STOPPING is that a further refinement can only REMOVE candidates, never add one -- an empty set at R2 cannot be resurrected by R3. So no claim of the form 'R0..R3 are the only conceivable refinements' is made, and none is needed. The theorem asserts ONE-WAY CONTAINMENT of genuine candidates in the finite universes actually enumerated, nothing more. *** WHAT IT DOES NOT COVER, and these stay separate nodes: (H0)-(H3) themselves, the path-cover enumerator, port extraction, chronological skip obligations, symmetry quotienting, and every implementation prune. Given this campaign's repeated under-generation failures, pruning correctness must NOT be absorbed silently. *** VERIFIED HERE: the contraposition, and the s=9 branch arithmetic -- F_2(6)=17<18 kills beta=1 at R0 by capacity alone, Delta_A=1 and 2 end at R1 with zero survivors, and only Delta_A=0 reaches R2.",
+  "deps": [
+   "table:M"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_refinement_zero.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:resolvable-design",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "checker": [
+   "@PY",
+   "src/fiber_sweep.py"
+  ],
+  "statement": "the 144-loop design is RESOLVABLE: 6 parallel classes ('fibers'), one per marker",
+  "note": "NEW, and absent from all prior docs. For each marker m the 24 loops with marker m PARTITION the 120 rotation classes (verified 6/6, exactly 120 incidences each). marker(Lambda(z)) = z_1 for 720/720. P and Q both FIX z_1 (720/720); J MOVES it (720/720). So a clean transfer cannot change fiber -- only a paid connector or an exceptional E_(a,b) transfer can. Consequence that matters: a single-loop revisited component cannot change fiber even when the revisit RESETS the Q-phase, because resets move z_2..z_6 while the fiber is pinned by z_1 -- an invariant surviving exactly where lemma:reuse-determinacy died. Not per-edge additive, so MATH 8.9 saturation does not apply to it.",
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:revisit-survives",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "eta_rev >= 1 survives first-occurrence normal form, with x=0 and beta=0",
+  "receipts": "docs/pro_revisit_counterexample.txt",
+  "note": "Pro's five-block canonical example. Independently verified here: all four boundary weights exactly 3, blocks 2 and 4 share loop 1:[23456] with disjoint supports of sizes 3 and 1, four distinct loops over five blocks, zero intermediate windows in the bridges, 18 classes = 108 vertices. Refutes the no-revisit route to c=j and REOPENS delta=3. PRECISION (Sol#3): eta_rev equals the CIRCUIT rank (undirected nullity) of the component-route multigraph, NOT Eggan's directed cycle rank. Our sum(r_H - 1) is algebraically identical to X - kappa + 1 and agrees on all witnesses."
+ },
+ {
+  "id": "thm:root-transversal",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the j>=1 coverage theorem: tau(R) <= s - beta over complete E_H",
+  "note": "THE MISSING j>=1 TOOL. Root one loop r_H per component; let S = union of classes selected THROUGH the roots and R = complement. Every C in R has a selected incidence to a non-root loop, and there are exactly v - kappa = s - beta non-root loops, so R must be covered by at most s-beta of them. Uses no chronology, no transfer classification, no first-occurrence normalization. Has a fractional-packing dual: weights y_C >= 0, zero on S, with sum over each non-root loop <= 1; then sum y_C > s-beta is a machine-checkable non-lift certificate. Subsumes the eight-class certificate as the special case where R holds an independent set U with |U| = 8 > s-beta = 7. For the six delta=3 cells (all beta=0) only s in {1,2,3,4} non-root loops exist, so an independent residual set of size s+1 kills the skeleton. IMPLEMENTED AND VALIDATED here (src/root_transversal.py): on the j=0 residual (1,3,s=7,Delta=8) it gives |R|=28, tau(R)=8 > capacity 7 -> dead, and the largest independent subset is exactly 8, recovering Pro's certificate as the independent-set special case. NOTE it is a certificate CHECKER, not a standalone cell killer: it bites only once component roots are pinned, so it needs skeletons from the colored engine.",
+  "checker": [
+   "@PY",
+   "src/root_transversal.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:s1-proper",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "s=1 forbids every improper weight-2 transition, forces beta=0, and caps components at 2 loops",
+  "note": "Pro, METRIC and global. At s=1, sum_C (deg C - 1) = 1 so exactly one class has selected degree 2. A genuine improper transition needs three distinct selected generators x, y, shift(y) in one class (if shift(y)=x the target is the already-visited source start), so deg >= 3 and surplus >= 2 -- contradiction. Hence every weight-2 transition is PROPER. A cycle needs two split classes, so beta = 0. And sum_H sigma_H = 1 with sigma_H = |L_H|-1 gives exactly one two-loop component, all others singleton loops. CONSEQUENCE: across all FIVE currently open s=1 cells there are no exceptional E_(a,b) transfers at all and every one-block component has the exact interval-macro interface in the UNRESTRICTED metric model -- so certificates there need no canonicalization. PROMOTED 2026-07-26 on the L-tier audit: stronger than recorded. Every non-logical step is finite and machine-checked in src/verify_ltier_identities.py -- the 720x720 scan giving the weight-2 successor set as exactly {tau2(u), shift^2(u)}; u, shift(u), shift^2(u) pairwise distinct, one rotation class, three distinct marked loops; and the flag bijection. The remaining prose is two lines of counting. No canonicalization enters, so the all-objects tag on cellclass:d3-s1-dead is safe.",
+  "checker": [
+   "@PY",
+   "src/verify_ltier_identities.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:separator-proved",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "the connector-separator factorisation is now a theorem with a reference join checker",
+  "note": "Upgraded from design. With the anomalous kernels, their shared successor maps, all block occurrences and physical ports, the chronological colour word, and the long-boundary positions/weights all FIXED GLOBALLY, deleting the m long boundaries splits the route uniquely into m+1 segments, and complete routes are in BIJECTION with tuples of segment records satisfying local legality, segment order, the same global kernel assignment, an exact partition of occurrence IDs, pairwise-disjoint clean masks, correct resource totals, exact connector weights and all skip-precedence obligations. Route-to-segments is restriction; segments-to-route is concatenation over the prescribed bridges. A colour crossing a separator is not independently chosen on the two sides because both records reference the same kernel. Signatures (30 at w=4, 6 at w=5, 1 at w=6) are hash keys only -- the checker always recomputes the exact metric weight including the load-bearing exclusion of a longer overlap. This originally unblocked 17 x>=1 cells; seven remain open after Pro's one-component closures. *** SUPERSEDED FOR CLOSURE PURPOSES 2026-07-27: THERE ARE NO x >= 1 CELLS LEFT. Pro finished the entire (3,1) j=2 x=1 family (s=1,2,3,4) by direct enumeration, and every one of the 17 survivors has x=0. The connector-separator factorisation, the SF0 skeleton index, the projection reduction and the v2 fixed-port refinement layer all apply ONLY to x >= 1, so none of them gates any open cell. Retained as verified machinery and as an honest record of what was built; it is not on the critical path and no further work should be spent on it unless an x >= 1 cell reappears. ***"
+ },
+ {
+  "id": "thm:sf0-projection",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "the SF0 port dimension contributes a factor of ONE: verify_join projects to a rectangle",
+  "note": "The scale route, and the argument against the alternative. verify_join reads a segment record through only NINE fields (R); it demands exact resource totals (S); and for a fixed layout and chain assignment the support-free-open policy's output is a RECTANGLE in (start, exit), with interior occurrence starts absent entirely (P). Hence the port dimension contributes a factor of one and the x720 P3/P5 blowup that was the standing scale caveat on table:separator-skeletons simply does not enter a reduced join. Two further exact reductions: the last segment has no exit (E), and adjacent equal-spec anonymous sub-slots are interchangeable (I). Streaming the larger side against the smaller turned a 133s memory-guard failure into 4ms. WHY NOT TIGHTEN PORTS INSTEAD: tightening buys nothing the projection does not already buy, and every tightening is a new place an UNDER-GENERATING producer can hide. Relaxations are sound for kills; restrictions are not. Consequently reduced_segment now REFUSES to run under a restricted harness port universe rather than silently under-generating, since the rectangle reduction does not model the producer's chain-start filter. EVIDENCE (p4_containment_audit.py, reproduced here cold in 33.7s over 7 synthetic skeletons spanning all three families): 22,681 fixed-port records and 372 fixed-port joined routes ALL CONTAINED; the last frontier's exit provably unread (corrupting it leaves 17,280 and 86,400 joined tuples identical); chain_after/before/between subset of the free orbit on 1,736 chains; the local checker refuses all four mutilations (drop occurrence_exits, wrong role, corrupt masks, forget load-bearing exit); and the reduction AGREES WITH PRO'S UNMODIFIED join_frontiers on 4 branches. Tier V-orch not V-2impl: the reduction theorems R/S/P/E/I are our own prose validated empirically, and only the acceptance predicate has a second implementation. *** SUPERSEDED FOR CLOSURE PURPOSES 2026-07-27: THERE ARE NO x >= 1 CELLS LEFT. Pro finished the entire (3,1) j=2 x=1 family (s=1,2,3,4) by direct enumeration, and every one of the 17 survivors has x=0. The connector-separator factorisation, the SF0 skeleton index, the projection reduction and the v2 fixed-port refinement layer all apply ONLY to x >= 1, so none of them gates any open cell. Retained as verified machinery and as an honest record of what was built; it is not on the critical path and no further work should be spent on it unless an x >= 1 cell reappears. ***",
+  "deps": [
+   "thm:separator-proved",
+   "table:separator-skeletons"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "cd pro/r0r1/superperm_certificate_pipeline && @PY p4_containment_audit.py >/dev/null"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "tool:r0r1-filter",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "receipts": "pro/r0r1/superperm_certificate_pipeline",
+  "statement": "the generic R0/R1 obligation filter, verified on our hardware",
+  "note": "Pro's delivery, tar.gz sha ad0fa38a... verified, 43/43 internal checksums OK, and `pipeline.py self-test --level obligations` passes here in 56s reproducing s=11 (1576 in -> 0 R0 -> 1576 R1 -> 0 residuals) and s=10 (2448 -> 0 -> 2448 -> 0) exactly. Checks six obligations per candidate: exact physical boundary weights; disjoint clean class/loop/incidence/permutation masks; every anomalous block start forces the incidence (rotClass(a), genLoop(a)); every full boundary loop forces all five; omega_H <= Delta_H; and CROSS-COLOUR ownership disjointness -- at j>=2 a class known to belong to colour K forces an omission in every boundary loop of colour H containing it, priced BEFORE omega_H. That last one is new and is exactly where a hand-rolled filter would be unsound. FALSE-ZERO CONTAINMENT: UNSAT is returned only when metadata says complete=true AND candidate_count matches the stream; a mismatch raises and anything partial returns UNKNOWN. That is the trust boundary letting R1 sit ahead of the exhaustive closure -- an R1 hole can only leave the closure MORE work, never create a false negative."
+ },
+ {
+  "id": "update:no-positive-evidence",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "after the s=9 zero, NO individual cell has positive structural evidence for an 871",
+  "note": "Pro's own stated criterion, given before the result and now met. He singled out (1,3) s=9 because it was the first cell where Delta_A=2 could repair the mandatory-support collision that killed the concrete s=10 configuration. Sol-B closed it with exact kernels. His update, verbatim in substance: do NOT simply transfer the probability to s=8; the posterior for the WHOLE (1,3) family should drop materially; 'a strong s=9 zero after exact kernels would move me from s=9 is the named candidate to no individual cell has positive structural evidence'; and the s=10 configuration then looks 'less like the edge of a real basin and more like the closest point of an infeasible port manifold'. OPERATIONAL CONSEQUENCE EXECUTED: the remaining measured R0/R1/R2 queue ran in order s=7 -> s=6 -> s=5 -> s=8. All four are exact canonical UNSAT with zero completions under owner, independent and live source-pinned replay."
+ },
+ {
+  "id": "wip:l1-s2-delta3",
+  "kind": "lemma",
+  "tier": "sketch",
+  "statement": "IN PROGRESS, no cell moves: (3,1) s=2 j=3 x=0, and a sharpened phase inequality",
+  "note": "pro2's interim report on the l=1 sweep's second cell. NOTHING IS CLOSED and the frontier does not move; recorded so the partial state is not lost and so the error pattern is visible. WHAT IS ESTABLISHED: J_good=0 closed by a large physical relaxation (all 27,730 packet-surviving overlays UNSAT); beta=1 closed in a scratch run whose ledgers have NOT been reconstructed into a reproducible release. WHAT IS OPEN: in the hard beta=0, h=3, J_good=1 layer, 3,480 relaxed candidates survive out of 182,460 in-branch overlays (from 8,780 entered-loop covers x 80 overlays = 702,400); the one-bad-endpoint chronology has been scanned on ONE shard only, leaving 700 survivors with seven shards outstanding; and J_good=2,3 have received no exact component-mask sweep at all. *** THE NEW MATHEMATICS, verified here arithmetically: the sharpened phase-connectivity inequality q - 1 <= J_good + R_int, where R_int counts maximal bad runs with good material on BOTH sides -- endpoint bad runs supply no phase-graph edge. On this cell kappa=23, h=Delta+beta=3, g=20, B-kappa=j-beta=3=J_good+J_bad, so at J_good=1 there are 21 good blocks, and 21 distinct cut states at four per Q-packet force q>=6, hence R_int>=4. Every one of those numbers reproduces from our own tables. *** A THIRD SELF-CAUGHT OMISSION IN THIS REGION. pro2 has now corrected itself three times in the phase-cactus area: (1) linearizing the auxiliary phase graph (SUPERSEDED_PHASE_PATH_ATTEMPT.md, which cost a cell); (2) requiring good material at BOTH path endpoints, which omitted the legal one-bad-endpoint chronology; (3) omitting the case where both blocks of a split full component lie in the SAME good run -- they cannot be consecutive since wt(b, tau2(b)) = 2 would merge them into one maximal weight-2 block (CONFIRMED HERE on 720/720 states), so exact full-component dynamics force the other three states of b's Q-orbit between them: a 'double-reset module'. pro2 states plainly that a complete all-shard rerun with the double-reset code is REQUIRED before any certificate is packaged, and that on the hardest shard it did not change the survivor count (2,844). Three self-caught errors is good practice and bad news about the terrain; nothing from this layer should be recorded as a kill without a replayed release. *** ONE CORRECTION TO OUR OWN ANALYSIS: we had read BP's refined F1 as 'tight' on this cell (J_good <= 4(Delta-1) = 8). It is not the binding constraint -- block excess B-kappa = j-beta = 3 binds, and BP is slack by 5. BP's refined F1 is decisive only at Delta=1 where it forces J_good=0; from Delta=2 up, the block-excess identity is doing the work. *** ROUND 2, 2026-07-27: TWO BRANCHES CLOSED, CELL STILL OPEN, frontier unchanged at 9. (a) beta=0, h=2 is CLOSED: equality forces 21 good components with exactly three split into two blocks, two bad trees of deficiencies 1 and 2, no bad revisit, and 24 good cut states filling six complete Q-packets -- all verified here, including that q=6 is EXACTLY TIGHT against q <= 1+h+eta = 6. A relaxation retaining only component ownership inside Q-packets (forgetting ports, chronology, complementary-cut consistency and first-occurrence obligations) tested all 322,010 in-branch overlays of the 702,400 outer universe and found ZERO packet-feasible. (b) beta=0, h=3, J_good=1 is CLOSED by one complete direct sweep: 182,460 branch overlays, 0 UNKNOWN, 0 SAT residuals, 3,237,103,200 bad-block orders, 18,990 admissible physical gap modes, 20,340 exact module-cover calls, maximum surviving DP frontier 1. *** OUR METHODOLOGICAL RECOMMENDATION WAS ADOPTED AND VINDICATED: pro2 removed the union prefilter from the load-bearing searches entirely and replaced handwritten chronology classes by mechanical enumeration, with a separate verifier scanning all 2^6 good-gap masks and both q values to derive exactly eight admissible (mask,q) pairs. The union relaxation had left 3,480 survivors needing further work; the exact solver kills all 182,460 outright. Dropping the prefilter was both safer and stronger. *** STILL OPEN: beta=0 h=3 J_good=0 is reduced but its ledger is incomplete -- the chronology is FORCED to seven good runs of lengths 3,3,3,3,3,3,2 with q=7 (verified here: six bad blocks give at most seven runs, one-hole bad trees cap each run at three by the four-full wall, 6*3+2 = 20, and the minimum two run lengths 2+3 = 5 > 4 so no two runs share a packet), and an alternating subset DP returns 0/18 on the first packet-feasible cases in ~0.6s, but the full census did not finish. J_good=2,3 have had no sweep. beta=1 remains closed-in-scratch and not reproducible; pro2 accepted the offer of a slot to package it. Neither the J_good=1 directory nor the second full C++ replay is packaged. *** The delta2_l1 release was RE-CUT PORTABLE (sha d37d91016ba1e56345575517b0ba365c7108a680fbb259f1cc5d2c3779c84150), closing our complaint about hardcoded sandbox paths.",
+  "deps": [
+   "lemma:block-packet",
+   "lemma:pro-reset"
+  ]
+ },
+ {
+  "id": "wip:l3-s3-reduction",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "(1,3) s=3: beta=1 CLOSED metrically; the beta=0 sector count is WITHDRAWN pending relicensing",
+  "note": "pro2, s=3 only -- it left s=4 untouched as coordinated, so no collision with Sol-B. THE CELL IS NOT CLOSED. *** beta=1 IS CLOSED, and METRIC/all-object: v=27, kappa=v-s+beta=25, B=kappa=25 so there are no repeated components; sum(|L_H|-1) = s-beta = 2 gives one cyclic component K with two or three loops, and after removing K the remaining 24 components have at most two loops each and so cannot carry an improper transition (which needs three selected generators in a class). Those 24 lie in at most two exact chains; if d_K >= 1 the clean deficiency is at most eleven and F_2(11) = M(7)+M(4) = 13+10 = 23 < 24, so K must be FULL -- but the complete full rank-one one-block catalogue gives 360 kernels at |L_K|=2 and 8,160 at |L_K|=3, with ZERO one-block metric trails. *** INDEPENDENT AGREEMENT: Sol-B closed beta=1 for s=2,3,4 from the same catalogue (360 / 8,160 / 158,400, zero covers) with owner and independent receipts. Two threads, same branch, same conclusion, arrived at separately. *** beta=0 REDUCED: kappa=24, B=25, exactly one tree component A in two blocks, sum(|L_H|-1)=3 so |L_A| <= 4. If every block followed proper interval dynamics the 25 blocks would form one exact chain of budget 12+5 = 17, against M(17) = 24 < 25 -- so EVERY SURVIVING CANDIDATE MUST CONTAIN AN IMPROPER TRANSITION. A full tree is skip-free, so A is deficient; an improper transition needs local surplus >= 2, so |L_A| in {3,4}; and d_A >= 5 dies on F_3(7) = 21 < 23 clean components. Then d_A = 1 dies by an analytic collapse: the skipped proper interval must be the EARLIER block under first-occurrence normal form, deleting it leaves two clean chains joined at an exact weight-FOUR boundary with 23 components and clean deficiency eleven, capacity F_2(11) = 23 is exactly attained and ONLY at budget splits (4,7) and (7,4), and the independently verified two-chain tie certificate checks every maximizing chain and every relative S_6 orientation at those budgets: 1,440 raw pairs -> 2 class-disjoint -> 2 loop-disjoint -> ZERO at weight four. *** REMAINING: six sectors, (|L_A|, d_A) in {3,4} x {2,3,4}, with A in two blocks and using at least one improper transition. The three-loop metric catalogues already exist in pro1's (2,2) s=2 release -- 6,842 / 6,130 / 4,732 normalized two-block records at d=2,3,4, already checked inside its 24-billion-orientation matrix; the four-loop records come from the same rooted-tree generator. No new structural theorem and no new outer mass-15 enumeration is needed. VERIFIED HERE: every scalar above -- kappa, B, the surplus identity, M(4)=10, M(7)=13, F_2(11)=23<24, M(17)=24<25, F_3(7)=21<23, and that (4,7)/(7,4) are the ONLY budget splits attaining 23. *** A SOUNDNESS ISSUE IT CAUGHT AND ROUTED AROUND: the archive contains two contradictory proof-tier documents -- one holding that the 25 metric one-block exceptions fail first-occurrence chronology so the canonical one-block tree reduction is valid, and a later publication audit recommending that 'broad one-block tree => proper-only' NOT be stated and complete local generation be used instead. Rather than resolve it, pro2 will let the finite join allow one complete local exceptional record wherever it occurs; since total surplus is three there can be at most one such three-/four-loop exception, so the eventual zero is sound under EITHER reading of H2. That is the right instinct and we should settle the documentation conflict on our side regardless. *** SIX-SECTOR COUNT WITHDRAWN 2026-07-28. Sol-B round 10 found a load-bearing proof-scope error in the step WE relayed and in pro2's own reduction. The local lemma is TRUE -- a full connected beta=0 incidence tree contains no selected improper weight-two transition. The inference from it is NOT licensed: M(17) < 25 excludes only the case where ALL blocks are interval macros, and a full multi-loop tree that is skip-free can still fail to give two interval macros when its proper ribbon cycle is cut into two chronological blocks. Sol-B froze the exact witness -- a full two-loop tree, beta=0, deficiency 0, 9 classes, 10 incidences, ZERO selected improper targets, proper cycle of 10 arcs splitting into blocks of 6 and 4 with cut states z1=651234 and z2=134652 where z2 is NOT in z1's P-orbit. So the split alone supplies the non-macro and no improper transition is forced. WHAT SURVIVES: beta=1 is dead and unaffected (metric, via F_2(11)=23<24 and the empty rank-one one-block catalogue); d_A <= 4 by pure capacity (F_3(7)=21<23); |L_A| <= 4 from sum_H (v_H-1)=3 [CORRECTED 2026-07-28: this note read '|L_A| <= 3'; the correct bound is FOUR, since the split component alone can carry all three surplus units. The final archive does cover |L_A| = 4]; and the split component is multi-loop. WHAT IS WITHDRAWN: that A is deficient, that |L_A| >= 3, and hence the restriction to {3,4} x {2,3,4}. The d_A=1 analytic collapse kills only covers that USE an improper chord; the proper d_A=1 case was justified by the withdrawn inference and is REOPENED. The beta=0 envelope needs relicensing before any sector search. THIS ERROR WAS OURS -- we generalized pro2's s=3 chain to s=4 and relayed it back as established; we had flagged the skip-free step as unverified but asserted the conclusion more confidently than the flag warranted.",
+  "deps": [
+   "table:M",
+   "thm:confinement",
+   "lemma:pro-L3"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_l3_s3_reduction.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "wip:pro3-census-stage1",
+  "kind": "lemma",
+  "tier": "agent",
+  "statement": "pro3 stage 1: n=5 gate passed and (5,0,0) killed; its j=0 proof is INVALIDATED by the saturation retraction",
+  "note": "pro3 was commissioned to classify the delta=5 / length-872 census, downstream of thm:872-saturated. WHAT STANDS: it passed the n=5 gate -- reproducing the small-case census against known ground truth before touching n=6, which is the right order and was not asked for -- and it killed the (5,0,0) profile. It also caught defect:confinement-cells-l0-default in our own tooling, correcting our quoted scope from '190 -> 15 -> 5' to '196 -> 21 -> 6 -> 5'. *** WHAT DOES NOT STAND: its j=0 proof. That argument feeds on Delta=0, beta=0 and kappa=4(e+1), all taken from thm:872-saturated, WHICH IS FALSE AND RETRACTED -- 512 of 22,062 symmetry-distinct classes in the local corpus are not saturated, and those 512 are exactly the 512 numerical failures of kappa <= 4(e+1). The whole census SCOPE it was given collapses with it. j=0 and beta=0 revert to empirically supported conjectures (measure:census-j0); the corpus shows zero counterexamples to either, but neither is proved. pro3 has been told. *** NOT ON THE CRITICAL PATH. This is classification of length-872 objects, not closure of a delta=4 cell, so nothing under rung:872 moves either way. Per the north star it stays parked until (1,3) s=3 j=1 x=0 closes. Blocked on table:mass15-covers (~30 MB) if resumed. Tier receipts: the gate and the (5,0,0) kill are pro3's own receipts, not replayed here. *** TIER agent, NOT receipts: nothing from pro3 is on disk here -- no report file, no release, no hash. The n=5 gate and the (5,0,0) kill are its word. The one part of this row we DID verify independently is the defect it found in our tooling, which has its own row and its own checker.",
+  "deps": [
+   "thm:872-saturated",
+   "measure:census-j0",
+   "defect:confinement-cells-l0-default"
+  ]
+ },
+ {
+  "id": "bound:houston-872-upper",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Houston's 872-symbol word is a superpermutation on six symbols, so a(6) <= 872",
+  "deps": [],
+  "receipts": "witnesses/houston_872.txt",
+  "note": "The checker is a stock-Python, source-readable verification independent of the lower-bound machinery. It hash-binds Robin Houston's 2014 word, checks length 872, enumerates all 720 permutations of 123456, and verifies that every permutation occurs as a substring. This row establishes the upper bound only.",
+  "checker": [
+   "@PY",
+   "witnesses/verify_witnesses.py"
+  ],
+  "checker_needs": "core"
+ }
+]

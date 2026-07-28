@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "The minimal superpermutation length on six symbols is 872"
+message: >-
+  If you use this proof or its artifacts, please cite it. This is a
+  provisional research claim pending independent human review.
+type: software
+authors:
+  - given-names: Vlad
+    family-names: Gheorghe
+    email: vlad.proex@gmail.com
+abstract: >-
+  An auditable computer-assisted proof that a(6) = 872, the minimum length of a
+  string on six symbols containing all 720 permutations as contiguous
+  substrings. The upper bound is Houston's 2014 witness and is an input to this
+  work. The new content is the lower bound: no superpermutation of length 871 or
+  less exists, established by showing every one of 209 cells of a finite
+  partition of the possible defect structures is empty. The mathematics, search
+  and proof engineering were carried out by AI systems under human direction.
+keywords:
+  - superpermutation
+  - combinatorics
+  - computer-assisted proof
+  - OEIS A180632
+license: MIT
+repository-code: "https://github.com/vlad-ds/a6-872-proof"

@@ -1,0 +1,32 @@
+{
+  "class_disjoint_ordered_pairs": 720,
+  "failures": [],
+  "implementation": "fresh construction from S_6; no import from package or supplied P4 checker",
+  "per_source_histograms": {
+    "class_disjoint_candidates": {
+      "1": 720
+    },
+    "exact_w3_candidates": {
+      "6": 720
+    },
+    "same_marker_candidates": {
+      "2": 720
+    },
+    "virtual_input_candidates": {
+      "6": 720
+    }
+  },
+  "universe": {
+    "incidences_per_loop": [
+      5
+    ],
+    "marked_loops": 144,
+    "q_orbit_sizes": [
+      4
+    ],
+    "q_orbits": 180,
+    "rotation_classes": 120,
+    "states": 720
+  },
+  "verdict": "HOLDS"
+}

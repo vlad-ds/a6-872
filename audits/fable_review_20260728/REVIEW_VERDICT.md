@@ -1,0 +1,47 @@
+# Independent review verdict — a(6) = 872 handoff, 2026-07-28
+
+Reviewer: Claude (Fable 5) coordinating 17 subagents (8 review surfaces, each serious finding
+adversarially re-verified by an independent skeptic). Handoff: `/Volumes/TOSHIBA/superperm_a6_872_handoff_20260728`.
+Full structured findings: `full_findings.json`. Probe scripts: `scripts/`.
+
+## Bottom line
+
+- **Is a(6) = 872 true?** Fleet consensus **~90–95%** (independent estimates: 92-95, 90-95, 90-95, ~90, ~90, ~90, ~93). Nothing found that undermines truth. The package's own 95% survives review.
+- **Does the package prove it to referee standard?** **~40–65%** across reviewers — consistent with the package's own ~50%.
+- **Announce today?** Yes, as a **preliminary claim using the paper's §1.1/§9.4 conditional formulation**, after the T+0 hardening pass below (half a day, no new computation). An unqualified "we prove a(6)=872" is not defensible today and the package's own ledger row says so.
+
+## What got stronger today (review-fleet positives)
+
+1. **Tier 1 (9 checks) and tier 2 (48 offline ledger checkers + red-team reproducers) pass.** Every number the fleet re-derived reproduced exactly: the 209-cell partition and per-level split 8/26/60/115, Appendix F (60/82/67), the (1,3)-column tables of §7.2, M/F tables, the 8 delta=3 exact-layer identities.
+2. **Upper bound re-established clean-room** (fresh script, no package code). Houston coordinate equalities of CLAIM.md §5 (s=25, v=29, B=4, Delta=0) confirmed by independent computation — a miniature of the authors' #1 clean-room task, passing on the most important object.
+3. **O4 (kernel-generator conformance) is de-fanged as evidence.** The production generator (`pro/r0r1/superperm_certificate_pipeline/general_kernel_generator.py`, sha256 95af13d9… matching the l3 final receipts) was source-audited: r>=1 additions permitted unconditionally (lines 268-276); the dedup key is the full frozen state (root, loop_mask, class_mask, edge_mask, beta, delta). A fresh 3-loop brute-force comparison on a 10-loop subuniverse (`scripts/probe_3loop.py`) gives **symmetric difference ZERO on every (beta, delta) stratum, including beta=1 cyclic kernels with tree attachments, in the exact production configuration** — the first 3+-loop conformance evidence, precisely the regime the 2-loop census provably cannot see. Needs hardening into a ledger artifact to move the four (1,3) cells off effective L.
+4. **The port-theorem "Closed today" claim in TASKS.md is real, not vapor.** Artifact at `superperm_n6/audits/sol_gaps_task_a_20260728/` (README + self-contained checker + expected_output.json, timestamps 09:48–09:55). Re-run: exit 0, JSON-identical output — 518,400 ordered pairs, 4,320 exact-W3, 720 disjoint-boundary pairs all with target exactly Q(source), 0 counterexamples. **Scope note:** it closes the finite L4 premise `lemma:pro-reset` consumes, NOT the broader §8.12 port theorem — exactly the "split the name" resolution §9.4 anticipated. It is in the campaign repo only: **not in the released package, and no ledger row references it.**
+5. **The (2,2) s=3 j=2 recut stands on its own** as a kill; the unreproducible frozen artifact is a fail-closed supplement, not a load-bearing input.
+6. **Literature/priority confirmed externally**: still open as of 2026-07-28 (OEIS A180632 through a(5); Wikipedia calls n>5 unsolved); Houston 2014, Fritsch 2021 (incomplete, dormant), Raudvere Lean 2026 (>=868, semantically unaudited) all check out; no competing completion found. Priority story is accurate.
+
+## Confirmed problems (all survived adversarial re-verification)
+
+1. **[MAJOR] The contested §9.4 port-theorem question is load-bearing, blast radius 8 cells.** After scope correction (the 6 l=0 cells have an independent 789,180,586-node exhaustion and live in the star regime where the Q-chain IS verified), **8 cells at delta=3,4 have F1 as their only recorded closure**: (2,1,4,2), (2,1,5,2), (3,1,5,1..3), (2,2,10,1), (2,2,10,2), (1,3,15,1) — beyond the 4 packet cells CLAIM.md §7.3 already discloses. The pro_reset release checker verifies port uniqueness only for class-disjoint targets; internal shared-class crossings inside multi-loop components rest on L2's Q-chain (gap G1, tier sketch). Wiring the Task A artifact (item 4 above) is the intended resolution.
+2. **[MAJOR] The tier machinery resolves the disputed edge in the tier-raising direction.** `gap:port-theorem-sketch` has in-degree 0, so effective tier computes to L; if the source-audit reading is right it is `sketch`. Closure tier distribution: 20 V-2impl / 57 V-orch / 7 receipts / 2 L / 0 sketch over 86 rows. The paper §1.1/§9.4 handles this honestly; **START_HERE.md line 93 ("now non-load-bearing") and AUDIT.md/REVIEWER_HANDOFF's bare "L" do not.**
+3. **[MAJOR] Risk D (continuation abstraction) is a logical hole with NO ledger row.** The continuation-congruence audit shows the compression is lossy in continuation-relevant fields (14,464 collided packed fibres, 2,110 with different trailing phase histories, concrete witness); the failure class fired twice in production (S4, S3); REPORT_SOL_RECUT's verdict is PARTIAL_SCOPE_EXTENSION_ONLY__GLOBAL_FORWARD_SIMULATION_UNPROVED with 14 unexamined scopes. Because no row exists, the weakest-link machinery structurally cannot propagate it, and the "10 cells at effective L" headline **understates** the risk-D surface (packed-catalogue-consuming cells sit at V-orch/receipts). Cheapest genuine closure: the two already-specified finite tests — extend the s1_j2-style scoped Nerode containment check to one representative consumer per remaining interface family (component-kernel, residual-forest, case/layout). NOT full regeneration.
+4. **[MAJOR] AUDIT.md displays own tier, not effective tier, per delta=4 cell class** — overstates evidence for classes pulled down by dependencies. Fix the generator, regenerate.
+5. **[MAJOR] "The mathematics is complete; the certificate is not" is asserted unqualified** in START_HERE.md, CLAIM.md §7.6, GAPS.md §1 — violating the package's own gap-row instruction. The paper's §1.1 conditional formulation is the only defensible public wording.
+6. **[MINOR, announcement-facing] Stale/wrong details to sweep**: GAPS.md §8 "three L-tier classes (11 cells)" vs ledger (10); REVIEWER_HANDOFF's 129/50/30/49 row counts (current: 138/48/44/46); CLAIM.md §7.1 says port_theorem.py "is not in this package" (it is, and passes); CLAIM.md's stale-pointer claim about GAPS.md §7 is itself stale; verify_d4_priced.py passing output contains stale prose ("2 cells still open"); witnesses/README stale on BULK_MANIFEST; the 873 witness does NOT sit at equality on both filters (F1 only); Prop 4.5 silently excludes the delta=0 cell from its own count; §4.4 beta stratification numbers (105/35/9/0) don't follow from the stated formula; paper's "9 to 15" max-plus margin matches no computation; tier ordering ranks `agent` above `L`; the "twelve years and >100M CPU-hours" sentence conflates the Chaffin search with the 872-census searches; LITERATURE.md misstates OEIS's last-modified date; rung:872 asserts equality but its closure carries lower-bound evidence only (add a witness row for the upper bound); Houston forest component is 25 loops (21 in §8.12 is wrong — CLAIM.md's "we report rather than pick" hedge can be discharged).
+
+## T+0 gate checklist (half a day; do IN ORDER, then announce)
+
+1. **Wire Task A into the package and ledger** (new row, e.g. `lemma:pro-reset-l4-premise`, tier V-orch, checker `check_pro_reset_ports.py`; copy artifact into package; update gap:port-theorem-sketch note to record the name-split; fix START_HERE line 93 wording). — Sol, 1–2 h.
+2. **Add `gap:continuation-abstraction` ledger row** wired as a dependency of every packed-catalogue-consuming cellclass; regenerate AUDIT.md; let the tier table tell the truth. — Sol, ~1 h.
+3. **Fix the AUDIT.md generator to display effective tier** per cell class; regenerate. — ~30 min.
+4. **Harden the 3-loop conformance probe into an artifact** (`scripts/probe_3loop.py` is the seed; rerun under the campaign harness, receipt + ledger row for gap:kernel-generator-conformance). Moves 4 cells. — Sol, hours; same day but need not block the post.
+5. **Wording pass**: replace every unqualified "mathematics is complete" with the paper §1.1 formulation; announcement quantifies the blast radius (8 F1-only cells + 4 packet cells; Risk D named as an unproven soundness lemma over named cells, not generic "under-witnessed"). — 1 h.
+6. **Stale-numbers errata sweep** (list in item 6 above). — 1–2 h, parallelizable.
+7. Final 10-minute community sweep (Superpermutators group, arXiv new listings), then **Zenodo DOI + forum post + signed git tag + Fritsch email**. **Not OEIS** (T+7 or later, per the roadmap).
+
+## Post-T+0 route (re-prioritized from TASKS.md)
+
+1. **#1 clean-room reduction check** — still the highest-value item (fresh Sol, forbidden from reading src/; brief needs writing). The miniature already passed on Houston.
+2. **Risk D finite tests** (scoped Nerode containment per interface family) — now co-top priority.
+3. **(2,2) j=2 column independent replay** (6 cells at own-tier L) and the **182,460-overlay re-archive** of (3,1) s=2 j=3 beta=0.
+4. **Pro round on prune monotonicity (O6)** — brief needs writing.
+5. Close the two validator holes; G1 proper proof (multi-loop Q-chain) is now nice-to-have, off the critical path once Task A is wired.

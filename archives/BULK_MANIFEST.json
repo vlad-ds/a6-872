@@ -1,0 +1,301 @@
+{
+ "schema": "a6-872-bulk-manifest-v1",
+ "note": "Paths the ledger references that do not ship in a bare git clone. Each is in the Zenodo data bundle. `sha256` for a directory is the tree hash: sha256 over sorted 'relpath sha256' lines, so it is reproducible without archiving. Fetch with verify/fetch_archives.py.",
+ "total_bytes": 634140895,
+ "entries": [
+  {
+   "path": "audits/redteam_1/REPORT.md",
+   "kind": "file",
+   "bytes": 35991,
+   "sha256": "293fdd4bd7452318a671f36b18a10e9ce98b1af706daf97f529f1c978e804776",
+   "files": 1
+  },
+  {
+   "path": "data/872-nonstandard.txt",
+   "kind": "file",
+   "bytes": 893952,
+   "sha256": "7747ca5672cc852afc76963ac910e5fe708bedbc9d427b203921a0bbfbbf648f",
+   "files": 1
+  },
+  {
+   "path": "data/872-treelike-2cycles.txt.gz",
+   "kind": "file",
+   "bytes": 744974,
+   "sha256": "ea6eefc0f5786e0d24d5603d10629aa006804285ff0a34bdfa8dd46d854fdfd9",
+   "files": 1
+  },
+  {
+   "path": "data/872-treelike-slack1.txt.gz",
+   "kind": "file",
+   "bytes": 25548,
+   "sha256": "2afc413bab948e8a5fe3e6aa15302b8374a68ec2914c8f78d433496c31260050",
+   "files": 1
+  },
+  {
+   "path": "data/872-treelike-slack2.txt",
+   "kind": "file",
+   "bytes": 31428,
+   "sha256": "d676efcb2107a6ff078224bde8313232188162f77f04195fc91b90d3b4b7ab2f",
+   "files": 1
+  },
+  {
+   "path": "data/872-treelike.txt.gz",
+   "kind": "file",
+   "bytes": 1797768,
+   "sha256": "a532f5d73563b2de5054b12a7e98eb9b0b5fe97aa7083347c9ccab3a64cb6b09",
+   "files": 1
+  },
+  {
+   "path": "data/from_gpt",
+   "kind": "dir",
+   "bytes": 45209,
+   "sha256": "ca4403eb28dcf5ebd0ad8f3276a814aa43d7b99a84f913829287c1b84b296344",
+   "files": 6
+  },
+  {
+   "path": "data/witnesses_872",
+   "kind": "dir",
+   "bytes": 46992693,
+   "sha256": "0da30544ecde0daf66b796d8af30c7a2c19a53f9d45afcf5a86f2b9247b73f91",
+   "files": 6
+  },
+  {
+   "path": "docs/REPORT_SOL_PROVENANCE.md",
+   "kind": "file",
+   "bytes": 7588,
+   "sha256": "6e198693f6bf129bb14717ac7aa9fa59e811208faf529f84c1c0a6128feceb7c",
+   "files": 1
+  },
+  {
+   "path": "docs/REPORT_SOL_RECUT.md",
+   "kind": "file",
+   "bytes": 12028,
+   "sha256": "c941fb4d1ccd97bc776af42276dfcf0a6bbe31c9868f147dbdb5eabf65d1fb80",
+   "files": 1
+  },
+  {
+   "path": "docs/pro_revisit_counterexample.txt",
+   "kind": "file",
+   "bytes": 1793,
+   "sha256": "fdd9dfc5431d94f920a54db13c6e729414f94d3d9d4847476cd68f4cb77fffd5",
+   "files": 1
+  },
+  {
+   "path": "pro/mass15/mass15_census_bundle",
+   "kind": "dir",
+   "bytes": 67156071,
+   "sha256": "abf095ef02f9114cd983fcbd55b680ef22c3c99284e27e3c81c6c4109a389968",
+   "files": 27
+  },
+  {
+   "path": "pro/mass15cover/mass15_cover_db_release",
+   "kind": "dir",
+   "bytes": 186546512,
+   "sha256": "718fa2e77759e276c4c54db935c7d61fb0317a59e7a77962d83f4fff168627b3",
+   "files": 22
+  },
+  {
+   "path": "pro/r0r1/superperm_certificate_pipeline",
+   "kind": "dir",
+   "bytes": 234535566,
+   "sha256": "195f5a62c71d950532d38422549ba859d12c6840d329ef64c680b4e99a8b57df",
+   "files": 237
+  },
+  {
+   "path": "pro/r0r1/superperm_certificate_pipeline/h2_sigma2_exception_audit.py",
+   "kind": "file",
+   "bytes": 4210,
+   "sha256": "ab2db7497c077635d3dff6d03fca4c1cbaa9fbbf6d4701024f85555e0a064882",
+   "files": 1
+  },
+  {
+   "path": "pro/theorems",
+   "kind": "dir",
+   "bytes": 61628993,
+   "sha256": "0240eb61ff248a8bad12da5965ace2ea47834eb7286c19f28d1317810e247faa",
+   "files": 1425
+  },
+  {
+   "path": "pro/theorems/boundary_theorem",
+   "kind": "dir",
+   "bytes": 171490,
+   "sha256": "b6d802e3823ef4d4250172ad8ecc00fcc5b88a61798c0259940806b9074b0162",
+   "files": 17
+  },
+  {
+   "path": "pro/theorems/pro_reset_release",
+   "kind": "dir",
+   "bytes": 143685,
+   "sha256": "ab1c0abc361f964ee298785cb67e3951b8f8ee01cf7a1df84ba23edabe27995e",
+   "files": 20
+  },
+  {
+   "path": "pro/theorems/pro_reset_release/four_hole_release",
+   "kind": "dir",
+   "bytes": 98233,
+   "sha256": "ff867ff120ce63cc1226863a410b03c8ec1c1273d3c848dd85c3162df60b2e6b",
+   "files": 12
+  },
+  {
+   "path": "pro/theorems/pro_reset_release/verify_pro_reset.py",
+   "kind": "file",
+   "bytes": 8007,
+   "sha256": "bca550a15f5c6f165adf1b6f482f2bae50516b9ebefd6ec9c18b1c340d6604c9",
+   "files": 1
+  },
+  {
+   "path": "pro/theorems/s1_j2_two_colour_release",
+   "kind": "dir",
+   "bytes": 128351,
+   "sha256": "d95160e9c09c783186c5f391014a710ac94a4d0e0c754bc7794fd180eaeca5b3",
+   "files": 55
+  },
+  {
+   "path": "pro/theorems/s2_j2_x1_release",
+   "kind": "dir",
+   "bytes": 22241017,
+   "sha256": "83465d19ab280308d14f5d4c5943b45b99d7db6e8c3155ad32dbb1fe5ae699ef",
+   "files": 1227
+  },
+  {
+   "path": "pro/theorems/s3_j2_x1_release",
+   "kind": "dir",
+   "bytes": 3114542,
+   "sha256": "5f0052d47cd0d6428839bc3c5aa1c1bdff7e48b546572cba83e05e4730f70278",
+   "files": 30
+  },
+  {
+   "path": "pro/theorems/s4_j2_maxsplit_release",
+   "kind": "dir",
+   "bytes": 889514,
+   "sha256": "9191a1ef94e173d00cde638ad14cdc75310c78f0af2775361402dc969facfd11",
+   "files": 32
+  },
+  {
+   "path": "replay_1/RESIDUAL_REPLAY_REPORT.md",
+   "kind": "file",
+   "bytes": 18822,
+   "sha256": "ab2a903077b1c2f9f0caa57fc2fc160b5e24c1a9c355e4030c6877880538e9fb",
+   "files": 1
+  },
+  {
+   "path": "replay_2/beta1_s2_j3/REPLAY_REPORT.md",
+   "kind": "file",
+   "bytes": 4616,
+   "sha256": "f2c6ea5624f9bf5b73e3db1567e35f759742b1491a9216c293cf0a06e765785d",
+   "files": 1
+  },
+  {
+   "path": "replay_2/beta1_s2_j3/verify_beta1_s2_j3.py",
+   "kind": "file",
+   "bytes": 4667,
+   "sha256": "f08ebdac33c08f1733ab29ca8fd187d78db5de9722ddba6501ac0b278758ef79",
+   "files": 1
+  },
+  {
+   "path": "runs/sol2_blocks/positive_beta1_sigma2.json",
+   "kind": "file",
+   "bytes": 3218,
+   "sha256": "126544612053e807f77bc8c44b43c9e05741a35ae1b2f42ee92c8edd56a2389e",
+   "files": 1
+  },
+  {
+   "path": "runs/sol2_s0_second/full_s0_map_q0_10.json",
+   "kind": "file",
+   "bytes": 93713,
+   "sha256": "4039869a2e307319580f1ea3df2e151148f7fcc2d44bd6569b49b710434780de",
+   "files": 1
+  },
+  {
+   "path": "runs/sol3_3/full_tree_transfer_exceptions.json",
+   "kind": "file",
+   "bytes": 134383,
+   "sha256": "cff664918b204c93c879b50f26435793cc2cde35d65e94bd2958da680abc76f5",
+   "files": 1
+  },
+  {
+   "path": "runs/solb_3/s2_j2_x0/final_cell_receipt.json",
+   "kind": "file",
+   "bytes": 5537,
+   "sha256": "cc5d3d275e91cabbf1a2deb845410a4e7867360cf55e599803079ca93835f7fa",
+   "files": 1
+  },
+  {
+   "path": "runs/solb_3/s3_j2_x0_euler_closure_orbit_state_costs_receipt.json",
+   "kind": "file",
+   "bytes": 4312,
+   "sha256": "57b73d1b9dd976f1f02ce1908b1b9333e9e2adefd100c617ef3998a96ed41389",
+   "files": 1
+  },
+  {
+   "path": "runs/solb_4/production/final/final_receipt_f8747d2a6298d59902160b09e367ef965e97751722d1eb97f9bc52cba5684250.json",
+   "kind": "file",
+   "bytes": 16482,
+   "sha256": "f8747d2a6298d59902160b09e367ef965e97751722d1eb97f9bc52cba5684250",
+   "files": 1
+  },
+  {
+   "path": "runs/solb_5/l3_residual/final/e1_l3_s5_j1/final_receipt_1d2964b4b8e5e142047cb2ce57e2f8f18333b0f76685fe93b5d737f002cce3a6.json",
+   "kind": "file",
+   "bytes": 18005,
+   "sha256": "1d2964b4b8e5e142047cb2ce57e2f8f18333b0f76685fe93b5d737f002cce3a6",
+   "files": 1
+  },
+  {
+   "path": "runs/solb_5/l3_residual/final/e1_l3_s6_j1/final_receipt_49b7614a69667280e83de838f79ed8d2f6b5454badbbb32b16ecfd9293242cc7.json",
+   "kind": "file",
+   "bytes": 18023,
+   "sha256": "49b7614a69667280e83de838f79ed8d2f6b5454badbbb32b16ecfd9293242cc7",
+   "files": 1
+  },
+  {
+   "path": "runs/solb_5/l3_residual/final/e1_l3_s7_j1/final_receipt_db64fc95903e4db113715df909aec20f53cd9c874f909648675ad5591f0ead75.json",
+   "kind": "file",
+   "bytes": 18256,
+   "sha256": "db64fc95903e4db113715df909aec20f53cd9c874f909648675ad5591f0ead75",
+   "files": 1
+  },
+  {
+   "path": "runs/solb_5/l3_residual/final/e1_l3_s8_j1/final_receipt_61b2d6400737b9992589b8164653a1545130a1d289e920d361c57586bccf9b3a.json",
+   "kind": "file",
+   "bytes": 18314,
+   "sha256": "61b2d6400737b9992589b8164653a1545130a1d289e920d361c57586bccf9b3a",
+   "files": 1
+  },
+  {
+   "path": "sol3/SOL3_2_REPORT.md",
+   "kind": "file",
+   "bytes": 14705,
+   "sha256": "da7e83e14dd66b683b0aa71bc0e55c8631c612403657807fe7eb33d4cf35ac93",
+   "files": 1
+  },
+  {
+   "path": "sol3/SOL3_5_REPORT.md",
+   "kind": "file",
+   "bytes": 17089,
+   "sha256": "8335c49089622713da89f1e3d31f4ae38cb1cb0a7e35257d8ca39d75c1b93bc6",
+   "files": 1
+  },
+  {
+   "path": "solb",
+   "kind": "dir",
+   "bytes": 6450243,
+   "sha256": "a10c9c8c47e092e5f5d92eb47d3eaeb3dcd6fd06509c333d99df32d3b789678e",
+   "files": 434
+  },
+  {
+   "path": "solb/SOLB_10_REPORT.md",
+   "kind": "file",
+   "bytes": 18346,
+   "sha256": "9617b0eb4e1eae070f05b5bdbb5754529f3cb2e667f65865d318380cc5da7431",
+   "files": 1
+  },
+  {
+   "path": "solb/SOLB_2_REPORT.md",
+   "kind": "file",
+   "bytes": 27001,
+   "sha256": "077dbb39abb09f1bf471d0eef8811f468901e0f170f838d1d4695ec9801e444a",
+   "files": 1
+  }
+ ]
+}

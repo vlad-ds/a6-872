@@ -1,0 +1,81 @@
+{
+  "claim": "Every direct exact-weight-3 boundary between different reset-good components has its two cut states in one Q-orbit.",
+  "design_checks": {
+    "proper_boundary_identity_failures": 0,
+    "q_fourth_power_failures": 0,
+    "q_orbit_size_histogram": {
+      "4": 180
+    }
+  },
+  "exact_weight_3": {
+    "ordered_pairs": 4320,
+    "pairs_per_source_state_histogram": {
+      "6": 720
+    },
+    "shared_boundary_loop_class_histogram": {
+      "0": 720,
+      "1": 1440,
+      "2": 1440,
+      "5": 720
+    }
+  },
+  "full_pair_universe_histograms": {
+    "metric_weight": {
+      "1": 720,
+      "2": 1440,
+      "3": 4320,
+      "4": 17280,
+      "5": 86400,
+      "6": 408240
+    },
+    "metric_weight_x_shared_classes": {
+      "w=1,shared=5": 720,
+      "w=2,shared=2": 720,
+      "w=2,shared=5": 720,
+      "w=3,shared=0": 720,
+      "w=3,shared=1": 1440,
+      "w=3,shared=2": 1440,
+      "w=3,shared=5": 720,
+      "w=4,shared=0": 10080,
+      "w=4,shared=1": 4320,
+      "w=4,shared=2": 2160,
+      "w=4,shared=5": 720,
+      "w=5,shared=0": 74160,
+      "w=5,shared=1": 8640,
+      "w=5,shared=2": 2880,
+      "w=5,shared=5": 720,
+      "w=6,shared=0": 357840,
+      "w=6,shared=1": 39600,
+      "w=6,shared=2": 10800
+    },
+    "shared_boundary_loop_classes": {
+      "0": 442800,
+      "1": 54000,
+      "2": 18000,
+      "5": 3600
+    }
+  },
+  "pro_reset_l4_necessary_condition": {
+    "counterexamples": [],
+    "distinct_ordered_boundary_loop_pairs": 720,
+    "exactly_q_of_source": 720,
+    "ordered_pairs": 720,
+    "pairs_per_source_state_histogram": {
+      "1": 720
+    },
+    "same_q_orbit": 720
+  },
+  "scope": {
+    "component_sizes": "unrestricted; singleton and multi-loop alike",
+    "incidences_per_marked_loop": [
+      5
+    ],
+    "marked_loops": 144,
+    "n": 6,
+    "ordered_cut_state_pairs_enumerated": 518400,
+    "reduction": "An actual L4 boundary implies exact W3 and disjoint class sets for Lambda(source_cut) and Lambda(target_cut).",
+    "rotation_classes": 120,
+    "states": 720
+  },
+  "verdict": "HOLDS"
+}

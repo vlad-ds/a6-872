@@ -1,0 +1,60 @@
+{
+  "schema": "redteam-l3-s3-independent-m4d4-receipt-v1",
+  "date": "2026-07-28",
+  "scope": {
+    "cell": {
+      "e": 1,
+      "l": 3,
+      "s": 3,
+      "j": 1,
+      "x": 0,
+      "beta": 0
+    },
+    "sector": {
+      "split_component_loops": 4,
+      "split_component_deficiency": 4,
+      "clean_deficiency": 8,
+      "clean_surplus": 0
+    }
+  },
+  "implementation": {
+    "source_path_at_run": "src/l3_s3_independent.cpp",
+    "source_sha256_at_compile": "c6394f2248c0ef5270e131352ac3d4b2c12cc1a239d5170015de1b85ad89d842",
+    "binary_sha256": "7c99ce59ccc70706f5da5efea937b6d14487117820478b52bd44bad4ee151f4f",
+    "reads_target_archive_or_receipt_at_runtime": false,
+    "note": "The live source subsequently evolved; this receipt is corroboration, not the immutable release binding."
+  },
+  "calibration": {
+    "n5_expected_solutions": 8,
+    "n5_observed_solutions": 8,
+    "n5_result_sha256": "8d6a8a6664a1347b6b515c8b6522367f79acc3832b3b52dcbb519baa3a20760d"
+  },
+  "anomaly_catalogue": {
+    "records": 122372,
+    "loop_sets": 477191,
+    "omission_sets": 41918940,
+    "incidence_trees": 9059016,
+    "maximal_arc_partitions": 9059016,
+    "path_dfs_nodes": 1383988158,
+    "catalogue_result_sha256": "448dc82cfba7b87cceef0b5db45279dd66970dca3007143b2e824bed6f07668e"
+  },
+  "sector_search": {
+    "complete": true,
+    "layouts": 300,
+    "resource_splits": 13500,
+    "capacity_prunes": 13482,
+    "empty_chain_prunes": 0,
+    "endpoint_prunes": 2025063,
+    "prefix_middle_pairs": 0,
+    "class_complement_probes": 0,
+    "candidates": 0,
+    "verdict": "ZERO",
+    "result_sha256": "ab5142c73dda50a05204efac5339a7ea7e219e5da2bf4f0f30049cc1a1552987"
+  },
+  "commands": [
+    "c++ -std=c++20 -O3 -DNDEBUG src/l3_s3_independent.cpp -o /tmp/l3_s3_redteam_c6394f2248c0",
+    "/tmp/l3_s3_redteam_c6394f2248c0 n5 /tmp/l3_s3_redteam_n5_c639.json",
+    "/tmp/l3_s3_redteam_c6394f2248c0 n6-catalog 4 4 two /tmp/l3_s3_current_4_4.json",
+    "/tmp/l3_s3_redteam_c6394f2248c0 n6-sector 4 4 /tmp/l3_s3_redteam_sector_m4d4_c639.json"
+  ]
+}
