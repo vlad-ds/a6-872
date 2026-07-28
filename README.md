@@ -6,9 +6,7 @@
 ![status](https://img.shields.io/badge/status-preliminary-orange)
 ![license code](https://img.shields.io/badge/code-MIT-lightgrey)
 ![license data](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
-<!-- DOI badge: uncomment once the Zenodo deposit is minted
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-blue)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21653814-blue)](https://doi.org/10.5281/zenodo.21653814)
 
 **[The paper (PDF)](paper/a6_872.pdf)** ·
 **[The paper (source)](paper/a6_872.md)** ·

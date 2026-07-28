@@ -23,5 +23,6 @@ keywords:
   - combinatorics
   - computer-assisted proof
   - OEIS A180632
+doi: 10.5281/zenodo.21653814
 license: MIT
 repository-code: "https://github.com/vlad-ds/a6-872"
