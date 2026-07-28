@@ -1,5 +1,23 @@
 # a(6) = 872
 
+![theorem](https://img.shields.io/badge/theorem-a%286%29%20%3D%20872-blue)
+![cells](https://img.shields.io/badge/cells-209%2F209%20closed-brightgreen)
+![verify](https://img.shields.io/badge/verify-15%20seconds-brightgreen)
+![status](https://img.shields.io/badge/status-preliminary-orange)
+![license code](https://img.shields.io/badge/code-MIT-lightgrey)
+![license data](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
+<!-- DOI badge: uncomment once the Zenodo deposit is minted
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-blue)](https://doi.org/10.5281/zenodo.XXXXXXX)
+-->
+
+**[The paper](paper/a6_872.md)** ·
+**[The claim, exactly](CLAIM.md)** ·
+**[Every known gap](GAPS.md)** ·
+**[The audit matrix](AUDIT.md)** ·
+**[Errata](ERRATA.md)** ·
+**[Audit & provenance report](paper/AUDIT_REPORT.md)** ·
+**[Priority & literature](LITERATURE.md)**
+
 **A computer-assisted proof that the minimal superpermutation on six symbols has length 872.**
 
 The upper bound `a(6) <= 872` is Robin Houston's 2014 witness and is an input to this work. This

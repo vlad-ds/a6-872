@@ -74,11 +74,11 @@
    "sha256": "c1ca997b1b4b6e56295126570886b6a2867e67174e86a4baac3e791b065a40ca"
   },
   {
-   "bytes": 3928,
+   "bytes": 4808,
    "mode": "0644",
    "path": "README.md",
    "role": "other",
-   "sha256": "d7bd177b26c8008305b901a172d78c1fd7c6a6e76a5fec3e87b27ba52fb6fd98"
+   "sha256": "6b6929a9f37df7c98c9371860d25545b594f297af1a0a626a662bbad21607b8a"
   },
   {
    "bytes": 8798,
@@ -895,5 +895,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 1875246
+ "total_bytes": 1876126
 }
