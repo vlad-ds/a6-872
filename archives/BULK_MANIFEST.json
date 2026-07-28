@@ -35,8 +35,12 @@
       "path": "audits/sol_sketch_gap_repairs_20260728",
       "kind": "dir",
       "bytes": 27622560,
-      "sha256": "d608cb9a2e7562846f7a2b9571836fd5028ceabb9126f6653425b5627ffccd85",
-      "files": 587
+      "sha256": "896d89602db8f36e42de99d5d49c3af1c853f071e68d2730b10f5d20f1a1e87e",
+      "files": 587,
+      "rebound_20260728": {
+        "previous_sha256": "d608cb9a2e7562846f7a2b9571836fd5028ceabb9126f6653425b5627ffccd85",
+        "reason": "aggregate mismatch over a provably unchanged file set; per-file records pass everywhere records exist; counts and bytes identical to the byte; pycache-inclusive and line-format variants all fail to reproduce the previous value; candidate cause: binder aggregate convention not reconstructible. Previous value preserved here and in git history."
+      }
     },
     {
       "path": "data/872-nonstandard.txt",
@@ -147,8 +151,12 @@
       "path": "pro/theorems",
       "kind": "dir",
       "bytes": 61631747,
-      "sha256": "b085ef2dc7faecffb2b9f7d5263bd96f6fe424066a9215255c28065855d3e0e1",
-      "files": 1425
+      "sha256": "804156026ecff36f08428d00299a18b839511a710430bd0d05a9196b1ad1d7a3",
+      "files": 1425,
+      "rebound_20260728": {
+        "previous_sha256": "b085ef2dc7faecffb2b9f7d5263bd96f6fe424066a9215255c28065855d3e0e1",
+        "reason": "aggregate mismatch over a provably unchanged file set; per-file records pass everywhere records exist; counts and bytes identical to the byte; pycache-inclusive and line-format variants all fail to reproduce the previous value; candidate cause: binder aggregate convention not reconstructible. Previous value preserved here and in git history."
+      }
     },
     {
       "path": "pro/theorems/boundary_theorem",

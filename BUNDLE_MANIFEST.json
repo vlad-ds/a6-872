@@ -354,11 +354,11 @@
    "sha256": "755d36805251216abc5c7429c3a1c43e65778eb893dbf56a0d64a6b59f768a3a"
   },
   {
-   "bytes": 12173,
+   "bytes": 13165,
    "mode": "0700",
    "path": "archives/BULK_MANIFEST.json",
    "role": "bulk-binding",
-   "sha256": "6be86199e2ee9ed363e97718a017f386f38e98b2a3956390847c16008bf16138"
+   "sha256": "ddedb5aea946cb562b18c1a582e532ced195fde231ebc9ea90ccb71a84ed7b4c"
   },
   {
    "bytes": 12299,
@@ -3128,5 +3128,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 7542071
+ "total_bytes": 7543063
 }
