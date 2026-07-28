@@ -6,7 +6,18 @@
   "access_right": "open",
   "license": "mit",
   "creators": [
-    {"name": "Gheorghe, Vlad", "affiliation": "Independent"}
+    {
+      "name": "GPT-5.6",
+      "affiliation": "OpenAI"
+    },
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    },
+    {
+      "name": "Gheorghe, Vlad",
+      "affiliation": "Independent"
+    }
   ],
   "keywords": [
     "superpermutation",
@@ -16,7 +27,15 @@
     "OEIS A180632"
   ],
   "related_identifiers": [
-    {"identifier": "arXiv:1408.5108", "relation": "references", "scheme": "arxiv"},
-    {"identifier": "https://oeis.org/A180632", "relation": "isSupplementTo", "scheme": "url"}
+    {
+      "identifier": "arXiv:1408.5108",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://oeis.org/A180632",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
   ]
 }

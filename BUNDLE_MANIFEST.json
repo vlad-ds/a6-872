@@ -11,11 +11,11 @@
    "sha256": "9aac107911b3e704e7e511ceb6b14f1e481750b81cf887f4e853df586754018a"
   },
   {
-   "bytes": 1836,
+   "bytes": 2039,
    "mode": "0700",
    "path": ".zenodo.json",
    "role": "other",
-   "sha256": "c97f45336a15556e1dc0bbc98c5e70d5e2e98b975803984384da5381a32dbc79"
+   "sha256": "106b3211f641305db47ca35a30268768ce8c7600a464413154eb65d491671495"
   },
   {
    "bytes": 21903,
@@ -25,11 +25,11 @@
    "sha256": "845cfcaf013d270d97f032be2ba1d5ab8f4b1921d4b287874175d5266f44051f"
   },
   {
-   "bytes": 1055,
+   "bytes": 1088,
    "mode": "0700",
    "path": "CITATION.cff",
    "role": "other",
-   "sha256": "bfa1f479cdd257d5a008f9e6c3b6ae44f4c919055762e7bbe30e46fa11ab5dbe"
+   "sha256": "e29df13ec8ed917dd1d8b068e567d99eafd8074b2a459757253c3d07a383d201"
   },
   {
    "bytes": 13037,
@@ -480,18 +480,18 @@
    "sha256": "36793226b81fe4b99bca4311f0ee77a2500d3258a330d5483eb6b8ff23ab6327"
   },
   {
-   "bytes": 231744,
+   "bytes": 232763,
    "mode": "0644",
    "path": "paper/a6_872.pdf",
    "role": "manuscript",
-   "sha256": "a599a48af96310e3e24eab1ed8d7a68f1e4ecb25fe41152e2070fc0a89ba0341"
+   "sha256": "dd9c195102ad5034b95ab1298655b16dbdc5bb1a2b77b860597f02d5feb4cb1b"
   },
   {
-   "bytes": 120420,
+   "bytes": 120498,
    "mode": "0644",
    "path": "paper/a6_872.tex",
    "role": "manuscript",
-   "sha256": "3ff50b79b9e01f864c98a756fc520e450eff13809fb0f345bcfec2dc54904477"
+   "sha256": "b7bd9213bd6e21db2e36de7d51deb4cfcc3e2372850bc8d19f08eeae5abc364a"
   },
   {
    "bytes": 12869,
@@ -858,11 +858,11 @@
    "sha256": "1430bd14d3856fb6f6007a60d7f379f30ea7385b882d45b8ddc1377b07cfdfb7"
   },
   {
-   "bytes": 2034,
+   "bytes": 2112,
    "mode": "0644",
    "path": "tools/paper_preamble.tex",
    "role": "other",
-   "sha256": "15087722d20451cf2a1393cfff322afd889370308174613fc7f4082926d61c49"
+   "sha256": "5991ca15644a1ba358acad5727e7a8d50577a9ee57803724530d06acb0fabeed"
   },
   {
    "bytes": 908,
@@ -923,5 +923,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 2234125
+ "total_bytes": 2235536
 }

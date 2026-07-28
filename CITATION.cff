@@ -5,6 +5,8 @@ message: >-
   provisional research claim pending independent human review.
 type: software
 authors:
+  - name: "GPT-5.6"
+  - name: "Claude"
   - given-names: Vlad
     family-names: Gheorghe
     email: vlad.proex@gmail.com
@@ -22,4 +24,4 @@ keywords:
   - computer-assisted proof
   - OEIS A180632
 license: MIT
-repository-code: "https://github.com/vlad-ds/a6-872-proof"
+repository-code: "https://github.com/vlad-ds/a6-872"
