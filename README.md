@@ -21,7 +21,10 @@
 
 The upper bound `a(6) <= 872` is Robin Houston's 2014 witness and is an input to this work. This
 package proves the lower bound `a(6) >= 872`, closing the interval `868 <= a(6) <= 872` that had
-stood since 2019.
+stood since 2019. (On the same day as this release, Hunter and Raudvere announced a
+Lean-formalized `a(6) >= 869` and `a(7) >= 5888` — see [HR26] in the paper's references; it does
+not conflict with this work and independently machine-certifies two of the four lengths excluded
+here.)
 
 ## Status, in three sentences
 
