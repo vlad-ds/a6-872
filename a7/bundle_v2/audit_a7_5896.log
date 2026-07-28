@@ -1,0 +1,1 @@
+PASS audit v2: base 2-impl; 48 unique C++ joins/794286 pairs; 72-pair diagnostic separated; delta8/9/10 receipts; 3 M21 joins; independent Python joins; exact M0..21; two delta11 arithmetic implementations; delta12 branches=332; explicit checks only

@@ -1,7 +1,7 @@
 {
  "builder_sha256": "ef6076b68e05b2f8213d822250f9f1ef0eae3dbc455a1b812104e6a82d70bb62",
  "claim": "a(6) = 872",
- "file_count": 131,
+ "file_count": 169,
  "files": [
   {
    "bytes": 44,
@@ -79,6 +79,272 @@
    "path": "README.md",
    "role": "other",
    "sha256": "07263e7fbf302f3bd25e63a52f5c4ebdbb4c9f66bcd00c0abb1aeac50b710a79"
+  },
+  {
+   "bytes": 19124,
+   "mode": "0644",
+   "path": "a7/ADVERSARIAL_AUDIT.md",
+   "role": "other",
+   "sha256": "9463dc87e2f4f34d691656eb968d7599e0c197326a6fa3cf6540b0b7a25ce638"
+  },
+  {
+   "bytes": 1077,
+   "mode": "0644",
+   "path": "a7/README.md",
+   "role": "other",
+   "sha256": "6794d63deea078a8b00a88d243041a6d853efbcc2f07d308d50f251ea55b0cc9"
+  },
+  {
+   "bytes": 8,
+   "mode": "0644",
+   "path": "a7/bundle_v2/.python-version",
+   "role": "other",
+   "sha256": "f01d748a75eb195e6fd73201279bfb23f09036ddd360eb3e9ff40ef042acbc8a"
+  },
+  {
+   "bytes": 17393,
+   "mode": "0644",
+   "path": "a7/bundle_v2/A7_5896_PROOF_NOTE.md",
+   "role": "other",
+   "sha256": "bce446ef5471cd1f98fd1fde37825812dc362c6b9cc42ce2e877c34d234d5ace"
+  },
+  {
+   "bytes": 117150,
+   "mode": "0644",
+   "path": "a7/bundle_v2/A7_DELTA12_FRONTIER.csv",
+   "role": "other",
+   "sha256": "0470c95bf171c4937e327e3d85872e68a9cdcb3d0877c3a625642c16c58027bb"
+  },
+  {
+   "bytes": 4397,
+   "mode": "0644",
+   "path": "a7/bundle_v2/CHANGELOG.md",
+   "role": "other",
+   "sha256": "15cf5b321ea0ca128248b633dcde09ae39ee2cc80440590a994efb5a9f8560bb"
+  },
+  {
+   "bytes": 3723,
+   "mode": "0644",
+   "path": "a7/bundle_v2/README.md",
+   "role": "other",
+   "sha256": "0cc356d17fa3f3c1242119b6983361189b4ccf5ef3103d0de4bd061c05e3ce25"
+  },
+  {
+   "bytes": 3072,
+   "mode": "0644",
+   "path": "a7/bundle_v2/SHA256SUMS.txt",
+   "role": "other",
+   "sha256": "b79a7d54f600e7bef5fd23699c465264852c59d5a9f312ac84626519a220aa58"
+  },
+  {
+   "bytes": 2166,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_capacity_refine.log",
+   "role": "other",
+   "sha256": "2bc9c7e5a04135bb801c7cb7cb24f0891a5552cfba07fe00e3d251edfbc2a870"
+  },
+  {
+   "bytes": 1966,
+   "mode": "0755",
+   "path": "a7/bundle_v2/a7_capacity_refine.py",
+   "role": "other",
+   "sha256": "4f0f1b376096ff3e3e4e2722d3144b9de43aa4fbcba90415d62893b7657ce8a5"
+  },
+  {
+   "bytes": 79,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_delta12_frontier.log",
+   "role": "other",
+   "sha256": "e1f89c67c61eaaecf4a0c3ea26f45ae1ee2bbbbecfb1a79db63b2c1d668862d5"
+  },
+  {
+   "bytes": 1909,
+   "mode": "0755",
+   "path": "a7/bundle_v2/a7_delta12_frontier.py",
+   "role": "other",
+   "sha256": "0a73353ff3ad0d8d7ec2b632a4211aad3a74c0864618dacc06ec6e979dd185c3"
+  },
+  {
+   "bytes": 585,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_m21_mitm.log",
+   "role": "other",
+   "sha256": "71f2d3dbb48de1f13efd8a6882f9ba6a4aac2ae5ec9987ffc6a220884d32ab34"
+  },
+  {
+   "bytes": 274,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_m21_refine.log",
+   "role": "other",
+   "sha256": "b8ba6cd3dcdcc1b1fcb08ead4e1bd8731be1e1a6bf70e9163ffbd108fae2eab7"
+  },
+  {
+   "bytes": 3974,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_m21_refine.py",
+   "role": "other",
+   "sha256": "034e883a068bcc48f5934871ab6b13b1d524ffc4054f2b02017b6a4615752894"
+  },
+  {
+   "bytes": 8498,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_macro_chain.cpp",
+   "role": "other",
+   "sha256": "f4e0ff5609592c01aabcf2e4fb4bc48fa06a53901b33b96de9a3bbd12cb60821"
+  },
+  {
+   "bytes": 712,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_macro_chain_0_10.log",
+   "role": "other",
+   "sha256": "8de9ad3fdc51e09130c63ecb67c9c5baf515ba096a066fb04102ddef0fcf7ab8"
+  },
+  {
+   "bytes": 775,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_macro_chain_0_10_independent.log",
+   "role": "other",
+   "sha256": "2367027bcb5ec6fccaa29ce8b12048ac5e72be70b2b46dbaae17b7eecddd898a"
+  },
+  {
+   "bytes": 897,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_mitm_independent_g19.log",
+   "role": "other",
+   "sha256": "d698468dd3a8452ae3d5208684b6f980cdc864410314c580b730ba33a58b8294"
+  },
+  {
+   "bytes": 6554,
+   "mode": "0755",
+   "path": "a7/bundle_v2/a7_mitm_independent_grouped.py",
+   "role": "other",
+   "sha256": "f6aa59d0b12768bcd80f9bd41cb49d1318732c36d5344219883949dc263dbd80"
+  },
+  {
+   "bytes": 2677,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_mitm_independent_low.log",
+   "role": "other",
+   "sha256": "deaf56f5e759ae9a09e3cbf4dc583f53c0e122cb31f5ea7fc8c015c38d399d7a"
+  },
+  {
+   "bytes": 276,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_mitm_independent_parallel.log",
+   "role": "other",
+   "sha256": "723437be6992c03a7783ebb5320782521f28b57ea33de298ec6e8482f3c97e8f"
+  },
+  {
+   "bytes": 2015,
+   "mode": "0755",
+   "path": "a7/bundle_v2/a7_mitm_independent_parallel.py",
+   "role": "other",
+   "sha256": "0abaed035e224b4e4968b5dbd551f90c2c0d059bdbdcc6c0780e0021be7af4aa"
+  },
+  {
+   "bytes": 8737,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_mitm_tight.log",
+   "role": "other",
+   "sha256": "82493f316815392f908b04f1857839ad2bb4e8f46a308d7a95cee32ad783c90b"
+  },
+  {
+   "bytes": 4853,
+   "mode": "0644",
+   "path": "a7/bundle_v2/a7_mitm_verify.cpp",
+   "role": "other",
+   "sha256": "f7e7b694bda638ffb7bbc6f32eefc0f89c599e8e03162042d37a6f88289fd14d"
+  },
+  {
+   "bytes": 250,
+   "mode": "0644",
+   "path": "a7/bundle_v2/audit_a7_5896.log",
+   "role": "other",
+   "sha256": "3b95a43dd35aa48a1da3f1b2211b8a9891fb25f5b3a081e0b6f1910df77863d9"
+  },
+  {
+   "bytes": 5103,
+   "mode": "0644",
+   "path": "a7/bundle_v2/audit_a7_5896.py",
+   "role": "other",
+   "sha256": "2d53a399bde3da6246712c3439515edcad7b2f740debec2dc36b3ec89b467f62"
+  },
+  {
+   "bytes": 121,
+   "mode": "0644",
+   "path": "a7/bundle_v2/crosscheck_a7_5896.log",
+   "role": "other",
+   "sha256": "5390a47113ef98ecb75665f538602ab98c62cbb0ef3a87e5f9f9d3db92645690"
+  },
+  {
+   "bytes": 3591,
+   "mode": "0644",
+   "path": "a7/bundle_v2/crosscheck_a7_5896.py",
+   "role": "other",
+   "sha256": "5570932d5ad4ed9da0f59593fdd276e5b1b181dfbe1b715fba71d6fb6e8042b1"
+  },
+  {
+   "bytes": 5690,
+   "mode": "0755",
+   "path": "a7/bundle_v2/crosscheck_macro_chain.py",
+   "role": "other",
+   "sha256": "597d18507398ab6d6ba98c991fe285c92df633ba638233369a5478925dc3ab33"
+  },
+  {
+   "bytes": 853,
+   "mode": "0644",
+   "path": "a7/bundle_v2/proof_checks.py",
+   "role": "other",
+   "sha256": "89a6fbd1cff7dfdcde33f27cb317a121cfd41fe3528d311fc344e319c210f959"
+  },
+  {
+   "bytes": 4330,
+   "mode": "0755",
+   "path": "a7/bundle_v2/replay_all.sh",
+   "role": "other",
+   "sha256": "860f5805004a64d4a6c7db267b7b6b6ab0eb21a269aed1289745f9c2e57630c5"
+  },
+  {
+   "bytes": 1086,
+   "mode": "0755",
+   "path": "a7/bundle_v2/run_a7_m21_mitm.py",
+   "role": "other",
+   "sha256": "78d02253064ee7f4f9ab20d06ccbf32f144bb50ec27c7289bdcca8415406bc66"
+  },
+  {
+   "bytes": 2749,
+   "mode": "0755",
+   "path": "a7/bundle_v2/run_a7_mitm_tight.py",
+   "role": "other",
+   "sha256": "177db23a30faaf1eac5b8089b92859837944bcaf937b8b436bc927ab38218a66"
+  },
+  {
+   "bytes": 842,
+   "mode": "0644",
+   "path": "a7/bundle_v2/verify_a7_5896.log",
+   "role": "other",
+   "sha256": "fac865ac00bca411d03c0a49f3321d042ec3db3593c58d3a7ea4c661b492618f"
+  },
+  {
+   "bytes": 6901,
+   "mode": "0644",
+   "path": "a7/bundle_v2/verify_a7_5896.py",
+   "role": "other",
+   "sha256": "d68cffe8b7be95694192999275ee902c3d7b6bdcec0fb3aec6859738118d8004"
+  },
+  {
+   "bytes": 424,
+   "mode": "0644",
+   "path": "a7/bundle_v2/verify_a7_lower_levels.log",
+   "role": "other",
+   "sha256": "06026506528b81d631821111461ca725274f84dc8ebc5600569e8f89e92d766e"
+  },
+  {
+   "bytes": 3039,
+   "mode": "0644",
+   "path": "a7/bundle_v2/verify_a7_lower_levels.py",
+   "role": "other",
+   "sha256": "755d36805251216abc5c7429c3a1c43e65778eb893dbf56a0d64a6b59f768a3a"
   },
   {
    "bytes": 8798,
@@ -473,25 +739,25 @@
    "sha256": "75b5905fda3e831993fb608bf158ccbb2eb4ade322456b28a56ebb568b2f25d7"
   },
   {
-   "bytes": 110689,
+   "bytes": 110812,
    "mode": "0700",
    "path": "paper/a6_872.md",
    "role": "manuscript",
-   "sha256": "0e99d90bbdf39f6a9ff614e3d1bcb86ea1e795e90fff1412da91527be8886932"
+   "sha256": "32d7e681573b216bdc13451bafffee1112ef1fd71458e8a20c708af697d8d4d8"
   },
   {
-   "bytes": 254813,
+   "bytes": 254966,
    "mode": "0644",
    "path": "paper/a6_872.pdf",
    "role": "manuscript",
-   "sha256": "b4cfd128a507d2bf8ec3c4b83ba49946caaae56ad1e7dcc64a3afefdf5170001"
+   "sha256": "034d7a84676798fff09e8eaf31d73c1cc27d295f00be56fc509de0c1a54d2364"
   },
   {
-   "bytes": 136243,
+   "bytes": 136383,
    "mode": "0644",
    "path": "paper/a6_872.tex",
    "role": "manuscript",
-   "sha256": "00ee2ed581222e1c2e4150d3bf507d455dcf45a79d7e500d56227c5dde55f9f2"
+   "sha256": "0b27a1189d91fe9f5562757a6ca5b8836ec975cdcff4130e264b71b1d5d4448e"
   },
   {
    "bytes": 12869,
@@ -923,5 +1189,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 2287548
+ "total_bytes": 2535834
 }

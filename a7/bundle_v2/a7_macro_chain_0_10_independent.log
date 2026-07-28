@@ -1,0 +1,13 @@
+n=7: 5040 permutations, 720 rotation classes
+G=0 M=5 nodes=31 sec=REPLAY gaps=0,0,0,0,0
+G=1 M=5 nodes=85 sec=REPLAY gaps=0,0,0,0,0
+G=2 M=9 nodes=349 sec=REPLAY gaps=0,0,0,0,2,0,0,0,0
+G=3 M=9 nodes=1231 sec=REPLAY gaps=0,0,0,0,2,0,0,0,0
+G=4 M=13 nodes=4573 sec=REPLAY gaps=0,0,0,0,2,0,0,0,2,0,0,0,0
+G=5 M=13 nodes=17143 sec=REPLAY gaps=0,0,0,0,2,0,0,0,2,0,0,0,0
+G=6 M=16 nodes=62875 sec=REPLAY gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0
+G=7 M=16 nodes=227113 sec=REPLAY gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0
+G=8 M=20 nodes=827785 sec=REPLAY gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,0
+G=9 M=20 nodes=2945461 sec=REPLAY gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,0
+G=10 M=24 nodes=10465987 sec=REPLAY gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,0
+cross-check passed in REPLAY

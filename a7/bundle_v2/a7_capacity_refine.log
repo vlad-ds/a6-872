@@ -1,0 +1,14 @@
+M7(0..20)=5,5,9,9,13,13,16,16,20,20,24,24,27,27,31,31,34,34,36,38,40
+witness G=0 L=5 nodes=6 cost=0 classes=30 sha256=1a940be0cfaf0d63624214080f7952a66f845b6128bb2c48e31b0f074fefa564 gaps=0,0,0,0,0
+witness G=2 L=9 nodes=18 cost=2 classes=52 sha256=40d85e5f706b13b40beb6930b16bf7bd99d8806bf4b766fef6cded7a6aaa105d gaps=0,0,0,0,2,0,0,0,0
+witness G=4 L=13 nodes=32 cost=4 classes=74 sha256=4340fdaeb70cc083ee7afbc4d1495963eea8b6357258bf02d10050a4867070c4 gaps=0,0,0,0,2,0,0,0,2,0,0,0,0
+witness G=6 L=16 nodes=48 cost=6 classes=90 sha256=45a11595c1fe5d1f76be188f790adfbb7a657a7970c1b04fde1f771d0e985c38 gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0
+witness G=8 L=20 nodes=74 cost=8 classes=112 sha256=011aad757804e7bd05f2ed75aab211368cecab10763a612c6884706e15ec6d4c gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,0
+witness G=10 L=24 nodes=97 cost=10 classes=134 sha256=df01d05466cb51c5c1d788d3029dc2674e31c312a4696f817e0f03360a86b27d gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,0
+witness G=12 L=27 nodes=121 cost=12 classes=150 sha256=5564db1a22ff5cd9294674b3b5809322ffad99409ba5fa2eefb506953669dfa1 gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,2,0,0,0
+witness G=14 L=31 nodes=143 cost=14 classes=172 sha256=90a081f98d12484afdd53cbd2eb96791d53dfd0688e1731fe05a72fed50fc74c gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,0
+witness G=16 L=34 nodes=172 cost=16 classes=188 sha256=55f2820c03a923c06b51da079b0e4965cf19035992c6f0012f26843a1822e89b gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0
+witness G=18 L=36 nodes=241 cost=18 classes=198 sha256=e9453d6b55a8c75cb905f178aa7250aba04ceb880ebb5ca0029a44fe42253a45 gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,2,0,0,0,0
+witness G=19 L=38 nodes=234 cost=19 classes=209 sha256=f1c4d3d256df7fb923f6b410cf127712c51a74369b938d21c1e630ccebcb09af gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,3,0,0,0,0
+witness G=20 L=40 nodes=312 cost=20 classes=220 sha256=d892e78f300f5e695f983afefd89033e60ae02a2db1fff0b26002ec982b1fb76 gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,2,0,0,0,2,0,0,0,0
+PASS capacity receipt cross-check

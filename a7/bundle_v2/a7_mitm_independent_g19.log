@@ -1,0 +1,11 @@
+G=19 split=19/8+20/8 A=42 B=3 pairs=126 disjoint=0 target_nodes=6763 seams=42
+G=19 split=19/8+20/9 A=42 B=12 pairs=504 disjoint=0 target_nodes=6781 seams=42
+G=19 split=19/8+20/10 A=42 B=148 pairs=6216 disjoint=0 target_nodes=8953 seams=42
+G=19 split=19/8+20/11 A=42 B=1454 pairs=61068 disjoint=0 target_nodes=12367 seams=42
+G=19 split=19/9+20/8 A=276 B=3 pairs=828 disjoint=0 target_nodes=63271 seams=288
+G=19 split=19/9+20/9 A=276 B=12 pairs=3312 disjoint=0 target_nodes=63325 seams=288
+G=19 split=19/9+20/10 A=276 B=148 pairs=40848 disjoint=0 target_nodes=69181 seams=288
+G=19 split=19/10+20/8 A=2892 B=3 pairs=8676 disjoint=0 target_nodes=439981 seams=3552
+G=19 split=19/10+20/9 A=2892 B=12 pairs=34704 disjoint=0 target_nodes=445573 seams=3552
+G=19 split=19/11+20/8 A=24948 B=3 pairs=74844 disjoint=0 target_nodes=2686201 seams=32436
+PASS independent group=g19 jobs=10 pairs=231126 sec=REPLAY

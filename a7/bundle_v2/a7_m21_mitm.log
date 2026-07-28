@@ -1,0 +1,4 @@
+JOIN L1=21 C1=10 L2=21 C2=10 prefix_nodes=10465849 prefix_leaves=264 prefix_unique=264 suffix_nodes=10465849 suffix_leaves=264 suffix_unique=44 pairs=11616 disjoint=0 sec=REPLAY
+JOIN L1=21 C1=10 L2=21 C2=11 prefix_nodes=10465849 prefix_leaves=264 prefix_unique=264 suffix_nodes=36954139 suffix_leaves=3816 suffix_unique=534 pairs=140976 disjoint=0 sec=REPLAY
+JOIN L1=21 C1=11 L2=21 C2=10 prefix_nodes=36954139 prefix_leaves=3816 prefix_unique=3204 suffix_nodes=10465849 suffix_leaves=264 suffix_unique=44 pairs=140976 disjoint=0 sec=REPLAY
+PASS M21 seam jobs=3 pairs=293568 disjoint=0

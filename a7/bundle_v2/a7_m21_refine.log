@@ -1,0 +1,3 @@
+G=21 forbidden_length=42 unsat_nodes=173905 M=41 witness_nodes=21818 cost=21 classes=225 sha256=36e1858f9ec7adc315496ea88b71d84ddb328cb9954a506ad91a5088ae7d6f7e
+gaps=0,0,0,0,2,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,3,0,0,0,2,0,0,0,2,0,0,2,0,0,0,2,0,0,0,0
+PASS M7(21)=41 sec=REPLAY
