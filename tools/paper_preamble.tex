@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\title{\bfseries The minimal superpermutation on six symbols has length 872\\[0.6em]
+\large A computer-assisted proof of the lower bound $a(6) \ge 872$}
+\author{Vlad Gheorghe\thanks{The mathematics, search, and proof engineering in this work were
+carried out by AI systems under human direction; see the AI disclosure in Section~1.3. Contact:
+vlad.proex@gmail.com.}}
+\date{28 July 2026 --- preliminary, offered for refutation}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We present a computer-assisted proof that the minimal superpermutation on six symbols
+has length exactly 872. The upper bound is Robin Houston's 2014 witness and is an input to this
+work; the lower bound $a(6) \ge 872$ is established by reducing the existence of any shorter
+covering word, through a confinement theorem for a 144-loop covering design, to the emptiness of
+209 finite cells, each of which is closed by proved arithmetic or by certificate-backed exhaustive
+search. The partition is machine-checked as a partition; every certificate verifies against a
+checker shipped with the release; the evidence tier of every cell, including which enumerations
+have and have not been independently replayed, is stated in a machine-generated audit matrix. The
+same framework, run at $n = 7$, yields the conditional bound $a(7) \ge 5896$, documented
+separately. This document is the mathematical companion to a release whose certification is
+explicitly graded and preliminary.
+\end{abstract}
+\tableofcontents
+\newpage

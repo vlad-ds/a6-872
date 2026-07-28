@@ -10,7 +10,8 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-blue)](https://doi.org/10.5281/zenodo.XXXXXXX)
 -->
 
-**[The paper](paper/a6_872.md)** ·
+**[The paper (PDF)](paper/a6_872.pdf)** ·
+**[The paper (source)](paper/a6_872.md)** ·
 **[The claim, exactly](CLAIM.md)** ·
 **[Every known gap](GAPS.md)** ·
 **[The audit matrix](AUDIT.md)** ·

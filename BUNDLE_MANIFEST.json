@@ -1,7 +1,7 @@
 {
  "builder_sha256": "ef6076b68e05b2f8213d822250f9f1ef0eae3dbc455a1b812104e6a82d70bb62",
  "claim": "a(6) = 872",
- "file_count": 127,
+ "file_count": 131,
  "files": [
   {
    "bytes": 44,
@@ -74,11 +74,11 @@
    "sha256": "c1ca997b1b4b6e56295126570886b6a2867e67174e86a4baac3e791b065a40ca"
   },
   {
-   "bytes": 4808,
+   "bytes": 4860,
    "mode": "0644",
    "path": "README.md",
    "role": "other",
-   "sha256": "6b6929a9f37df7c98c9371860d25545b594f297af1a0a626a662bbad21607b8a"
+   "sha256": "07263e7fbf302f3bd25e63a52f5c4ebdbb4c9f66bcd00c0abb1aeac50b710a79"
   },
   {
    "bytes": 8798,
@@ -480,6 +480,20 @@
    "sha256": "36793226b81fe4b99bca4311f0ee77a2500d3258a330d5483eb6b8ff23ab6327"
   },
   {
+   "bytes": 231744,
+   "mode": "0644",
+   "path": "paper/a6_872.pdf",
+   "role": "manuscript",
+   "sha256": "a599a48af96310e3e24eab1ed8d7a68f1e4ecb25fe41152e2070fc0a89ba0341"
+  },
+  {
+   "bytes": 120420,
+   "mode": "0644",
+   "path": "paper/a6_872.tex",
+   "role": "manuscript",
+   "sha256": "3ff50b79b9e01f864c98a756fc520e450eff13809fb0f345bcfec2dc54904477"
+  },
+  {
    "bytes": 12869,
    "mode": "0700",
    "path": "paper/references.md",
@@ -837,6 +851,20 @@
    "sha256": "ef6076b68e05b2f8213d822250f9f1ef0eae3dbc455a1b812104e6a82d70bb62"
   },
   {
+   "bytes": 3749,
+   "mode": "0644",
+   "path": "tools/build_paper_tex_preprocess.py",
+   "role": "other",
+   "sha256": "1430bd14d3856fb6f6007a60d7f379f30ea7385b882d45b8ddc1377b07cfdfb7"
+  },
+  {
+   "bytes": 2034,
+   "mode": "0644",
+   "path": "tools/paper_preamble.tex",
+   "role": "other",
+   "sha256": "15087722d20451cf2a1393cfff322afd889370308174613fc7f4082926d61c49"
+  },
+  {
    "bytes": 908,
    "mode": "0700",
    "path": "verify/compat/bits/stdc++.h",
@@ -895,5 +923,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 1876126
+ "total_bytes": 2234125
 }

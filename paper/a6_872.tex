@@ -1,0 +1,2139 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\title{\bfseries The minimal superpermutation on six symbols has length 872\\[0.6em]
+\large A computer-assisted proof of the lower bound $a(6) \ge 872$}
+\author{Vlad Gheorghe\thanks{The mathematics, search, and proof engineering in this work were
+carried out by AI systems under human direction; see the AI disclosure in Section~1.3. Contact:
+vlad.proex@gmail.com.}}
+\date{28 July 2026 --- preliminary, offered for refutation}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We present a computer-assisted proof that the minimal superpermutation on six symbols
+has length exactly 872. The upper bound is Robin Houston's 2014 witness and is an input to this
+work; the lower bound $a(6) \ge 872$ is established by reducing the existence of any shorter
+covering word, through a confinement theorem for a 144-loop covering design, to the emptiness of
+209 finite cells, each of which is closed by proved arithmetic or by certificate-backed exhaustive
+search. The partition is machine-checked as a partition; every certificate verifies against a
+checker shipped with the release; the evidence tier of every cell, including which enumerations
+have and have not been independently replayed, is stated in a machine-generated audit matrix. The
+same framework, run at $n = 7$, yields the conditional bound $a(7) \ge 5896$, documented
+separately. This document is the mathematical companion to a release whose certification is
+explicitly graded and preliminary.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{The minimal superpermutation on six symbols has length 872}\label{the-minimal-superpermutation-on-six-symbols-has-length-872}
+
+\textbf{A computer-assisted proof of the lower bound \(a(6) \ge  872\).}
+
+Companion document: \texttt{AUDIT\_REPORT.md}, which carries the campaign history, the full errata,
+the evidence matrix, the adversarial audits, and the process disclosure at length. This
+document carries the mathematics.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. The theorem, its status, and the certification claim}\label{the-theorem-its-status-and-the-certification-claim}
+
+\textbf{Theorem 1.1.} \(a(6) = 872\).
+
+The upper bound \(a(6) \le  872\) is Robin Houston's 872-symbol word of 2014 {[}H14{]}. It is an input to
+this work, not a result of it, and is checkable in seconds by counting symbols and confirming that
+all 720 permutations occur (\texttt{witnesses/verify\_witnesses.py}). Everything below is the lower bound
+\(a(6) \ge  872\).
+
+\subsubsection{1.1 Status, in three lines}\label{status-in-three-lines}
+
+\textbf{The abstract reduction is complete.} The statement ``some six-symbol superpermutation has length
+at most 871'' is reduced, by proved and elementary steps, to the emptiness of a finite list of
+\textbf{209 cells}. Every step of that reduction is proved in Sections 3 to 5, and the partition is
+machine-checked as a partition rather than as a total (\texttt{verify\_d4\_priced.py}).
+
+\textbf{The finite computation has terminated with zero everywhere.} All 209 cells have a recorded
+verdict of zero. None is open, in the sense of Section 1.2.
+
+\textbf{The end-to-end certification is conditional.} It rests on the conformance and
+continuation-soundness obligations stated precisely in Section 8, and on the pending re-derivation,
+recorded in Section 9.4, that fixes how much of the port theorem the filter derivations consume.
+Under the project's weakest-link rule the recorded effective tier of the result is \(L\): receipts
+from a single producing thread, with our own re-derivation of every scalar, but without an
+independent replay of every enumeration. We do not describe this as a finished certificate; what we
+claim is a complete mathematical reduction together with a recorded, hash-bound, and partially
+replayed computation, offered for refutation. Section 1.4 gives the priority record.
+
+\subsubsection{1.2 Vocabulary, used consistently throughout}\label{vocabulary-used-consistently-throughout}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+word
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{closed} & a mathematical contradiction is proved for the concrete universe of that cell \\
+\textbf{enumerated-zero} & a search engine ran over the cell and produced no accepting record \\
+\textbf{certified} & a retained artifact exists and is checked by a defined verifier \\
+\textbf{replayed} & the computation was rerun from inputs sufficiently far upstream \\
+\textbf{independently regenerated} & the candidate universe itself was rebuilt by a separate implementation \\
+\textbf{unsigned} & the verdict is retained but the evidence route is below the level we want \\
+\textbf{open} & the mathematical verdict is genuinely unresolved \\
+\end{longtable}
+}
+
+\textbf{No cell is open.} At least 142 of the 209 are \emph{closed} by proved arithmetic alone; the other 67
+reach the exact enumeration layer, several of those additionally \emph{closed} by structural theorems and
+the rest \emph{enumerated-zero}, almost all \emph{certified} and many \emph{replayed}. Exactly one cell and one
+branch of a second cell are \emph{unsigned}. Section 6.4 gives the split and Section 9 the evidence.
+
+\subsubsection{1.3 AI disclosure}\label{ai-disclosure}
+
+The mathematics, the search, and the proof engineering in this work were carried out by AI systems
+under human direction. The human author set strategy, allocated work between independent AI
+threads, and adjudicated between them when they disagreed; the human author did not derive the
+theorems by hand and did not personally check the enumerations. Certificates produced by one thread
+were checked against tables re-derived independently by another before entering the evidence
+ledger, and two independent adversarial AI audits attacked the finished result; their corrections
+were accepted and are on record in \texttt{ERRATA.md}, and their reproducers ship in \texttt{audits/}.
+
+The characteristic failure mode of this method --- an enumeration whose universe silently narrows ---
+occurred six times during the work, in several threads including the orchestrating one. All six
+instances were caught and are recorded in \texttt{ERRATA.md}. That detection record defines our threat
+model: it shows the process catches this class of error, and it is not a certificate that no
+instance remains, which is why Section 8 states the remaining conformance obligations as open. This
+section constitutes the disclosure, and we will conform it to any venue's stated policy on request.
+
+\subsubsection{1.4 Priority and attribution}\label{priority-and-attribution}
+
+The full analysis is \texttt{LITERATURE.md}; short keys are those of \texttt{references.md}.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Houston} exhibited a six-symbol superpermutation of length 872 in 2014, by encoding the
+  problem as an asymmetric travelling-salesman instance {[}H14{]}. That witness is the upper bound.
+\item
+  \textbf{Anonymous, Houston, Pantone and Vatter} proved \(a(n) \ge  n! + (n-1)! + (n-2)! + n - 3\), which
+  is 867 at \(n = 6\) {[}HPV18{]}; proof and attribution appear in peer-reviewed form in Engen and
+  Vatter {[}EV21{]}.
+\item
+  \textbf{Houston and Tadewaldt} improved that bound by one for every \(n \ge  5\), hence \(a(6) \ge  868\), in
+  late 2018 and May 2019 {[}HT19{]} --- informally published, accepted by the expert community, and
+  recorded in {[}EV21{]}. 867 was therefore not the strongest known lower bound before this work.
+\item
+  \textbf{Fritsch} announced \(a(6) = 872\) in 2021 {[}F21{]}. Gaps were identified in public discussion and
+  Fritsch described the proof as not entirely complete; we are not aware of a completed or
+  independently verified version. Fritsch has priority on the first located exact claim.
+\item
+  \textbf{Raudvere} published a Lean 4 formalization in July 2026 giving \(a(6) \ge  868\) as part of a
+  stronger general bound {[}R26{]}. Its build has been independently reproduced and its axiom footprint
+  confirmed; its definitions and central lemmas have not been semantically audited by the
+  community. Our own reading of its foundations passes (\texttt{math/MATH.md} §8.6); that is our audit,
+  not community verification.
+\item
+  \textbf{Egan}, adapting a Hamiltonicity construction of \textbf{Williams}, gives the general upper bound
+  \(n! + (n-1)! + (n-2)! + (n-3)! + n - 3\), which is 873 at \(n = 6\) {[}E18{]}, {[}W13{]}.
+\end{itemize}
+
+What this work adds is the exclusion of the four remaining candidate lengths 868--871, and hence the
+first complete, certificate-backed determination of \(a(6)\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. The edge-local relaxation, and why it has a ceiling}\label{the-edge-local-relaxation-and-why-it-has-a-ceiling}
+
+\subsubsection{2.1 The relaxation}\label{the-relaxation}
+
+A shortest superpermutation corresponds to a minimum-weight Hamiltonian path in the digraph
+\(G_{6}\) on the 720 permutations with \(\mathrm{weight}(s,t) = 6 - \mathrm{overlap}(s,t)\), and
+\(a(6) = 6 + \mathrm{min} \mathrm{weight}\) (\texttt{math/MATH.md} §2). We work with \textbf{covering simple paths in which
+improper edges are allowed}, because shortcutting a covering walk to a simple path can
+traverse an improper edge and never removes a permutation (\texttt{math/MATH.md} §8.9.2). Any lemma
+imported from a properness-based framework has to be re-proved on this side.
+
+The published bound 867 is a monovariant. For a covering path let \(p\) count distinct
+permutations visited, \(c_{\mathrm{rot}}\) count completed rotation classes, and \(v\) count entered marked
+loops (Section 3.1 defines these). The bound is the per-edge inequality
+
+\begin{quote}\begin{gather*}
+\mathrm{weight}  \ge   \mathrm{dp} + \mathrm{dc} + \mathrm{dv}
+\end{gather*}\end{quote}
+
+summed along the path, together with the covering floors \(p \ge  720\), \(c_{\mathrm{rot}} \ge  119\), \(v \ge  24\).
+This is an \textbf{edge-local additive relaxation}: each statistic is a memoryless function of the
+current vertex, each increment is charged to one edge, and the bound telescopes.
+
+\subsubsection{2.2 The ceiling is exact}\label{the-ceiling-is-exact}
+
+\textbf{Theorem 2.1 (saturation; \texttt{math/MATH.md} §8.9).} Let \(u\) be any statistic on covering
+simple paths of \(G_{6}\) with the following four properties: its increment \(\mathrm{du}\) is a function of
+the traversed edge alone; the strengthened per-edge inequality
+\(\mathrm{weight} \ge  \mathrm{dp} + \mathrm{dc} + \mathrm{dv} + \mathrm{du}\) holds on every edge of every covering simple path; a covering
+floor \(u \ge  F\) holds at the end of every covering path; and at most one unit of \(u\) is
+credited at the start. Then \(F \le  1\), so the strengthened bound is \(a(6) \ge  867\) and nothing
+more.
+
+\emph{Proof.} Houston's word, read as a walk, is a simple 720-vertex path with \(p = 720\),
+\(c_{\mathrm{rot}} = 119\), \(v = 29\), \(\mathrm{weight} = 866\), and per-edge defect \textbf{zero on every one of its 719
+edges}. Telescoping the strengthened inequality along it gives
+\(F - 1 \le  \mathrm{sum} \mathrm{du} \le  \mathrm{weight} - (\mathrm{dp} + \mathrm{dc} + \mathrm{dv}) = 0\). Hence \(F \le  1\). The verification is in the
+package, computed with our own accounting code rather than the reporter's. \(\blacksquare\)
+
+The obstruction is robust, and each item below is checked:
+
+\begin{itemize}
+\tightlist
+\item
+  the reversed walk is also all-tight, which kills backward-defined statistics;
+\item
+  relabelling invariance kills relabelled variants;
+\item
+  permitting \(\mathrm{du} < 0\) on some edges changes nothing, because the sum still telescopes;
+\item
+  a uniform fourth statistic with floor \((n-3)!\) would give \(a(7) \ge  5907\), contradicting
+  Egan's published 5906 witness, so it fails for reasons independent of \(n = 6\);
+\item
+  the one structurally plausible candidate, level-3 marked loops, was tested and is dead. Its
+  covering floor is sound, but the strengthened inequality fails on the true optima at every
+  \(n\), with 74 violations on Houston alone.
+\end{itemize}
+
+\textbf{Statement of the negative, precisely.} No further \emph{memoryless edge-additive statistic of
+the telescoping form above} improves the relaxation. The theorem says nothing about
+statistics that are not of that form, and Section 6.5 explains why that distinction matters.
+
+\subsubsection{2.3 The response is state lifting, not abandoning inequalities}\label{the-response-is-state-lifting-not-abandoning-inequalities}
+
+The right reading of Theorem 2.1 is not that inequalities are exhausted. It is that the
+\emph{state} over which they are taken is exhausted. Every remaining unit must come from the joint
+impossibility of small-excess strata, which is a statement about relations between several
+edges at once. The move made here is to lift the state from single edges to \textbf{loop-class
+components}, and then to keep taking inequalities over the lifted state. Sections 6.2 and
+6.3 exhibit two linear inequalities and one max-plus inequality on the lifted state that do
+real work, and Section 6.5 explains why that is consistent with Theorem 2.1.
+
+This is also the precise reason Raudvere's gain is \texttt{ceil(((n-3)!-1)/(2n-1))} rather than
+\((n-3)! - 1\): three-level structure cannot be charged per edge at all, only per stratum.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. The covering design, the coordinates, and the defect normal form}\label{the-covering-design-the-coordinates-and-the-defect-normal-form}
+
+\subsubsection{3.1 The design}\label{the-design}
+
+A \textbf{marked loop} is a pair (distinguished symbol, rotation class of the remaining \(n-1\)
+symbols). At \(n = 6\) there are \(6 \cdot  4! = 144\) of them, each containing \(6 \cdot  5 = 30\)
+permutations, and each permutation lies in exactly 6 of them. For a permutation \(\sigma\),
+\(\mathrm{genLoop}(\sigma)\) is the marked loop it generates: the last symbol is the marker and the
+remaining prefix determines the rotation class. Each marked loop has exactly \(n - 1 = 5\)
+generators, one in each of the five rotation classes it meets.
+
+The 144 sets form a \textbf{6-fold covering design, not a partition}. The \((n-2)! = 24\) appearing
+in the 867 formula is the covering number \texttt{720 / 30}. Working with the design rather than
+with the per-edge sum is the change of frame, and it is what makes joint statements
+available. The 144 sets are set-for-set identical to the 144 orbits of the weight-2 chain map
+computed independently here (\texttt{math/MATH.md} §8.6.4), and the design is isomorphic to the
+directed 5-cycle and arc incidence structure of the non-backtracking directed-edge graph of
+\(K_{6}\) (\texttt{math/MATH.md} §8.29.3).
+
+The weight-1 edges of \(G_{6}\) form 120 disjoint 6-cycles, the \textbf{rotation classes}.
+
+\subsubsection{3.2 Coordinates}\label{coordinates}
+
+Fix a covering simple path \(P\). Decompose it into maximal runs of weight-1 edges, called
+\textbf{arcs}. Every arc lies inside a single rotation class, and the marked loop active during an
+arc is \(\mathrm{genLoop}\) of the arc's first vertex (\texttt{math/MATH.md} §8.8, Claim 8.8.1).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+definition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(v\) & number of entered marked loops; \(l := v - 24\) \\
+\(e\) & total per-edge defect summed along \(P\), where \(\mathrm{defect} = \mathrm{weight} - (\mathrm{dp} + \mathrm{dc} + \mathrm{dv})\) \\
+\(R\) & number of arcs; \(s := R - 120\), the \textbf{class surplus} \\
+\(\Delta\) & \(5l - s\), the unspent split budget \\
+\(D(P)\) & the \textbf{incidence graph}: bipartite, 120 rotation-class vertices and \(v\) loop vertices, one edge per arc joining its class to its active loop \\
+\(\kappa\) & number of connected components of \(D(P)\) \\
+\(\beta\) & cycle rank of \(D(P)\) \\
+\(B\) & number of maximal weight-2 \textbf{blocks} of arcs \\
+\(x\) & total excess of inter-block boundary weights over 3 \\
+\(j\) & \(B - (v - s)\) \\
+\(r_{\mathrm{rot}}\) & rotation-class shortfall, \(119 - c_{\mathrm{rot}}\) \\
+\end{longtable}
+}
+
+\(D(P)\) is \textbf{simple}: a marked loop meets a rotation class at most once, because it has one
+generator per class. This is checked exhaustively over all 144 loops rather than assumed
+(\texttt{verify\_beta\_le\_s\_minus\_1.py}), and Corollary 4.3 consumes it.
+
+Three identities pin the coordinates.
+
+\textbf{Lemma 3.1 (length).} \(\mathrm{length} = 867 + e + r_{\mathrm{rot}} + l\), and \(r_{\mathrm{rot}} = 0\) unconditionally for
+every covering simple path.
+
+\emph{Proof of \(r_{\mathrm{rot}} = 0\).} On a simple path every vertex except the last occurs strictly before
+the final position, so every rotation class other than that of the final vertex is completed
+strictly before the final vertex; and the final vertex's class is completed exactly at the
+end. Hence \(c_{\mathrm{rot}} = 119\) (\texttt{math/MATH.md} §8.8, Claim 8.8.2). \(\blacksquare\)
+
+We therefore write
+
+\begin{quote}\begin{gather*}
+\mathrm{length} = 867 + \delta, \qquad \delta := e + l,
+\end{gather*}\end{quote}
+
+and \(a(6) = 872\) is exactly the statement that \(\delta = 4\) is impossible, given that
+\(\delta = 1, 2, 3\) are impossible.
+
+\textbf{Lemma 3.2 (split tax).} \(R \le  5v\), hence \(s \le  5l\), hence \(\Delta \ge  0\).
+
+\emph{Proof.} Arc starts are distinct on a simple path, and each arc start is a generator of the
+loop active on that arc. Partitioning the \(R\) arc starts by their generating loop and using
+\(|\mathrm{generators}(L)| = 5\) gives \(R \le  5v\). This form assumes covering. A clean-room derivation
+proves \(R \le  (n-1)v\) for \textbf{every} simple path with no covering hypothesis
+(\texttt{math/MATH.md} §8.8, Claim 8.8.3). \(\blacksquare\)
+
+Lemma 3.2 must not be strengthened. All eight minimal superpermutations at \(n = 5\) are
+saturated (\(\Delta = 0\)) --- six of them non-trivially, at \((l, s) = (1, 4)\) with \(s = 4l\) at
+equality. Any argument that ``cleanly eliminates'' early exits therefore proves the
+false statement \(a(5) \ge  154\), and this corpus is the calibration that catches it.
+
+\textbf{Lemma 3.3 (block identity).} \(B + x = v - s + e\).
+
+\emph{Proof.} Count the weight of \(P\) by its arc and block structure:
+\(\mathrm{weight}(P) = n! + R + B - 3 + x\), hence \(\mathrm{length} = 843 + s + B + x\) at \(n = 6\). Comparing with
+\(\mathrm{length} = 867 + e + l\) and \(v = 24 + l\) gives the identity (\texttt{math/MATH.md} §8.21.1). It uses
+no model, only arithmetic on the weight of a path. \(\blacksquare\)
+
+\subsubsection{3.3 The split rank, and the defect normal form}\label{the-split-rank-and-the-defect-normal-form}
+
+Lemma 3.3 says \(j := B - (v - s)\) and \(x = e - j\) satisfy \(j + x = e\). The variable \(j\) has
+been the campaign's working coordinate for a long time, and it was never primitive. It
+conflates two independent ranks.
+
+\textbf{Definition 3.4 (split rank).}
+
+\begin{quote}\begin{gather*}
+q  :=  B - \kappa  =  j - \beta.
+\end{gather*}\end{quote}
+
+The second equality is Euler's formula for \(D(P)\), proved as Proposition 4.2 below. \(q\) is
+non-negative exactly by the confinement theorem (Theorem 4.1).
+
+\textbf{Proposition 3.5 (defect normal form).} For every covering simple path,
+
+\begin{quote}\begin{gather*}
+e \qquad =  \beta + q + x \\
+\delta  =  l + \beta + q + x.
+\end{gather*}\end{quote}
+
+\emph{Proof.} \(e = j + x\) by Lemma 3.3, and \(j = \beta + q\) by Definition 3.4. Add \(l\). \(\blacksquare\)
+
+This is the spine of the paper. \textbf{Every unit of length above 867 has exactly one of four
+primitive causes.}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+coordinate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+what it is
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+an extra entered loop & \(l\) & the path enters more than the 24 loops a perfect cover needs \\
+incidence-cycle rank & \(\beta\) & the incidence graph \(D(P)\) is not a forest \\
+chronological fragmentation & \(q\) & some component of \(D(P)\) is visited in more than one block \\
+excess boundary weight & \(x\) & some inter-block boundary is heavier than 3 \\
+\end{longtable}
+}
+
+The four are independent, and each is separately visible in the objects. Houston's 872 has
+\((l, \beta, q, x) = (5, 0, 0, 0)\), so all five of its excess units are extra entered loops.
+Our 873 has \((0, 0, 0, 6)\). The \(n = 5\) minimum has two realizations, one with
+\((l, \beta, q, x) = (0,0,0,1)\) and one with \((1,0,0,0)\).
+
+Retrospectively this explains why the filter \(F2\) of Section 6.2 was always written with the
+combination \((j - \beta)\): its real variable was always \(q\).
+
+\subsubsection{3.4 The base-fiber decomposition, and the loop-split exchange}\label{the-base-fiber-decomposition-and-the-loop-split-exchange}
+
+Write \(u := l + q\) for the total loop-and-fragmentation excess, and define the
+\textbf{intervalized loop count} and the \textbf{intervalized budget}
+
+\begin{quote}\begin{gather*}
+v^{\cdot }     :=  v + q  =  24 + l + q \\
+\Gamma  :=  \Delta + 5q.
+\end{gather*}\end{quote}
+
+\(\Gamma\) is the budget in which every component revisit is cut apart and reimbursed by the
+five units the revisit manufactures. Historically this is the quantity whose absence produced
+the campaign's most expensive error (\texttt{AUDIT\_REPORT.md} §4.1).
+
+\textbf{Proposition 3.6 (base fibers).} In terms of \(v^{\cdot }\),
+
+\begin{quote}\begin{gather*}
+\Gamma  =  5 (v^{\cdot } - 24) - s \qquad B  =  v^{\cdot } - s + \beta.
+\end{gather*}\end{quote}
+
+Consequently, at fixed \((\delta, s, x, \beta)\) the quantities
+
+\begin{quote}\begin{gather*}
+B \qquad =  24 + \delta - x - s \\
+\Gamma  =  5 (\delta - \beta - x) - s \\
+u \qquad =  \delta - \beta - x
+\end{gather*}\end{quote}
+
+are all \textbf{independent of \(q\)}, and \(q\) parametrizes a fiber over that base.
+
+\emph{Proof.} \(\Gamma = 5l - s + 5q = 5(l + q) - s = 5(v^{\cdot } - 24) - s\). Also
+\(B = v - s + j = 24 + l - s + \beta + q = v^{\cdot } - s + \beta\). Substituting
+\(l = \delta - e = \delta - \beta - q - x\) into each expression cancels \(q\). The identities are
+machine-checked over the whole confinement universe at \(\delta = 1\,..\,5\), 405 cells, with zero
+violations (\texttt{verify\_defect\_transfer.py}, ledger row \texttt{thm:defect-transfer}). \(\blacksquare\)
+
+\textbf{Corollary 3.7 (loop-split exchange).} Within one base fiber, decreasing \(l\) by one while
+increasing \(q\) by one is the transformation
+
+\begin{verbatim}
+(l, q, Delta, kappa)  ->  (l-1, q+1, Delta-5, kappa-1),
+\end{verbatim}
+
+and it preserves \(\delta\), \(s\), \(x\), \(\beta\), \(B\) and \(\Gamma\).
+
+This is the structural reason the same block-level arithmetic recurs across cells that look
+different in the \((e, l, s, j)\) coordinates. Those cells live over the same base and differ
+only in how the excess is allocated between physical extra loops and chronological
+fragmentation. Two cells related by the exchange present the composition problem with
+identical block count and identical intervalized budget.
+
+The concrete instance is worth having in mind for the rest of the paper. Take
+\(\delta = 4\), \(s = 3\), \(x = 0\), \(\beta = 0\). The split tax \(s \le  5l\) admits \(l = 4, 3, 2, 1\),
+hence \(q = 0, 1, 2, 3\), and the fiber is four cells:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllllll@{}}
+\toprule\noalign{}
+cell & \(l\) & \(q\) & \(\Delta\) & \(B\) & \(\Gamma\) & \(\kappa\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0,4) s=3 j=0\) & 4 & 0 & 17 & 25 & 17 & 25 \\
+\((1,3) s=3 j=1\) & 3 & 1 & 12 & 25 & 17 & 24 \\
+\((2,2) s=3 j=2\) & 2 & 2 & 7 & 25 & 17 & 23 \\
+\((3,1) s=3 j=3\) & 1 & 3 & 2 & 25 & 17 & 22 \\
+\end{longtable}
+}
+
+\(B\) and \(\Gamma\) are constant down the column and \(\Delta\) falls by 5 at each step, exactly as
+Corollary 3.7 says. The second row is the last cell the campaign closed (Section 7.4) and the
+third is the one cell whose evidence is unsigned (Section 9.2). They are neighbours in the same
+fiber, which is not a coincidence: the hard cells are the ones where \(B\) and \(\Gamma\) sit at the
+capacity boundary, and that is a property of the base, not of \(q\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Confinement, and the finite universe}\label{confinement-and-the-finite-universe}
+
+\subsubsection{4.1 The confinement theorem}\label{the-confinement-theorem}
+
+\textbf{Theorem 4.1 (block and component confinement; \texttt{math/MATH.md} §8.22.1, ledger
+\texttt{thm:confinement}).} Every maximal weight-2 block of \(P\) lies entirely inside one connected
+component of \(D(P)\). Hence \(B \ge  \kappa\).
+
+\emph{Proof.} Let an arc \(A\) end at \(x\), and let \(y = \mathrm{shift}(x)\). Maximality means the edge
+\(x \to  y\) is not used, so \(y\) starts another arc. Let \(C = \mathrm{rotclass}(x) = \mathrm{rotclass}(y)\). There
+are exactly two weight-2 successors of \(x\).
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{improper skip} \(t = \mathrm{shift}^2(x) = \mathrm{shift}(y)\). The target arc lies in the same class
+  \(C\), so both arc edges meet the class vertex \(C\), and they are in the same component.
+\item
+  The \textbf{proper} successor \(t = tau2(x)\). Since
+  \(\mathrm{genLoop}(tau2(x)) = \mathrm{genLoop}(\mathrm{shift}(x)) = \mathrm{genLoop}(y) =: L\), the arc starting at \(y\) supplies
+  the incidence edge \((C, L)\), and the target arc also meets \(L\). So source arc, \(C\),
+  \((C, L)\), \(L\), target arc is a path in \(D(P)\).
+\end{itemize}
+
+Both flavours stay inside one component. Component identity is therefore constant along a
+block, and every component contains an arc, so blocks surject onto components. \(\blacksquare\)
+
+\textbf{Proposition 4.2 (Euler).} \(\kappa = v - s + \beta\), hence \(B = v - s + j\) and
+\(q = B - \kappa = j - \beta \ge  0\).
+
+\emph{Proof.} \(D(P)\) has \(|V| = 120 + v\) vertices and \(|E| = 120 + s\) edges, so its cycle rank is
+\(\beta = |E| - |V| + \kappa = s - v + \kappa\). Theorem 4.1 then gives \(q \ge  0\). \(\blacksquare\)
+
+No interval-macro reduction, no deficiency assumption, and no classification of improper
+skips is used. What defeated four rounds of a modelling programme is handled by an Euler
+characteristic.
+
+The identities are regression-asserted on every witness we hold, and they hold \textbf{at equality
+on Houston}, which is the severe test: it has \(s = 25\) and a single 125-arc block spanning
+25 loops, and the theorem predicts \(B = v - s = 4\) exactly. Its component loop-counts are
+\([25, 2, 1, 1]\) over \(v = 29\) loops in \(\kappa = 4\) components (\texttt{math/MATH.md} §8.22.3).
+
+\subsubsection{4.2 The cycle-rank bound}\label{the-cycle-rank-bound}
+
+\textbf{Corollary 4.3.} Let \(\mu\) be the number of components of \(D(P)\) containing at least two
+loops. Then \(\beta \le  s - \mu\). In particular \(\beta \le  s - 1\) when \(s > 0\), and \(\beta = 0\) when
+\(s = 0\).
+
+\emph{Proof.} Proposition 4.2 rearranges to \(s - \beta = v - \kappa\). The components partition the
+entered loops, so \(v - \kappa = \mathrm{sum}_{H} (m_{H} - 1)\) where \(m_{H}\) is the number of loops in
+component \(H\); every multi-loop component contributes at least 1 to that sum, so
+\(v - \kappa \ge  \mu\) and therefore \(\beta \le  s - \mu\). For the specializations: if \(s = 0\) then
+\(\beta \le  s - \mu \le  0\). If \(s > 0\) and \(\beta = 0\) then \(\beta \le  s - 1\) trivially. If \(s > 0\) and
+\(\beta > 0\) then some component carries a cycle; a one-loop component is a star in \(D(P)\), one
+loop vertex joined to distinct class vertices because \(D(P)\) is simple, and a star is acyclic;
+so the cyclic component has \(m_{H} \ge  2\), giving \(\mu \ge  1\) and \(\beta \le  s - 1\). \(\blacksquare\)
+
+The simplicity of \(D(P)\) is exactly the property this consumes, and it is checked over the
+whole object rather than assumed: all 144 marked loops have 5 generators mapping to 5
+distinct classes, zero multi-edges, and every class lies in exactly 6 loops
+(\texttt{verify\_beta\_le\_s\_minus\_1.py}).
+
+This corollary is short but load-bearing. Every enumeration in the proof restricts \(\beta\) to
+\(\mathrm{min}(j, s-1)\) for \(s > 0\), and excluding \(\beta\) branches shrinks the enumerated universe,
+which is the unsound direction for a zero. It was the campaign's oldest uncited assumption.
+No verdict changes now that it is proved, because the filter it licenses was already in use.
+One precision note: written as \(\mathrm{min}(j, s-1)\) the rule is wrong at \(s = 0\), where it evaluates
+to \(-1\); the correct statement is \(s = 0 => \beta = 0\). Nineteen ledger cells have \(s = 0\).
+The implementation always carried a \(\mathrm{max}(s-1, 0)\) guard and so always tested the right thing.
+
+\subsubsection{4.3 The 209 cells}\label{the-209-cells}
+
+\textbf{Definition 4.4.} A \textbf{cell} is a tuple \((e, l, s, j)\) with \(0 \le  j \le  e\) and \(0 \le  s \le  5l\).
+By Lemma 3.3 and Proposition 4.2 the derived quantities \(\Delta = 5l - s\),
+\(B = 24 + l - s + j\) and \(x = e - j\) are then determined.
+
+\textbf{Proposition 4.5.} Every covering simple path of length at most 871 lies in exactly one
+cell with \(\delta = e + l \le  4\). The single \(\delta = 0\) cell needs no search --- filter \(F2\)
+kills it outright (\texttt{src/verify\_f2\_proof.py}) --- and the remaining cells across
+\(\delta = 1\,..\,4\) number 209:
+
+\begin{quote}\begin{gather*}
+\delta = 1:   8 \mathrm{cells} \qquad \mathrm{closing} \mathrm{them} \mathrm{proves}  a(6) \ge  869 \\
+\delta = 2:  26 \mathrm{cells} \qquad a(6) \ge  870 \\
+\delta = 3:  60 \mathrm{cells} \qquad a(6) \ge  871 \\
+\delta = 4: 115 \mathrm{cells} \qquad a(6) \ge  872 \\
+\mathrm{total}:     209 \mathrm{cells}
+\end{gather*}\end{quote}
+
+\emph{Proof.} Fix \((e, l)\). The split tax gives \(s \mathrm{in} [0, 5l]\) and confinement gives \(j \mathrm{in} [0, e]\),
+so \((e, l)\) contributes exactly \((e+1)(5l+1)\) cells. Summing over \(e + l = \delta\) gives the
+counts; Appendix B has the arithmetic. \(\blacksquare\)
+
+\textbf{209 is the total across \(\delta = 1\,..\,4\). The \(\delta = 4\) level alone is 115.} These two
+numbers must not be conflated; we once did, and the audit-matrix generator caught it.
+
+\textbf{Caveat that matters.} \(R\), \(s\), \(B\), \(D(P)\) and \(\beta\) must all come from the \emph{same} path
+decomposition. For a wasteful string with repeated permutation windows these are
+parse-dependent. Shortcut to the simple path first; then the theorem applies canonically
+(\texttt{math/MATH.md} §8.22.4).
+
+\subsubsection{4.4 How a cell fibers}\label{how-a-cell-fibers}
+
+A cell fixes \((e, l, s, j)\), hence \((\delta, \Delta, B, x)\). It does not fix \(\beta\) and it does
+not fix \(q\). Inside a cell,
+
+\begin{quote}\begin{gather*}
+\beta  \mathrm{ranges} \mathrm{over}  0 \,..\, \mathrm{min}(j, \mathrm{max}(s-1, 0)), \qquad q = j - \beta.
+\end{gather*}\end{quote}
+
+So each cell is a small fiber over \(\beta\), and by Corollary 3.7 the whole \((\beta, q)\)
+structure is what distinguishes objects inside one base. Across the 149 cells that survive
+the linear filters of Section 6, the sharper branch bound
+\texttt{beta <= min(j, s-1, floor((3 Delta + 4 delta + 5 j - 20)/5))} of Appendix C.4 gives:
+105 force \(\beta = 0\), 35 allow \(\beta \le  1\), 9 allow \(\beta \le  2\), and none allow \(\beta \ge  3\)
+(\texttt{math/MATH.md} §8.23.3). Every enumeration in the
+paper is a sweep over this fiber, and its completeness over the fiber is one of the
+obligations of Section 8.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. The graded component-transfer system}\label{the-graded-component-transfer-system}
+
+The proof's working objects are not paths but \textbf{components of \(D(P)\) carrying interface
+state}. This section defines them, states how they compose, defines what a certificate
+asserts, and proves the master capacity theorem.
+
+\subsubsection{5.1 Components as a graded set}\label{components-as-a-graded-set}
+
+Let \(H\) range over the components of \(D(P)\). Write
+
+\begin{itemize}
+\tightlist
+\item
+  \(m_{H}\) for the number of loops in \(H\);
+\item
+  \(i_{H}\) for the number of incidences of \(H\), that is, edges of \(D(P)\) inside \(H\);
+\item
+  \(b_{H}\) for the number of maximal weight-2 blocks of \(P\) that lie inside \(H\), which is at
+  least 1 by Theorem 4.1;
+\item
+  \(\beta_{H}\) for the cycle rank of \(H\);
+\item
+  \(q_{H} := b_{H} - 1\), the \textbf{local fragmentation};
+\item
+  \(d_{H} := 5 m_{H} - i_{H}\), the \textbf{local deficiency}.
+\end{itemize}
+
+Call \(H\) \textbf{full} when \(d_{H} = 0\) and \textbf{deficient} when \(d_{H} > 0\). A full component uses every
+incidence of every loop it contains.
+
+\textbf{Proposition 5.1 (gradings).} Define \(\mathrm{deg}(H) := (m_{H} - 1 + \beta_{H},  q_{H},  \beta_{H},  d_{H})\).
+Then \(\mathrm{deg}\) is additive over the components, and
+
+\begin{quote}\begin{gather*}
+\mathrm{sum}_{H} \mathrm{deg}(H)  =  (s,  q,  \beta,  \Delta).
+\end{gather*}\end{quote}
+
+\emph{Proof.} Components partition the entered loops, the incidences, the blocks (Theorem 4.1) and
+the cycles. So \(\mathrm{sum}_{H} (m_{H} - 1) = v - \kappa = s - \beta\) by Proposition 4.2, and adding
+\(\mathrm{sum}_{H} \beta_{H} = \beta\) gives \(s\). Next \(\mathrm{sum}_{H} q_{H} = B - \kappa = q\) by Theorem 4.1. Finally
+
+\begin{verbatim}
+sum_H d_H  =  5 sum_H m_H - sum_H i_H  =  5v - (120 + s)  =  5(24 + l) - 120 - s  =  5l - s  =  Delta.  ∎
+\end{verbatim}
+
+\textbf{Corollary 5.2 (the deficiency ledger is exact).} \(\Delta\) is not a budget that components
+\emph{consume}. It is a quantity that components \emph{partition}. In particular, for any set \(\mathrm{Exc}\) of
+components, the residual budget available to the complement is exactly
+\(\Delta - d(\mathrm{Exc})\) where \(d(\mathrm{Exc}) := sum_{H \mathrm{in} Exc} d_{H}\), with no seam term and no inequality.
+
+This resolves an ambiguity that has haunted the project's own documentation. \(d(\mathrm{Exc})\) was
+sometimes described as ``certified budget consumption'' of an exceptional portfolio, which
+invited the reading that it is an estimate. It is not. It is an exact additive quantity, and
+\(\Delta - d(\mathrm{Exc})\) is exactly the deficiency total of the non-exceptional components. An
+adversarial audit specifically raised the summed form \(\Delta - (d_{H} + d_{K})\) as a candidate
+unsoundness; Proposition 5.1 is why it is sound (\texttt{GAPS.md} §7b, risk B).
+
+\subsubsection{5.2 Interface state: break states, ports, transfer, masks}\label{interface-state-break-states-ports-transfer-masks}
+
+The following are the ``exact'' data that the coarse projections discard. All are computed by
+\texttt{src/port\_macros.py}, whose finite claims are exhaustively checked.
+
+Fix the maps on permutations \(z = z1 z2 z3 z4 z5 z6\):
+
+\begin{verbatim}
+S(z)   = z1 z3 z4 z5 z6 z2         fix the first symbol, rotate the last five
+P(z)   = S^{-1}(z) = z1 z6 z2 z3 z4 z5
+Q(z)   = z1 z2 z4 z5 z6 z3         fixes the first two symbols, rotates the last four
+\end{verbatim}
+
+\textbf{Definition 5.3 (break state, physical port).} The \textbf{break state} of a block is its exit
+vertex \(z\). The \textbf{out-port} is \(O(z) := (z4, z5, z6)\) and the \textbf{in-port} is
+\(I(z) := (z3, z4, z5)\). A \textbf{physical port} is an actual pair (exit vertex, entry vertex) at a
+block boundary, as opposed to a port class; catalogues that record physical ports retain the
+permutation identity and not merely its orbit.
+
+\textbf{Definition 5.4 (boundary loop, gap, omitted classes, selected support).} For a break state
+\(z\), \(\Lambda(z) := \mathrm{genLoop}(\mathrm{shift}(z))\) is the boundary loop. For a non-negative integer \(g\),
+
+\begin{verbatim}
+T_g(z)  :=  S^{-g}(z) = P^g(z)                     the transfer of a component with gap g
+Mask_g(z) := { rotClass(S^{-i} z) : 0 <= i < g }    the omitted classes
+A_g(z)  :=  Inc(Lambda(z)) \ Mask_g(z)              the selected support
+\end{verbatim}
+
+\(\mathrm{Mask}_{g}(z)\) is the \textbf{class mask}; \(|A_{g}(z)| = 5 - g\).
+
+\textbf{Definition 5.5 (interval macro).} A component \(H\) occupying a single block is an
+\textbf{interval macro} when its selected incidences form \(A_{g}(z)\) for some break state \(z\) and
+some \(g\), and its physical exit is \(T_{g}(z)\). Its \textbf{exposed gap} is \(g\), and \(g = d_{H}\).
+
+\textbf{Definition 5.6 (exact chain, exposed-gap budget).} An \textbf{exact weight-3 connector} from a
+macro at \(z\) with gap \(g\) to a macro at \(z'\) is the pair of conditions
+
+\begin{verbatim}
+I(z') = O(T_g(z))                       the port equation
+support(z') disjoint from support(z)    two components cannot share a rotation class
+\end{verbatim}
+
+An \textbf{exact chain} is a chronological sequence of interval macros in which every consecutive
+pair is joined by an exact weight-3 connector. Its \textbf{exposed-gap budget} is the sum of the
+exposed gaps of its macros. A sanity anchor: for two full macros, \(g = g' = 0\), the only
+admissible successor is \(z' = Q(z)\), because \(I(Q(z)) = O(z)\) identically. That is the
+\(Q\)-recurrence, and Section 9.4 says exactly how much of it is proved.
+
+\textbf{Definition 5.7 (\(P\)- and \(Q\)-orbits, phase cell, packet).} The \(P\)-orbits are the orbits of
+the order-5 map \(P\) on break states; the \(Q\)-orbits are the orbits of the order-4 map \(Q\).
+There are exactly \textbf{180 \(Q\)-orbits, each of size 4}, verified over all 720 states. The
+\textbf{phase cell} of a break state \(z\) is
+
+\begin{verbatim}
+Omega(z)  =  { Lambda(z), Lambda(Qz), Lambda(Q^2 z), Lambda(Q^3 z) },
+\end{verbatim}
+
+which holds at most \(n - 2 = 4\) components. A \textbf{packet} is a maximal chronological run of
+components lying in one phase cell.
+
+\textbf{Theorem 5.8 (clean macro; \texttt{math/MATH.md} §8.26.1, ledger \texttt{lemma:pro-L2}, \texttt{lemma:pro-L3}).}
+Work in the first-occurrence canonical normal form. Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  a same-block improper skip forces \(\beta_{H} \ge  1\), so a component that occupies a single
+  block and whose incidence graph is a tree is \textbf{skip-free};
+\item
+  a skip-free component occupying a single block has exactly one deficient loop, whose
+  selected generators form a single cyclic interval, and is therefore an \textbf{interval macro}
+  \((A_{g}(z), T_{g}(z))\) with \(g = d_{H}\).
+\end{enumerate}
+
+Part 2 is proved by bijectivity of the shift on the component's selected incidences, and it
+requires neither \(\beta_{H} = 0\) as a further hypothesis nor any leaf-by-leaf case analysis. The
+consequence used everywhere is that \textbf{positive local surplus is not an anomaly}: Houston's
+25-loop component and a one-loop star present the same external interface, and no
+surplus-graded macro table is needed for clean components.
+
+\textbf{The canonical hypothesis is not decorative.} There is a metric two-skip block with transfer
+\emph{not} equal to \(T_{g}\), excluded only by the first-occurrence normal form, because its overlap
+string contains a skipped permutation before that permutation's scheduled occurrence. The
+metric and canonical closures differ by exactly 4,278 against 4,193 records at local surplus 2
+and by 104,984 against 100,443 at local surplus 3, and every engine in this project has to
+declare which of the two it implements. Definition 5.15 is what bridges the canonical
+conclusion back to an all-object bound.
+
+\textbf{Definition 5.9 (exceptional portfolio).}
+
+\begin{quote}\begin{gather*}
+\mathrm{Exc}  :=  { H  :  \beta_{H} + q_{H} > 0 }, \qquad h_{\mathrm{exc}} := |\mathrm{Exc}|.
+\end{gather*}\end{quote}
+
+A component is exceptional when it carries a cycle or occupies more than one block. Every
+non-exceptional component is clean in the sense of Theorem 5.8.
+
+\subsubsection{5.3 The master capacity theorem}\label{the-master-capacity-theorem}
+
+Write \(M(g)\) for the maximum length of an exact chain of pairwise distinct interval macros
+with exposed-gap budget \(g\), and
+
+\begin{quote}\begin{gather*}
+F_{c}(g)  :=  \mathrm{max} { sum_{i=1\,..\,c} M(g_{i})  :  \mathrm{sum}_{i} g_{i} \le  g }.
+\end{gather*}\end{quote}
+
+\(F_{c}\) is the \(c\)-fold max-plus (supremal) convolution of \(M\), written \(F_{c} = M^{\cdot c}\).
+Appendix D gives the complete table for \(g = 0\,..\,20\) and its calibration.
+
+\textbf{Theorem 5.10 (master capacity).} For every first-occurrence canonical covering simple
+path,
+
+\begin{quote}\begin{gather*}
+h_{\mathrm{exc}}  \le   \beta + q  =  j,
+\end{gather*}\end{quote}
+
+the exceptional components occupy exactly \(h_{\mathrm{exc}} + q\) chronological blocks, the clean
+complement lies in at most
+
+\begin{quote}\begin{gather*}
+c  =  1 + x + h_{\mathrm{exc}} + q
+\end{gather*}\end{quote}
+
+exact chains, and
+
+\begin{quote}\begin{gather*}
+\kappa - h_{\mathrm{exc}}   \le    F_{c} ( \Delta - d(\mathrm{Exc}) ).
+\end{gather*}\end{quote}
+
+\emph{Proof.} For the first claim, each exceptional \(H\) has \(\beta_{H} + q_{H} \ge  1\), and
+\(\mathrm{sum}_{H} (\beta_{H} + q_{H}) = \beta + q = j\) by Proposition 5.1. For the second, the exceptional
+components occupy \(sum_{H \mathrm{in} Exc} b_{H} = h_{\mathrm{exc}} + sum_{H \mathrm{in} Exc} q_{H} = h_{\mathrm{exc}} + q\) blocks, since
+\(q_{H} = 0\) off \(\mathrm{Exc}\). For the third, delete those \(h_{\mathrm{exc}} + q\) block positions from the
+chronological word of blocks; deleting \(k\) positions from a linear word leaves at most \(k + 1\)
+runs, so at most \(h_{\mathrm{exc}} + q + 1\) runs of clean blocks remain. Each retained boundary of weight
+above 3 splits at most one further run, and there are at most \(x\) such boundaries, giving at
+most \(1 + x + h_{\mathrm{exc}} + q\) runs. Each run is a chronological sequence of clean components joined
+at exact weight-3 boundaries, so by Theorem 5.8 it is an exact chain of interval macros, and
+the macros in it are pairwise distinct because a component occurs once. Finally the total
+exposed-gap budget of the clean complement is \(sum_{H \mathrm{not} \mathrm{in} Exc} d_{H} = \Delta - d(\mathrm{Exc})\) by
+Proposition 5.1, and \(\kappa - h_{\mathrm{exc}}\) clean components are distributed among at most \(c\) exact
+chains, so the count is at most \(F_{c}(\Delta - d(\mathrm{Exc}))\). \(\blacksquare\)
+
+Interleaving of exceptional components is how the maximum is approached, not exceeded; there
+is no non-interleaving hypothesis anywhere (\texttt{GAPS.md} §7b, risk E).
+
+\textbf{Corollary 5.11 (the anomaly ledger).} Setting \(d(\mathrm{Exc}) = 0\) and using \(h_{\mathrm{exc}} \le  j\),
+\(q \le  j\),
+
+\begin{quote}\begin{gather*}
+\kappa   \le    j + F_{1 + x + 2j} ( \Delta ).
+\end{gather*}\end{quote}
+
+This is the coarse form the campaign called the \emph{safe anomaly ledger}. Its paranoid price
+\(c = 2j\) is a worst-case cut count \(h_{\mathrm{exc}} + q \le  2j\), not an abstract price per anomalous
+colour. That the coarse form is implied by, and never stronger than, the master theorem is
+machine-checked over \(x, j \mathrm{in} 0\,..\,3\) and \(\Delta \mathrm{in} 0\,..\,14\) with zero counterexamples
+(\texttt{verify\_defect\_transfer.py}).
+
+\subsubsection{5.4 Certificate semantics}\label{certificate-semantics}
+
+A cell verdict produced by an enumeration is a statement about an abstract search space, and
+its meaning has to be pinned before it can be used.
+
+\textbf{Definition 5.12 (acceptance relation).} Fix a cell \(C\). Let \(U(C)\) be the set of
+first-occurrence canonical covering simple paths whose confinement coordinates equal \(C\). An
+\textbf{engine} for \(C\) is a triple \((A, \mathrm{Init}, \mathrm{Step})\) with \(A\) a set of abstract records, \(\mathrm{Init}\) a
+subset of \(A\), and \(\mathrm{Step}\) a relation on \(A\), together with an \textbf{acceptance predicate}
+\(\mathrm{Acc}\) on \(A\). The engine's \textbf{language} is the set of records reachable from \(\mathrm{Init}\) under
+\(\mathrm{Step}\) and satisfying \(\mathrm{Acc}\). A \textbf{zero certificate} for \(C\) is a record that the language is
+empty, together with the artifacts that make the emptiness checkable.
+
+\textbf{Definition 5.13 (abstraction map and continuations).} An \textbf{abstraction} is a map \(\alpha\)
+from partial raw objects to abstract records. For a partial raw object \(u\), \(\mathrm{Cont}(u)\) is the
+set of completions of \(u\) to a member of \(U(C)\); for a record \(a\), \(\mathrm{Cont}\#(a)\) is the set of
+abstract completions of \(a\) accepted by the engine.
+
+\textbf{Definition 5.14 (continuation abstraction).} The engine's abstraction is
+\textbf{continuation-sound} when
+
+\begin{verbatim}
+Cont(u)  is carried into  Cont#(alpha(u))     for every partial raw object u.
+\end{verbatim}
+
+Exact congruence is not required. Over-generation is harmless. Missing one concrete
+continuation is fatal. Section 8 makes this the single obligation.
+
+\textbf{Definition 5.15 (canonical UNSAT).} A cell is \textbf{canonical-UNSAT} when \(U(C)\) is empty,
+that is, when no \emph{first-occurrence canonical} covering simple path has those coordinates. This
+is weaker than metric UNSAT, which quantifies over all covering simple paths. The bridge is
+\texttt{scope:canonical-suffices}: a covering string of length \(L\) with \(a(6) \ge  L\) is shortest,
+hence canonical after trimming; its canonical parse lands in some cell of its \(\delta\) level;
+so if every cell at that level is canonical-UNSAT, no such string exists. The bridge is
+signed as mathematics by an adversarial audit, conditional on the prior all-object rung and a
+semantically complete fixed-level partition. Its checker tests the structural bridge, not the
+induction (\texttt{CLAIM.md} §7.2).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Three projections of the transfer system, and where each stops}\label{three-projections-of-the-transfer-system-and-where-each-stops}
+
+\subsubsection{6.1 The fork}\label{the-fork}
+
+From the graded transfer system of Section 5 there are three natural projections. They are a
+\textbf{fork, not a chain}. Earlier drafts of this work presented \texttt{F1,\ F2\ \textless{}\ M,\ F\_c\ \textless{}\ anomaly\ ledger\ \textless{}\ exact\ catalogues} as one increasing sequence of strengths, and that is wrong.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+projection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+what it keeps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+what it forgets
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{(a) linear dual} & the total degree \((s, q, \beta, \Delta)\) and additive functionals of it & all state \\
+\textbf{(b) max-plus} & the budget \(\Delta\), the chain count \(c\), and the capacity function \(M\) & ports, masks, phases, identity of components \\
+\textbf{(c) exact boolean} & all interface state; asks whether an accepting composition exists & nothing \\
+\end{longtable}
+}
+
+The anomaly ledger, Corollary 5.11, is a \textbf{coarsening along the max-plus branch}. It is not
+a level ``above'' \(F1\) and \(F2\). Branch (a) and branch (b) are incomparable in general, and in
+fact both do work at every level of \(\delta\).
+
+\subsubsection{6.2 Branch (a): the linear duals}\label{branch-a-the-linear-duals}
+
+\textbf{Theorem 6.1 (\(F1\); \texttt{math/MATH.md} §8.23.1, ledger \texttt{lemma:pro-reset}).}
+\(\Delta + \delta \ge  (n-3)! - 1\), which at \(n = 6\) reads \(\Delta + \delta \ge  5\).
+
+\textbf{Theorem 6.2 (\(F2\); \texttt{math/MATH.md} §8.29.1, ledger \texttt{lemma:F2-proof}).}
+\((n-3) \Delta + (n-2) \delta + (n-1) q \ge  (n-2)! - (n-2)\), which at \(n = 6\) reads
+\(3 \Delta + 4 \delta + 5 q \ge  20\).
+
+Appendix C gives both derivations and their finite ingredients. The point to record here is
+their \emph{shape}. Using \(5q = \Gamma - \Delta\), \(F2\) is
+
+\begin{quote}\begin{gather*}
+2 \Delta + 4 \delta + \Gamma  \ge   20,
+\end{gather*}\end{quote}
+
+so in the coordinates \((\Delta, \delta, \Gamma)\) the two filters are the linear functionals
+
+\begin{quote}\begin{gather*}
+phi1 = (1, 1, 0) \qquad phi2 = (2, 4, 1).
+\end{gather*}\end{quote}
+
+They are supporting hyperplanes of the achievable region, and they are \textbf{tight on everything
+that exists}: \(phi1\) and \(phi2\) are equalities on the \(n = 4\) minimum, on both realizations
+of the \(n = 5\) minimum, and on Houston's 872, where they read 5 against 5 and 20 against 20.
+On our 873 both are slack (Appendix C). Tightness on the known optima is \emph{sharpness
+calibration}. It shows the filters are not weaker than the objects they must permit. It is
+not by itself proof against overfitting, and we do not claim it as such.
+
+Since \(\beta \ge  0\), \(F2\) in the cell coordinates \((\Delta, \delta, j)\) reads
+\(3 \Delta + 4 \delta + 5(j - \beta) \ge  20\), and a whole cell dies when
+\(3 \Delta + 4 \delta + 5 j < 20\).
+
+\subsubsection{6.3 Branch (b): the max-plus projection}\label{branch-b-the-max-plus-projection}
+
+Branch (b) forgets ports and masks and keeps budget and capacity. Its data are the table
+\(M(g)\) of Appendix D and its max-plus convolutions \(F_{c} = M^{\cdot c}\); its inequality is Theorem
+5.10, and its coarsening is Corollary 5.11.
+
+Two facts about \(M\) decide how it must be used.
+
+\textbf{\(M\) is not superadditive, and splitting the budget can strictly increase capacity.}
+\(M(2) + M(2) = 14\) while \(M(4) = 10\), so \(F_{2}(4) = 14 > M(4)\). A bound derived by
+concentrating the whole budget in one chain is therefore not the maximum, and the maximum
+must be computed by partition. This corrects an earlier statement of ours that read \(F_{r}\) as
+superadditive; the correct statement is that \(M\) fails superadditivity in the direction that
+makes partition maxima strictly larger.
+
+\textbf{No linear surrogate used in this campaign is exact enough at the decisive budgets.}
+\(M(g) \le  g + 6\) and \(M(g) \le  g + 7\) are both false. The gap \(M(g) - g\) reaches 8 exactly once,
+at \(g = 14\), and that single unit is what kept the \((0,4)\) column alive at \(\Delta = 14\) and
+killed it everywhere else. The extrapolation \texttt{4 + 3 floor(g/2)} fails past \(g = 5\). We do not
+claim that no linear bound could ever be adequate; we claim that every one tried here is
+either false or non-separating at the budgets that decide cells, so the table had to be
+computed.
+
+\subsubsection{6.4 Classification of the 209 cells by the first projection that kills them}\label{classification-of-the-209-cells-by-the-first-projection-that-kills-them}
+
+This is the honest replacement for a chronological narrative of the campaign. For each cell
+we ask: what is the weakest projection that already proves it empty? The computation uses the
+\(M\) table, the filters, and Corollary 5.11, all of which are in the package, and it can be
+rerun from the formulas in Appendices C and D.
+
+We fold the \(l = 0\) reset bound into branch (a), because it is the \(\Delta\)-free specialization
+of \(F1\)'s parent inequality. A cell counts as killed by branch (b) only if
+\(\kappa \le  j + F_{1+x+2j}(\Delta)\) fails for \textbf{every} admissible \(\beta\) in
+\(0 \,..\, \mathrm{min}(j, \mathrm{max}(s-1, 0))\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrrr@{}}
+\toprule\noalign{}
+level & cells & (a) linear & (b) max-plus & (c) exact \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\delta = 1\) & 8 & 8 & 0 & 0 \\
+\(\delta = 2\) & 26 & 14 & 12 & 0 \\
+\(\delta = 3\) & 60 & 19 & 33 & 8 \\
+\(\delta = 4\) & 115 & 19 & 37 & 59 \\
+\textbf{total} & \textbf{209} & \textbf{60} & \textbf{82} & \textbf{67} \\
+\end{longtable}
+}
+
+Appendix F breaks this down by \((e, l)\). Three things follow.
+
+\textbf{Corollary 6.3 (\(a(6) \ge  870\) needs no cell-specific search).} All 34 cells at
+\(\delta \le  2\) are killed by branch (a) or branch (b). Explicitly, at \(\delta = 1\) all 8 die to
+branch (a), and in fact \(F2\) alone kills all eight. At \(\delta = 2\), three cells die to the
+\(l = 0\) reset bound, nine to \(F1\), two to \(F2\), and the remaining twelve to Corollary 5.11.
+
+This supplies a step the earlier draft of this paper asserted without proof. It is also
+weaker than that draft's claim of ``no search anywhere''. \(F2\) rests on finite facts checked
+exhaustively over all 720 states, and \(M\) is an enumerated table. \textbf{The defensible statement
+is that the rungs \(a(6) \ge  869\) and \(a(6) \ge  870\) require no cell-specific and no large-scale
+candidate search once the universal finite lemmas and tables are established.} The route is
+canonical in scope, because Corollary 5.11 rests on Theorem 5.8; Definition 5.15 bridges it.
+A 764-million-node sweep that had been the campaign's long pole was retired by this.
+
+\textbf{The exact layer is confined and small.} Only 67 of the 209 cells reach branch (c), and 59
+of those are at \(\delta = 4\). At \(\delta = 4\) the surviving profile is \((3,1)\) 15 cells,
+\((2,2)\) 22, \((1,3)\) 21, and \((0,4)\) exactly one, namely \(s = 6\), \(\Delta = 14\), which is the
+single budget where \(M(g) - g = 8\).
+
+\textbf{The scalar relaxations become non-separating as \(\delta\) grows, and the transition is
+sharp.} At \(\delta \le  2\) branch (b) kills every cell it is asked about with room to spare, so
+a lossy quotient there is harmless. At \(\delta = 3\) eight cells survive it. At
+\(\delta = 4\) fifty-nine do, and on those the bound reaches \textbf{equality} rather than failing by a
+margin. For example \((1,3)\) with \(s = 0\) and \(j = 0\) has \(\kappa = 27\) against \(F_{2}(15) = 27\)
+exactly. When a relaxation is tight, its non-emptiness carries no information, and the proof
+must inspect the fibers. This is a \textbf{fiber-compatibility boundary}, not an integrality
+boundary: the obstruction is that distinct raw objects with the same scalar image have
+different port, phase and mask compatibility, not that a linear program has a fractional
+optimum.
+
+Two negatives fix the boundary from the other side.
+
+\begin{itemize}
+\tightlist
+\item
+  Coverage alone cannot finish. Explicit incidence-forest skeletons attain the root-transversal
+  bound \(\tau(R) = s\) with equality for all six \(\delta = 3\) cells that the coverage theorem was
+  aimed at, five of them with all roots in one fiber. So no theorem depending only on the
+  design, the incidence sets, the root fibers, \((l, s, \Delta, \beta)\) and the cover number can
+  eliminate them (\texttt{math/MATH.md} §8.29.2).
+\item
+  The scalar coordinates \((\delta, \Delta, s, j, \beta, \kappa, B)\) do not determine the port,
+  phase or mask compatibility that the present closures use, and the current scalar
+  relaxations are non-separating at the hard boundary. The sharp illustration is a frozen
+  two-loop witness in which scalar non-macro status determines neither impropriety nor
+  \(P\)-orbit compatibility. We do not claim that \emph{no} theorem in those coordinates could
+  replace the \(\delta = 4\) work; a lookup theorem listing forbidden scalar cells would depend
+  only on them. We claim that no \emph{relaxation of the present kind} can, and that the present
+  ones do not.
+\end{itemize}
+
+\subsubsection{6.5 The three ceilings}\label{the-three-ceilings}
+
+The argument has a single shape, repeated three times. At each stage the machinery reaches a
+hard ceiling; the ceiling is always a \emph{relation} discarded by the previous abstraction; and
+progress comes from restoring it.
+
+\textbf{Ceiling 1: edge-local statistics.} Houston's word is tight on every one of its 719 edges,
+so no memoryless edge-additive statistic can gain a unit (Theorem 2.1). The relation the
+edge-local view discards is the \emph{joint} incidence structure: which loops and classes are
+shared between edges that are far apart in time. Response: lift the state from edges to
+loop-class components, which is Sections 3 to 5. Note that the ceiling is on \emph{edge-local}
+statistics, not on additive reasoning as such; that is why two linear filters, \(F1\) and \(F2\),
+still do real work after the edge-additive frame saturates. They are additive over the
+component grading, not over edges.
+
+\textbf{Ceiling 2: scalar component data.} At the hard boundary, component count and scalar budget
+are compatible although no exact object exists: the max-plus projection reaches equality
+(Section 6.4). The relation discarded is phase, ports, layout and masks. Response: inspect
+the fibers, which is Section 7.
+
+\textbf{Ceiling 3: frozen computational outputs.} Checksums, receipts and replay show that the
+generated universe was processed consistently. They cannot show that it \emph{covered} the
+intended universe. The relation discarded is the conformance relation between the abstract
+universe a completeness theorem describes and the concrete universe a production generator
+emits. Response: forward simulation, or independent regeneration compared by set equality.
+That is Section 8, and it is where the current work stops.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Equality fibers and the hard cells}\label{equality-fibers-and-the-hard-cells}
+
+\subsubsection{7.1 What the exact layer must decide}\label{what-the-exact-layer-must-decide}
+
+For a cell in the exact layer the capacity bound of Theorem 5.10 is satisfied, so it yields
+no contradiction and the question is no longer ``is there enough capacity'' but ``do the pieces
+fit''. Concretely, an object in the cell is a chronological word in components, in which
+
+\begin{itemize}
+\tightlist
+\item
+  each exceptional component contributes a graded record: its loop set, its incidence set, its
+  local deficiency \(d_{H}\), its cycle rank \(\beta_{H}\), its block count \(b_{H}\), and for each of its
+  blocks a physical port pair;
+\item
+  each clean component contributes an interval macro \((A_{g}(z), T_{g}(z))\) by Theorem 5.8;
+\item
+  consecutive macros within a chain must satisfy the exact connector relation of Definition
+  5.6, which is a port equation plus support disjointness;
+\item
+  the union of all selected supports must be all 120 rotation classes;
+\item
+  the class masks of distinct components must be disjoint, because a class lies in exactly one
+  component.
+\end{itemize}
+
+A cell is empty when no such word exists. An engine enumerates the exceptional portfolio
+records, then for each one enumerates the compatible clean complements, and reports the number
+of completions.
+
+\subsubsection{\texorpdfstring{7.2 The \((1,3)\) family as one parameterized theorem}{7.2 The (1,3) family as one parameterized theorem}}\label{the-13-family-as-one-parameterized-theorem}
+
+The single largest block of exact work is the \((1,3)\) column: \(e = 1\), \(l = 3\), \(j = 1\),
+\(x = 0\), which is sixteen cells at \(s = 0\,..\,15\). The campaign's records treat them as sixteen
+separate closures, produced by three different threads. They are one theorem.
+
+\textbf{Theorem 7.1 (the \((1,3)\) column).} Let \(e = 1\), \(l = 3\), \(j = 1\), \(x = 0\), \(\beta = 0\),
+hence \(q = 1\) and \(h_{\mathrm{exc}} = 1\). Then for each \(s\),
+
+\begin{quote}\begin{gather*}
+v = 27 \qquad B = 28 - s \qquad \kappa = 27 - s \\
+\Delta = 15 - s  \Gamma = 20 - s \qquad c = 1 + x + h_{\mathrm{exc}} + q = 3
+\end{gather*}\end{quote}
+
+There is exactly one exceptional component \(A\), it is an incidence tree, and it occupies two
+chronological blocks. Deleting it leaves \(26 - s\) clean components in \textbf{three} exact chains.
+Moreover:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(M(\Gamma) < B\) for every \(s\) \textbf{except \(s = 6\)}, where \(M(14) = 22 = B\) exactly;
+\item
+  wherever item 1 is strict, \textbf{not every block is an interval macro}, and consequently
+  \(|L_{A}| \ge  2\), where \(L_{A}\) is the loop set of \(A\);
+\item
+  \(|L_{A}| \le  s + 1\), from the surplus identity \(\mathrm{sum}_{H} (m_{H} - 1) = s - \beta\);
+\item
+  \(d_{A} \le  D(s)\), where \(D(s)\) is the largest \(d\) with \(F_{3}(\Delta - d) \ge  \kappa - 1\).
+\end{enumerate}
+
+\emph{Proof.} The closed forms are Proposition 3.6 with \(\delta = 4\), \(x = 0\), \(\beta = 0\), \(q = 1\).
+The chain count is Theorem 5.10. Item 1 is a table lookup, Appendix D, tabulated below. Item 2
+follows: if \(A\) were a single loop then every block would be an interval macro, and the \(B\)
+blocks would then form one exact chain whose exposed budget is the intervalized budget
+\(\Gamma\), because the split reimburses the five units it manufactures; that gives \(B \le  M(\Gamma)\)
+and contradicts strictness. Item 3 is Proposition 5.1. Item 4 is Theorem 5.10 with
+\(h_{\mathrm{exc}} = 1\). \(\blacksquare\)
+
+\textbf{The exception at \(s = 6\) is the same single unit of the \(M\) table that keeps \((0,4)\) alive
+at \(\Delta = 14\)}, namely the fact that \(M(g) - g\) reaches 8 at \(g = 14\) and nowhere else. At
+\(s = 6\) capacity is exactly tight, item 2 is unavailable, and the envelope for that cell is
+correspondingly wider. This is the clearest single illustration of why the table had to be
+computed rather than bounded.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 28\tabcolsep) * \real{0.0667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(s\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+6
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+8
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+11
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+12
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+13
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+14
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(B\) & 27 & 26 & 25 & 24 & 23 & 22 & 21 & 20 & 19 & 18 & 17 & 16 & 15 & 14 \\
+\(\kappa\) & 26 & 25 & 24 & 23 & 22 & 21 & 20 & 19 & 18 & 17 & 16 & 15 & 14 & 13 \\
+\(\Delta\) & 14 & 13 & 12 & 11 & 10 & 9 & 8 & 7 & 6 & 5 & 4 & 3 & 2 & 1 \\
+\(\Gamma\) & 19 & 18 & 17 & 16 & 15 & 14 & 13 & 12 & 11 & 10 & 9 & 8 & 7 & 6 \\
+\(M(\Gamma)\) & 25 & 24 & 24 & 22 & 22 & 22 & 19 & 19 & 17 & 16 & 15 & 14 & 13 & 11 \\
+\(D(s)\) & 4 & 5 & 4 & 3 & 4 & 3 & 2 & 3 & 2 & 1 & 2 & 1 & 0 & 1 \\
+\end{longtable}
+}
+
+The columns \(s = 0\) and \(s = 15\) complete the family: \(s = 0\) has \(B = 28\), \(\kappa = 27\),
+\(\Delta = 15\), \(\Gamma = 20\), \(M(20) = 25\), \(D(0) = 5\); \(s = 15\) has \(\Delta = 0\) and dies to \(F1\)
+before any of this is needed. The closed forms at \(s = 1\,..\,4\) are reproduced by
+\texttt{verify\_defect\_transfer.py}; the rest of the table is the same three formulas evaluated
+further, together with the \(M\) table of Appendix D.
+
+Items 2 to 4 bound the enumeration for each \(s\) to a rectangle \(|L_{A}| \mathrm{in} {2, \,..\,, s+1}\) crossed
+with \(d_{A} \mathrm{in} {0, \,..\,, D(s)}\), and the finite work per \(s\) is the enumeration of that rectangle.
+\textbf{The three exact chains, which earlier drafts assumed for this column, are derived here.}
+
+\textbf{The step that is deliberately not taken.} For several values of \(s\) we wrote, and relayed
+to another thread, that \(M(\Gamma) < B\) forces an \emph{improper} transition, hence a deficient
+\(A\), hence \(|L_{A}| \ge  3\). That inference is \textbf{false}. \(M(\Gamma) < B\) excludes only the
+configuration in which every block is an interval macro. A full multi-loop tree is genuinely
+skip-free, but cutting its proper ribbon cycle into two chronological blocks need not make
+either piece an interval macro. The split alone supplies the non-macro. A refuting witness is
+frozen and independently reproduced: two loops sharing one rotation class, \(\beta = 0\),
+deficiency 0, 9 classes, 10 incidences, zero selected improper targets, whose proper 10-arc
+cycle splits 6 and 4 with cut states in different \(P\)-orbits. The corrected envelopes are the
+full rectangles above, and \texttt{src/verify\_l3\_s4.py} explicitly records that the improper
+conclusion is \emph{not} drawn, because the previous version of this mistake survived by being
+written into a checker's message text rather than its condition.
+
+\subsubsection{\texorpdfstring{7.3 \(q \ge  2\): portfolio convolution}{7.3 q \textbackslash ge  2: portfolio convolution}}\label{q-ge-2-portfolio-convolution}
+
+When \(j \ge  2\) the exceptional portfolio has more than one member, and the composition question
+becomes whether the engine treats them \emph{jointly} or \emph{independently}. Independent composition
+would be unsound: it would test each exceptional component against the full class universe
+separately and thereby accept configurations that no single route realizes, or, worse,
+normalize each component's phase separately and divide the state space by \(Q\) once per
+component instead of once globally.
+
+\textbf{The engines convolve.} A source-level audit established that the \(j \ge  2\) engines build one
+joint route state and test completion against the global union, calling \(\mathrm{finish}(\mathrm{global}_{\mathrm{union}})\)
+with the requirement that all 120 classes be covered. There is no per-component completion
+test and no per-component complementary mask anywhere, and the later component is transported
+to its \emph{actual physical first start} rather than to a canonical one (\texttt{GAPS.md} §7b, risk A).
+
+The characteristic shape of the \((2,2) j = 2\) column is uniform across its six cells. Two- and
+three-hole capacity arguments, or \(F2\), kill \(\beta = 1\) and \(\beta = 2\). At \(\beta = 0\),
+\(q = B - \kappa = 2\) leaves exactly two multiplicity forms:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{one component in three blocks}, which dies on endpoint-safe capacity before any port is
+  chosen, in every one of the six cells;
+\item
+  \textbf{two components in two blocks each}, which is enumerated over the three chronological words
+  \(\mathrm{HHKK}\), \(\mathrm{HKHK}\), \(\mathrm{HKKH}\), with full/full, full/deficient and deficient/full branches. The
+  latter two use transfer-free relaxations, retaining only mandatory starts, loop ownership and
+  the omission budget, so a zero is conclusive.
+\end{itemize}
+
+Reversal does real work here. With \(\mathrm{rho}(p) = \mathrm{reverse}(p)\) and \(\phi(p) = \mathrm{shift}(\mathrm{rho}(p))\), reversal
+is an \textbf{anti-isometry}, \(\mathrm{wt}(p,q) = \mathrm{wt}(\mathrm{rho} q, \mathrm{rho} p)\), preserving components, cycle rank, loop
+degrees, fullness and one-hole deficiency. This is verified on all \(720^2 = 518,400\) ordered
+pairs and 720 incidence flags. It maps the \(\mathrm{HHKK}\) and \(\mathrm{HKHK}\) deficient/full branches onto
+already-empty full/deficient ones, leaving only the self-reversing \(\mathrm{HKKH}\) to check directly.
+
+One quotient in this layer is worth stating because it has exactly the shape of the defect
+this project keeps hitting. The production code for three two-block components uses \textbf{45}
+chronological patterns where the raw labelled count is \textbf{90}. Halving a universe is normally
+the signature of under-generation. Here it is an exact quotient: the two singleton components
+are structurally identical and are named by first chronological occurrence, the exchange has
+zero fixed words, so the 90 fall into 45 free orbits and the naming rule selects exactly one
+representative from each. We checked it orbit by orbit rather than accepting the argument
+(\texttt{src/verify\_portfolio\_shuffles.py}).
+
+\subsubsection{7.4 One final cell, in full}\label{one-final-cell-in-full}
+
+The last cell closed was \((e, l, s, j, x) = (1, 3, 3, 1, 0)\). By Theorem 7.1, \(v = 27\),
+\(\kappa = 24\), \(B = 25\), \(\Delta = 12\), \(\Gamma = 17\), \(c = 3\), so exactly one multi-loop
+incidence-tree component \(A\) occurs in two chronological blocks, leaving 23 clean components
+in three exact weight-3 chains. \(M(17) = 24 < 25 = B\) gives \(|L_{A}| \ge  2\); \(|L_{A}| \le  s + 1 = 4\);
+and the capacity ladder is exact at the boundary, \(F_{3}(8) = 24 \ge  23\) keeping \(d_{A} = 4\) alive
+and \(F_{3}(7) = 21 < 23\) killing \(d_{A} = 5\). The envelope is therefore
+
+\begin{quote}\begin{gather*}
+|L_{A}| \mathrm{in} {2, 3, 4}    x    d_{A} \mathrm{in} {0, 1, 2, 3, 4}    =    15 \mathrm{branches}.
+\end{gather*}\end{quote}
+
+The \(\beta = 1\) branch is not recomputed; it is independently closed twice. The certificate
+kills the whole \(\beta = 0\) envelope in its corrected 15-branch form. A withdrawn reduction
+(Section 7.2) would have enumerated only \({3,4} x {2,3,4}\), six of the fifteen. The
+certificate covers explicitly every branch that reduction had thrown away: full split
+components at \(d_{A} = 0\); two-loop split components; proper ribbon-cycle splits whose two
+chronological pieces are not separate interval macros, which is precisely the frozen refuting
+witness; every metric improper-transition realization; and every distribution of the remaining
+local surplus over the clean components.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llr@{}}
+\toprule\noalign{}
+split \(A\) & \(d_{A}\) & port records \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 loops & 0..4 & 968 \\
+3 loops & 0..4 & 27,546 \\
+4 loops & 0..4 & 677,430 \\
+\textbf{total} & \textbf{15 branches} & \textbf{705,944} \\
+\end{longtable}
+}
+
+Exact three-region layout counts at \(d_{A} = 0\,..\,4\) are \(1164, 585, 240, 75, 18\).
+
+\begin{verbatim}
+705,944       anomalous physical-port records
+250,666,902   kernel and layout configurations
+2,795         class and loop disjoint side pairs
+0             complete residuals, in every one of the 15 branches
+\end{verbatim}
+
+Every side pair sits at \(d_{A} \le  1\); deficiency two and above are empty before the
+disjointness stage is reached. At \(|L_{A}| = 4\) the split component consumes all three units of
+local surplus, so every clean component is a singleton loop and \(A\)'s exact class-mask
+complement is imposed.
+
+Three things are checked, and the third is the one that matters.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Every scalar}, recomputed from the \(M\) table of Appendix D: \(\kappa\), \(B\), the surplus
+  identity, \(M(17) = 24 < 25\), and the capacity ladder above.
+\item
+  \textbf{The frozen ledger's internal arithmetic}: all 15 records-times-layout products and the
+  three column totals.
+\item
+  \textbf{The input catalogues, against three archives held and hash-verified independently.} The
+  two-loop catalogue \texttt{135 / 224 / 242 / 212 / 155} is the \(s = 1\) release's. The three-loop
+  total \(27,546 + 2,916 = 30,462\) is the \(s = 2\) release's \(U2\) total. The four-loop
+  \texttt{85,500 / 148,376 / 167,494 / 153,688} are the \(s = 4\) release's \(L4_d0\,..\,d3\). Only the
+  four-loop \(d_{A} = 4\) catalogue, 122,372 records built through 379 memory-safe generation
+  shards, is new to this cell.
+\end{enumerate}
+
+Point 3 is the component grading of Proposition 5.1 doing evidential work. A split-component
+catalogue is indexed by that component's own degree, its loop count and its local deficiency,
+and by its physical ports. It does not depend on the ambient cell. So the catalogues built for
+the \(s = 1\), \(s = 2\) and \(s = 4\) cells of the same column are literally the same objects the
+\(s = 3\) cell needs, and three independently hash-bound releases corroborate the inputs of the
+final one. The only genuinely new catalogue is the four-loop one at \(d_{A} = 4\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. The computational completeness theorem}\label{the-computational-completeness-theorem}
+
+The reduction of Sections 3 to 5 is a theorem. The 67 exact-layer verdicts are outputs of
+programs. This section states exactly what a program must satisfy for its zero to prove a
+cell empty, and lists which of those obligations are discharged.
+
+\textbf{Theorem 8.1 (soundness of a zero).} Fix a cell \(C\) with concrete universe \(U(C)\) as in
+Definition 5.12, and an engine \((A, \mathrm{Init}, \mathrm{Step}, \mathrm{Acc})\) with abstraction \(\alpha\). Suppose
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{(S1) initialization completeness.} For every \(u \mathrm{in} U(C)\), the abstraction of \(u\)'s initial
+  segment lies in \(\mathrm{Init}\).
+\item
+  \textbf{(S2) forward simulation.} For every partial raw object \(u\) and every raw one-step
+  extension \(u'\) of \(u\) inside \(U(C)\), the record \(\alpha(u')\) is reachable from \(\alpha(u)\)
+  under \(\mathrm{Step}\).
+\item
+  \textbf{(S3) acceptance completeness.} For every complete \(u \mathrm{in} U(C)\), \(\mathrm{Acc}(\alpha(u))\) holds.
+\end{itemize}
+
+Then \(U(C)\) non-empty implies the engine's language is non-empty. Contrapositively, an engine
+whose language is empty proves \(U(C)\) empty.
+
+\emph{Proof.} Induct on the length of a raw object using (S1) and (S2) to reach \(\alpha(u)\), then
+apply (S3). \(\blacksquare\)
+
+\textbf{(S1) to (S3) are exactly the statement \(\mathrm{Cont}(u) \mathrm{is} \mathrm{carried} \mathrm{into} \mathrm{Cont}\#(\alpha(u))\) of
+Definition 5.14.} Exact congruence between raw and abstract is not needed, and no engine here
+achieves it. Over-generation is harmless: it costs time and can only produce spurious
+accepting records, which would be investigated, not believed. Under-generation is fatal and
+silent.
+
+The obligations this creates for the present work are the following. We mark each as
+discharged, partially discharged, or open.
+
+\textbf{(O1) Cell partition completeness.} Every covering simple path of length at most 871 lies in
+exactly one of the 209 cells. \emph{Discharged}: Lemma 3.1, Lemma 3.2, Lemma 3.3, Theorem 4.1 and
+Proposition 4.5. The partition property, as opposed to agreement of totals, is machine-checked
+by an ownership map (\texttt{verify\_d4\_priced.py}), which has caught count drift three times.
+
+\textbf{(O2) Scope.} Every shortest superpermutation has a first-occurrence canonical
+representative, and canonical-only cell kills yield an all-object bound. \emph{Discharged as
+mathematics, conditionally}: the normal form is proved (\texttt{lemma:pro-L1}), and the bridge is
+Definition 5.15, signed by an adversarial audit conditional on the prior all-object rung and a
+semantically complete fixed-level partition. Its checker tests the structural bridge, not the
+induction.
+
+\textbf{(O3) Kernel generation completeness.} The abstract theorem describing the universe of
+incidence kernels, including cyclic ones, generates all of them. \emph{Discharged}
+(\texttt{thm:general-kernel}), and audited by brute force at the only size where an independent
+answer exists: at two loops a direct enumeration and the generator agree on \textbf{437,760 kernels
+with symmetric difference zero}, and all four recorded regression counts reproduce (144
+one-loop full, 720 one-loop deficiency-one, 1,080 full two-loop trees, 360 full two-loop
+\(\beta = 1\)).
+
+\textbf{(O4) Kernel generator conformance.} Whether the \emph{production} generator honours (O3).
+\textbf{Open} (\texttt{gap:kernel-generator-conformance}). Two conditions are unverified, both in the
+unsound direction. First, a cyclic kernel may carry tree-like attachments, so the generator
+must permit an addition of a single new incidence at every step even when the final kernel has
+\(\beta > 0\); requiring two would under-generate. We measured what that mistake costs at two
+loops and it costs \textbf{nothing}, because every two-loop cyclic kernel closes its cycle at the
+second loop. \textbf{The mistake is therefore invisible to a small census} and bites only at three
+or more loops. Second, merging intermediate states on the selected-edge mask is sound only if
+future transitions depend on nothing but the edge set, the unused loop set and the remaining
+targets; ports, block roles, skip-order obligations and chronology labels must otherwise join
+the key. This is the sharpest under-generation risk we know of, and it needs a source audit
+rather than more computation.
+
+\textbf{(O5) Continuation abstraction.} The catalogue compression satisfies Definition 5.14.
+\textbf{Open} (\texttt{GAPS.md} §7b, risk D). Two finite tests are specified and queued. This is (O4)
+approached from the consumer side rather than the generator side.
+
+\textbf{(O6) Prune monotonicity.} Every implementation prune removes only records with empty
+continuation. \emph{Not separately discharged.} Given this campaign's repeated under-generation
+failures, pruning correctness is deliberately \textbf{not} absorbed into (O3), and each prune needs
+its own monotonicity proof.
+
+\textbf{(O7) Symmetry quotient soundness.} Every quotient used is by a group action with a
+representative-selection rule, and no orbit is dropped. \emph{Discharged for the two named
+instances}: the reversal anti-isometry, checked on all 518,400 ordered pairs (Section 7.3), and
+the 90-to-45 chronological orbit count, checked orbit by orbit.
+
+\textbf{(O8) Refinement soundness.} A search organized as a pipeline of successive refinements may
+stop at the first empty stage. \emph{Discharged} (\texttt{thm:refinement-zero-soundness},
+\texttt{src/verify\_refinement\_zero.py}): under completeness of the first stage, necessity of the
+filters, completeness of the lift and soundness of the completion test, an empty set at any
+reached stage is conclusive, because a further refinement can only remove candidates and never
+add one. No claim that the recorded refinement levels exhaust the conceivable ones is made or
+needed.
+
+The honest summary is that (O1), (O3), (O7) and (O8) are proved with checkers, (O2) is proved
+conditionally, and \textbf{(O4), (O5) and (O6) are the open conformance obligations on which the
+end-to-end certification depends}. They are open in the sense that no artifact discharges
+them; current source-level analysis suggests each is in fact satisfied, and none is known to
+fail.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Evidence, and what adversaries found}\label{evidence-and-what-adversaries-found}
+
+The full evidence record is \texttt{AUDIT.md}, generated from the ledger; the full gap record is
+\texttt{GAPS.md}. This section states what a referee needs from the paper itself.
+
+\subsubsection{9.1 The tier we publish}\label{the-tier-we-publish}
+
+Claims in this package carry an evidence tier, and a result's tier is the weakest link over its
+whole dependency closure, not its own label. \textbf{The effective tier of \(a(6) = 872\) is \(L\)}:
+receipts from a single thread, our own re-derivation of every scalar, no independent replay of
+every enumeration. We publish that rather than a friendlier number.
+
+Twenty-two of the 115 \(\delta = 4\) cells stand at effective \(L\), in fifteen classes. One class
+carries the tier in its own right --- the \((2,2) j = 2 x = 0\) column at \(s = 3\,..\,8\), six cells, five
+independently replayed as individual cells. The other fourteen are pulled down by a single wired
+obligation: continuation abstraction (O5), the open forward-simulation lemma over the packed
+catalogues, connected fail-closed to every consuming cell class. The remaining 93 cells stand at
+\(\mathrm{receipts}\) or above, and \texttt{AUDIT.md} carries the live per-cell matrix with both own and effective
+tiers. An earlier revision displayed ten cells at \(L\); the larger number reflects the tier
+machinery being extended to see an obligation it previously could not, not new evidence of a
+defect. The kernel-generator conformance obligation (O4), which formerly held four further cells
+down, is discharged by an independent receipt (Section 8).
+
+Be precise about what a shipped archive verifier buys: it is the producing implementation checking
+its own frozen logs. A pass proves hash-binding and internal consistency, not an independent replay.
+All 21 release archives are staged and hash-bound, and every shipped verifier passes.
+
+\subsubsection{9.2 The gaps a referee should weigh first}\label{the-gaps-a-referee-should-weigh-first}
+
+The complete list, with blast radii and closure paths, is \texttt{GAPS.md}. None is a known error in the
+mathematics; each is an unverified obligation that current source-level analysis suggests is true.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The three conformance obligations of Section 8} --- kernel-generator conformance (O4),
+  continuation abstraction (O5), prune monotonicity (O6). These are the sharpest, because they are
+  exactly the direction in which a proof by exhaustion fails silently. O5 in particular is a
+  logical obligation, not an evidence shortfall: if the catalogue compression lost continuations
+  anywhere, the affected zeros are unproven. Its precise surface and closure path are in
+  \texttt{GAPS.md} §2.
+\item
+  \textbf{One cell unsigned on provenance} --- \((2,2) s = 3 j = 2\). Its verdict rests on a fresh
+  fail-closed recomputation (610,230 states, zero completions) and an adversarial re-run of all six
+  archived zero branches; the original merge's provenance is unrecoverable and is recorded as such.
+\item
+  \textbf{One branch unsigned on evidence} --- the \(\beta = 0\) branch of \((3,1) s = 2 j = 3\), a claimed
+  sweep of 182,460 overlays with no archived source or second replay.
+\item
+  \textbf{Three published counters are wrong} and are published as such (\texttt{GAPS.md} §6); every affected
+  zero survives because each search consumed a superset of its intended input.
+\item
+  \textbf{No formal verification of any part}, and no end-to-end regeneration on other hardware.
+\end{itemize}
+
+\subsubsection{9.3 The adversarial audits}\label{the-adversarial-audits}
+
+Two independent adversarial audits attacked this result.
+
+The first attacked the final cell closure and \textbf{signed it}, hunting specifically for the failure
+modes this method actually produces --- a hidden proper-only restriction, a forced non-empty region,
+a missing forest shape, an invalid seam, an unsafe normalization --- and finding none: 422 archive
+checksums, semantic validation of 705,944 records, independent catalogue counts in every sector,
+all 154 load-bearing shards replayed, a fresh full replay of 1,419 jobs, and a separate clean-room
+engine on the hardest sector, all with zero residuals. It corrected four of our claims, all
+accepted, and demonstrated that our ledger validator accepted four semantically destructive
+mutations; two are now rejected and two are recorded as open (\texttt{GAPS.md} §7). Its stated verdict:
+it signs the final canonical cell closure, not a referee-grade global certificate.
+
+The second (2026-07-28) reviewed the assembled package across eight surfaces with adversarial
+re-verification of each serious finding. It independently re-derived the arithmetic backbone and
+the partition with zero discrepancies, re-established the upper bound clean-room, source-audited
+the production kernel generator (Section 8, O4) with a fresh three-loop conformance probe, and
+confirmed the result's priority record externally. Its confirmed findings --- the quantified blast
+radius of the port-theorem question (§9.4), the missing ledger row for obligation O5, and an
+effective-tier display defect in the audit matrix --- are incorporated in this revision, and its
+report, probe scripts, and the follow-up adversarial audit of the premise re-derivation ship
+in \texttt{audits/} (\texttt{fable\_review\_20260728/}, \texttt{sol\_verify\_pro\_20260728/}).
+
+\subsubsection{9.4 The port theorem, split into what is proved and what is not}\label{the-port-theorem-split-into-what-is-proved-and-what-is-not}
+
+The port theorem's name covers two claims of very different status, and this revision separates
+them.
+
+\textbf{Proved, exhaustively.} \(Q\) has order 4 with exactly 180 orbits, all of size 4; \(\mathrm{genLoop}(y)\) and
+\(\mathrm{genLoop}(\mathrm{shift}(y))\) share exactly two rotation classes, for all 720 \(y\); each oriented triple lies
+in exactly 6 marked loops with the same-marker mate the unique class-disjoint one; after a run of
+four full components the six candidate incoming loops overlap the used classes in exactly the
+profile \((3,3,5,5,5,5)\), for all 720 states; and over all 518,400 ordered cut-state pairs, the 720
+exact-weight-3 good-to-good pairs with class-disjoint boundary-loop incidence all have target
+exactly \(Q(\mathrm{source})\) --- zero exceptions, arbitrary multi-loop reset-good components. All are
+re-derived offline in this package.
+
+\textbf{Not proved.} The general chain relation for multi-loop full components (gap G1): it is
+established for single-loop star components only, and Houston's witness contains a 25-loop full
+component, so the case is not vacuous. The only direct evidence on G1 is that on Houston the
+transfer is the identity across all three component transitions --- one witness, not a proof.
+
+\textbf{What turned on the difference, and how it resolved.} The derivations of filters F1 and F2
+quote ``the port theorem'' at steps whose finite content is the proved list above; eight cells at
+\(\delta = 3, 4\) have F1 as their only recorded closure and four more rest on the block-packet
+lemma, so if any step had genuinely required G1, the effective tier of the result would have been
+\(\mathrm{sketch}\) rather than \(L\) under our own weakest-link rule. The question was settled by
+re-derivation plus adversarial audit: an independent thread re-derived both lemmas from the
+enumerated finite premises alone, and a second independent thread audited the derivation
+adversarially --- finding and repairing four proof and scope gaps inside the same premise inventory
+plus one elementary ribbon lemma --- and confirmed that \textbf{no step consumes G1}, over every beta
+branch of every affected cell. The boundary-local port fact is verified by two independent
+implementations; the run-cap theorem is stated and proved in exactly the restricted scope the
+surviving reductions consume (runs of distinct one-block, skip-free, full components, canonical
+scope), and deliberately not for arbitrary full components, where the natural linearized
+strengthening is refuted by a frozen witness. G1 remains open only as a freestanding structural
+conjecture off the critical path.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. Consequences}\label{consequences}
+
+\subsubsection{10.1 The defect sequence is a facet, not a mystery}\label{the-defect-sequence-is-a-facet-not-a-mystery}
+
+Define \(d(n) := a(n) - L_{0}(n)\). Then \(d(4), d(5), d(6) = 0, 1, 5\). The campaign recorded this
+as an unexplained sequence with no occurrence in the literature and no conjecture for its
+growth. It has a one-line explanation.
+
+Call an object \textbf{saturated} when \(\Delta = 0\), that is when the split tax is saturated,
+\(s = (n-1) l\).
+
+\textbf{Observation 10.1.} Every known minimum is saturated. Computed directly from the witnesses:
+the \(n = 4\) minimum has \((l, s) = (0, 0)\), both realizations of the \(n = 5\) minimum have
+\((0,0)\) and \((1,4)\), and Houston's 872 has \((5, 25)\). In each case \(\Delta = (n-1) l - s = 0\),
+and in each case \(d(n) = \delta\).
+
+\textbf{Theorem 10.2 (saturated facet).} Suppose \(F1\) holds at \(n\), that is
+\(\Delta + \delta \ge  (n-3)! - 1\). Then a saturated optimum has \(d(n) = \delta \ge  (n-3)! - 1\).
+
+At \(n = 4, 5, 6\) the known values give \textbf{equality}: \(0, 1, 5 = (n-3)! - 1\). So \(d(n)\) is not a
+one-dimensional mystery. It is the first three points of the \textbf{saturated branch} of a
+frontier, with \(F1\) as a supporting hyperplane.
+
+\textbf{Corollary 10.3 (no optimal seven-symbol superpermutation is saturated).} Assume \(F1\) at
+\(n = 7\). Then \((7-3)! - 1 = 23\), while \(L_{0}(7) = 5884\) and the published \(a(7) \le  5906\) give
+\(d(7) \le  22\). Since \(22 < 23\), \(F1\) forces \(\Delta \ge  1\) for every optimal seven-symbol
+superpermutation.
+
+\textbf{Corollary 10.4.} Assume \(F2\) at \(n = 7\), which reads \(4 \Delta + 5 \delta + 6 q \ge  115\). At
+\(\Delta = 1\) and \(\delta = 22\) it forces \(q \ge  1\). So an optimum at the minimum allowed
+deficiency must contain \textbf{chronological splitting}; with \(q = 0\) it would need \(\Delta \ge  2\).
+
+\textbf{The hypothesis in Corollaries 10.3 and 10.4 is not free, and we flag it rather than assert
+it.} The derivations of \(F1\) and \(F2\) in Appendix C are written uniformly in \(n\) and their
+algebraic steps are general, but their finite ingredients are checked exhaustively \textbf{at
+\(n = 6\) and only there}: the \(Q\)-orbit structure, the two-shared-classes fact, and the
+\((3,3,5,5,5,5)\) overlap profile are all statements verified over the 720 six-symbol
+permutations. The corresponding facts at \(n = 7\) are a 5,040-state computation that we have
+not run. Both corollaries are therefore conditional on that computation, and both follow with
+no further search once it is done. Neither moves the numerical interval
+\(5885 \le  a(7) \le  5906\); what they say is that the \(n = 7\) optimum is structurally unlike the
+\(n = 4, 5, 6\) minima. Checker: \texttt{src/verify\_defect\_frontier.py} in the campaign repository,
+ledger row \texttt{thm:defect-frontier}.
+
+\textbf{The right general object} is the frontier
+
+\begin{quote}\begin{gather*}
+\Pi_{n}  :=  { (\delta, \Delta, q)  :  a \mathrm{covering} \mathrm{simple} \mathrm{path} \mathrm{with} \mathrm{those} \mathrm{coordinates} \mathrm{exists} },
+\end{gather*}\end{quote}
+
+with \(F1\) and \(F2\) as supporting hyperplanes and \(d(n)\) merely its projection onto the \(\delta\)
+axis. That projection is why the scalar sequence looked unexplained.
+
+We do not claim any improvement to the \(a(7)\) interval, that \(n = 4, 5, 6\) are the only
+saturated optima, or any lower bound on \(d(7)\) beyond what \(F1\) and \(F2\) already give.
+
+\subsubsection{10.2 Other consequences}\label{other-consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  OEIS A180632 gains an exact seventh term. We will not propose that edit until the replay
+  gaps of Section 9 are closed.
+\item
+  In the Chaffin convention, \(W(6, w) < 720\) for every \(w \le  146\), and \(W(6, 147) = 720\). This
+  closes the terminal point of the \(W(6, .)\) table without determining the missing values
+  \(W(6, 122)\) through \(W(6, 146)\).
+\item
+  There is \textbf{no} automatic improvement at \(n = 7\). Recursively lifting a length-872 word gives
+  5912, which is worse than Egan's 5906.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11. What we ask of a referee}\label{what-we-ask-of-a-referee}
+
+We would rather hear an objection now than after publication. The project's history is that
+its most useful contributions have been refutations: a frozen counterexample that killed a
+sector reduction, a corpus scan that killed a theorem whose checker was passing, and four
+corrections from an adversarial audit.
+
+The three questions worth asking first, in this order:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Is the partition into 209 cells complete?} Section 4 and Appendix B, with the ownership
+  map in \texttt{verify\_d4\_priced.py}.
+\item
+  \textbf{What discharges the conformance obligations?} Section 8. Our answer is that (O4), (O5)
+  and (O6) are not discharged, and we would value a referee's judgement on whether they can be
+  discharged by source audit or need regeneration.
+\item
+  \textbf{What did an adversary find, and what is still contested?} Sections 9.3 and 9.4.
+\end{enumerate}
+
+\texttt{REVIEWER\_HANDOFF.md} gives the commands, and \texttt{AUDIT\_REPORT.md} gives the process history.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{12. Reproducing}\label{reproducing}
+
+\begin{verbatim}
+python3 verify/verify_all.py --tier 1     # ~15 s, no dependencies, Python 3.9
+python3 verify/verify_all.py --tier 2     # minutes, every ledger checker that runs offline
+python3 verify/fetch_archives.py          # ~540 MB, hash-checked
+python3 verify/verify_all.py --tier 3     # ~1 hour, every shipped archive verifier
+\end{verbatim}
+
+Tier 1 recomputes the arithmetic backbone from scratch: the \(M(g)\) table, the partition maxima
+\(F_{c}\), both filters, the confinement identities, \(\beta \le  s - 1\), the defect-transfer identities
+over the whole confinement universe at \(\delta = 1\,..\,5\), and the closed forms for the last four
+cells. \textbf{If tier 1 fails, stop, because everything else rests on it.} \texttt{AUDIT.md} displays
+both own and effective tier per cell class; the effective column is the one to quote.
+Regenerating every certificate from scratch is months of CPU and is not expected of a
+referee.
+
+The classification of Section 6.4 and Appendix F is recomputed from \texttt{src/profile\_table.py}'s
+\(M\) table and the formulas of Appendices C and D in a few seconds.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Appendices}\label{appendices}
+
+\subsection{Appendix A. Notation and definitions}\label{appendix-a.-notation-and-definitions}
+
+\subsubsection{A.1 Objects}\label{a.1-objects}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(G_{n}\) & digraph on the \(n!\) permutations, \(\mathrm{weight}(s,t) = n - \mathrm{overlap}(s,t)\) \\
+\(L_{0}(n)\) & the baseline \(n! + (n-1)! + (n-2)! + n - 3\); \(L_{0}(6) = 867\) \\
+rotation class & orbit of the weight-1 map; 120 at \(n = 6\), each of size 6 \\
+marked loop & pair (marker symbol, rotation class of the rest); 144 at \(n = 6\), 30 permutations each, 5 generators each \\
+\(\mathrm{genLoop}(\sigma)\) & the marked loop generated by \(\sigma\) \\
+arc & maximal run of weight-1 edges of \(P\); lies in one rotation class \\
+block & maximal run of arcs joined by weight-2 edges \\
+\(D(P)\) & the incidence graph: 120 class vertices, \(v\) loop vertices, one edge per arc; simple \\
+component & connected component of \(D(P)\) \\
+proper edge & the weight-2 successor \(tau2(u)\); the other weight-2 successor \(\mathrm{shift}^2(u)\) is the \textbf{improper skip} \\
+\end{longtable}
+}
+
+\subsubsection{A.2 Global coordinates}\label{a.2-global-coordinates}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+definition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(v\) & entered marked loops; \(l = v - 24\) \\
+\(c_{\mathrm{rot}}\) & completed rotation classes; \(\mathrm{dc}\) is its per-edge increment \\
+\(e\) & total per-edge defect; \(\mathrm{defect} = \mathrm{weight} - (\mathrm{dp} + \mathrm{dc} + \mathrm{dv})\) \\
+\(R\) & arcs; \(s = R - 120\) \\
+\(r_{\mathrm{rot}}\) & rotation-class shortfall; \(r_{\mathrm{rot}} = 0\) always (Lemma 3.1) \\
+\(\delta\) & \(e + l\); \(\mathrm{length} = 867 + \delta\) \\
+\(\Delta\) & \(5l - s\), the unspent split budget \\
+\(\kappa\) & components of \(D(P)\) \\
+\(\beta\) & cycle rank of \(D(P)\); \(\beta = s - v + \kappa\) \\
+\(\mu\) & number of components with at least two loops \\
+\(B\) & blocks; \(B = v - s + j\) \\
+\(x\) & total excess of inter-block boundary weight over 3 \\
+\(j\) & \(B - (v - s)\); \(x = e - j\); \(0 \le  j \le  e\) \\
+\(q\) & \textbf{split rank} \(B - \kappa = j - \beta\); the chronological fragmentation \\
+\(v^{\cdot }\) & \(v + q = 24 + l + q\), the intervalized loop count \\
+\(\Gamma\) & \(\Delta + 5q\), the intervalized budget \\
+\(\eta\) & \(e - \beta\), decomposing as \(\eta_{\mathrm{conn}} + \eta_{\mathrm{int}} + \eta_{\mathrm{rev}}\) with no residual \\
+\end{longtable}
+}
+
+\subsubsection{A.3 Component-local data}\label{a.3-component-local-data}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+definition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(m_{H}\) & loops in component \(H\) \\
+\(i_{H}\) & incidences in \(H\) \\
+\(b_{H}\) & blocks of \(P\) inside \(H\); \(q_{H} = b_{H} - 1\) \\
+\(\beta_{H}\) & cycle rank of \(H\) \\
+\(d_{H}\) & local deficiency \(5 m_{H} - i_{H}\); \(H\) is \textbf{full} at \(d_{H} = 0\), \textbf{deficient} otherwise \\
+\(\mathrm{deg}(H)\) & \((m_{H} - 1 + \beta_{H}, q_{H}, \beta_{H}, d_{H})\); additive, summing to \((s, q, \beta, \Delta)\) \\
+\(\mathrm{Exc}\) & exceptional portfolio \({H : \beta_{H} + q_{H} > 0}\); \(h_{\mathrm{exc}} = \|\mathrm{Exc}\|\) \\
+\(d(\mathrm{Exc})\) & \(sum_{H \mathrm{in} Exc} d_{H}\); exactly the portfolio's share of \(\Delta\) \\
+\(d_{A}\) & local deficiency of a named split component \(A\) \\
+\end{longtable}
+}
+
+\subsubsection{A.4 Interface state}\label{a.4-interface-state}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+definition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(S, P, Q\) & \(S(z) = z1 z3 z4 z5 z6 z2\); \(P = S^{-1}\); \(Q(z) = z1 z2 z4 z5 z6 z3\), of order 4 \\
+break state & the exit vertex \(z\) of a block \\
+\(O(z), I(z)\) & out-port \((z4,z5,z6)\), in-port \((z3,z4,z5)\) \\
+physical port & an actual (exit, entry) pair, retaining permutation identity \\
+\(\Lambda(z)\) & boundary loop \(\mathrm{genLoop}(\mathrm{shift} z)\) \\
+\(T_{g}(z)\) & transfer \(S^{-g}(z) = P^g(z)\) of a component with exposed gap \(g\) \\
+\(\mathrm{Mask}_{g}(z)\) & class mask \({\mathrm{rotClass}(S^{-i} z) : 0 \le  i < g}\) \\
+\(A_{g}(z)\) & selected support \(\mathrm{Inc}(\Lambda(z)) \ \mathrm{Mask}_{g}(z)\); \(\|A_{g}(z)\| = 5 - g\) \\
+interval macro & one-block component realized as \((A_{g}(z), T_{g}(z))\) with \(g = d_{H}\) (Definition 5.5) \\
+exact chain & chronological run of interval macros joined by exact weight-3 connectors, \(I(z') = O(T_{g}(z))\) plus support disjointness \\
+exposed-gap budget & sum of exposed gaps along a chain \\
+\(M(g)\) & maximum length of an exact chain of \textbf{distinct} interval macros at budget \(g\) \\
+\(F_{c}(g)\) & \(\mathrm{max} { \mathrm{sum} M(g_{i}) : \mathrm{sum} g_{i} \le  g, c \mathrm{parts} }\); the \(c\)-fold max-plus convolution \(M^{\cdot c}\) \\
+\(P\)-orbit, \(Q\)-orbit & orbits of \(P\) and of \(Q\) on break states; 180 \(Q\)-orbits, all of size 4 \\
+phase cell & \(\Omega(z) = {\Lambda(Q^i z) : 0 \le  i < 4}\); holds at most 4 components \\
+packet & maximal chronological run of components in one phase cell \\
+canonical UNSAT & no first-occurrence canonical object with the given coordinates exists \\
+continuation abstraction & a state compression; sound when \(\mathrm{Cont}(u)\) is carried into \(\mathrm{Cont}\#(\alpha(u))\) \\
+acceptance relation & Definition 5.12; what a zero certificate asserts \\
+\end{longtable}
+}
+
+Sign conventions, and the load-bearing \(\mathrm{dropLast}\) convention for \(\mathrm{dc}\), are in
+\texttt{math/MATH.md} §8.7.1. Getting that off by one silently breaks \(\mathrm{defect} \ge  0\).
+
+\textbf{Notation changes from earlier drafts of this work.} \(r\) is split into \(r_{\mathrm{rot}}\), the
+rotation-class shortfall, and \(c\), the number of clean exact chains; the rotation-class counter
+itself is \(c_{\mathrm{rot}}\), whose per-edge increment \(\mathrm{dc}\) keeps the name it has in \texttt{math/MATH.md} and in
+the code. \(h\) is split into \(h_{\mathrm{reset}}\), the count of deficient or cyclic components in \(F1\)'s
+derivation, and \(h_{\mathrm{exc}}\), the exceptional portfolio size. \(B\) is reserved for blocks, the
+capacity argument is \(M(g)\), and the baseline formula is \(L_{0}(n)\). \(\Delta_{A}\) for a local
+deficiency is now \(d_{A}\). The chain budget in the tree-chain lemma is \(g\), not \(D\), so that
+\(D(P)\) unambiguously means the incidence graph. The exceptional portfolio is \(\mathrm{Exc}\), and a
+component's incidence count is \(i_{H}\), so that \(E\) is free for graph edges.
+
+\subsection{Appendix B. The cell count, derived}\label{appendix-b.-the-cell-count-derived}
+
+Fix \((e, l)\). A cell is \((e, l, s, j)\) with \(0 \le  s \le  5l\) from Lemma 3.2 and \(0 \le  j \le  e\)
+from Theorem 4.1 and Proposition 4.2. Then \(\Delta = 5l - s\), \(B = 24 + l - s + j\) and
+\(x = e - j\) are determined. So \((e, l)\) contributes \((e+1)(5l+1)\) cells, and
+
+\begin{quote}\begin{gather*}
+\delta = 1:  (1,0) 2 + (0,1) 6 \qquad =   8 \\
+\delta = 2:  (2,0) 3 + (1,1) 12 + (0,2) 11 \qquad =  26 \\
+\delta = 3:  (3,0) 4 + (2,1) 18 + (1,2) 22 + (0,3) 16 \qquad =  60 \\
+\delta = 4:  (4,0) 5 + (3,1) 24 + (2,2) 33 + (1,3) 32 + (0,4) 21  = 115 \\
+\mathrm{total}  = 209
+\end{gather*}\end{quote}
+
+These match the independently derived counts in \texttt{math/MATH.md} §8.22.4 and the level table in
+\texttt{AUDIT.md}. Twelve cells have \(l = 0\) at \(\delta = 2, 3, 4\), namely 3, 4 and 5, leaving the 189
+that the filter table of \texttt{math/MATH.md} §8.23.3 scores.
+
+\subsection{Appendix C. The two filters, in full}\label{appendix-c.-the-two-filters-in-full}
+
+\subsubsection{\texorpdfstring{C.1 \(F1\)}{C.1 F1}}\label{c.1-f1}
+
+The raw reset bound \(\kappa \le  (n-2)(1 + \eta)\) counts phase cells: an exact weight-3 crossing
+connector advances the break state within a cell, and a component traversed in one zero-cost
+block preserves the cell, so a cell can change only via an overlength connector, an internal
+jump of weight at least 3, or a fragmented or revisited component, charged to \(\eta_{\mathrm{conn}}\),
+\(\eta_{\mathrm{int}}\), \(\eta_{\mathrm{rev}}\) respectively. That bound does not survive deficient or cyclic components,
+which separate phase packets without spending \(\eta\). Counting them with \(h_{\mathrm{reset}} \le  \Delta + \beta\)
+and using that each \(Q\)-orbit holds \(n - 2\) states gives
+
+\begin{quote}\begin{gather*}
+\kappa  \le   (n-1) h_{\mathrm{reset}} + (n-2)(\eta + 1)  \le   (n-1) \Delta + \beta + (n-2)(e + 1).
+\end{gather*}\end{quote}
+
+Substituting \(\kappa = (n-2)! - (n-2)l + \Delta + \beta\) and cancelling \(\beta\) gives
+\(\Delta + \delta \ge  (n-3)! - 1\), which at \(n = 6\) is \(\Delta + \delta \ge  5\).
+
+Its refinement by the block-packet lemma is \(J_{\mathrm{good}} \le  4(\Delta + \delta - 5)\), of which ordinary
+\(F1\) is the case \(J_{\mathrm{good}} \ge  0\). The block-packet lemma charges one cut state per \textbf{block}
+rather than per \textbf{component}, using that a good component's blocks come from cutting one
+proper boundary cycle at distinct cut states, that cut states from different blocks are
+distinct permutations on a simple path, and that each \(Q\)-orbit has exactly four states. It
+holds at exact equality on Houston with 1,440 labelled sharp witnesses, but no object we own
+exercises the regime where it is strictly stronger, so it is recorded at tier \(L\).
+
+\subsubsection{\texorpdfstring{C.2 \(F2\)}{C.2 F2}}\label{c.2-f2}
+
+\(F2\) comes from an exact tree-chain lemma: a chronological chain of one-block incidence-tree
+components joined at exact weight-3 boundaries with total deficiency \(g\) has length at most
+\(4(g + 1)\). Cutting the route at cyclic components, at multi-block components, and at
+boundaries of weight 4 or more gives
+
+\begin{quote}\begin{gather*}
+(n-3) \Delta + (n-2) \delta + (n-1) q  \ge   (n-2)! - (n-2),
+\end{gather*}\end{quote}
+
+which at \(n = 6\) is \(3 \Delta + 4 \delta + 5 q \ge  20\). Since \(\beta \ge  0\) only makes \(F2\) harder,
+a whole cell dies when \(3 \Delta + 4 \delta + 5 j < 20\).
+
+The tree-chain lemma rests on three finite facts, each checked exhaustively rather than argued
+(\texttt{math/MATH.md} §8.29.1, \texttt{verify\_f2\_proof.py}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  at every break state exactly one of the six port-equation successors has class-disjoint
+  boundary-loop incidence, and it is \(Q(z)\) (checked over all 720 states, \(TC1'\) in
+  \texttt{verify\_f2\_proof.py}, with the triple-level fact in \texttt{src/port\_theorem.py}); since the
+  \(Q\)-orbits are exactly 180 of size 4, a run of full components has length at most 4 ---
+  the cap is also enumerated directly over all admissible branches;
+\item
+  an improper skip inside a full component forces \(\beta_{H} \ge  1\), because \(\mathrm{genLoop}(y)\) and
+  \(\mathrm{genLoop}(\mathrm{shift} y)\) share exactly two rotation classes for all 720 \(y\), so the skip closes an
+  alternating 4-cycle;
+\item
+  after a run of four full components the six candidate incoming loops overlap the used
+  classes in exactly the profile \((3,3,5,5,5,5)\), verified over all 720 states, so the next
+  component has local deficiency at least 3.
+\end{enumerate}
+
+\(F2\) is independent of the reset theorem, which is what removed an unverified auxiliary-graph
+step from the critical path. It kills every cell with \(\delta \le  1\): \((0,1)\) gives
+\(\kappa = 20 + \Delta > 4(\Delta + 1)\) for every \(\Delta \le  5\), \((1,0)\) gives \(24 > 8\), and
+\((0,0)\) gives \(24 > 4\). \textbf{One caveat}: \texttt{src/verify\_f2\_proof.py} verifies the finite steps of
+the \(j = 0\) branch; only \((1,0)\) with \(j = 1\) needs the separate anomaly branch. The ledger
+records a later analytic closure of that branch, and the cell is independently dead on
+searches across three engines (\texttt{CLAIM.md} §7.5).
+
+\subsubsection{C.3 Calibration}\label{c.3-calibration}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+object & \(\Delta\) & \(\delta\) & \(F1\) & \(F2\) & \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(n=4\) minimal 33 & 0 & 0 & 0 vs 0 & 0 vs 0 & equality \\
+\(n=5\) minimal 153, \((1,0)\) & 0 & 1 & 1 vs 1 & 3 vs 3 & equality \\
+\(n=5\) minimal 153, \((0,1)\) & 0 & 1 & 1 vs 1 & 3 vs 3 & equality \\
+Houston 872 & 0 & 5 & 5 vs 5 & 20 vs 20 & equality \\
+our 873 & 0 & 6 & 6 vs 5 & 24 vs 20 & slack \\
+\end{longtable}
+}
+
+\(F1\) states the exact point at which saturation becomes possible: \(\Delta = 0\) forces
+\(\delta \ge  5\) at \(n = 6\). That is Theorem 10.2.
+
+\subsubsection{\texorpdfstring{C.4 The elimination, and the \(\beta\) stratification}{C.4 The elimination, and the \textbackslash beta stratification}}\label{c.4-the-elimination-and-the-beta-stratification}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+level & cells with \(l \ge  1\) & killed by \(F1\) and \(F2\) & remain \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\delta = 2\) & 23 & 11 & 12 \\
+\(\delta = 3\) & 56 & 15 & 41 \\
+\(\delta = 4\) & 110 & 14 & 96 \\
+total & 189 & \textbf{40} & 149 \\
+\end{longtable}
+}
+
+All 12 surviving \(\delta = 2\) cells have \(\beta = 0\), so every one is an incidence forest. The
+branch bound \texttt{beta <= min(j, s-1, floor((3 Delta + 4 delta + 5 j - 20)/5))} stratifies the 149:
+105 force \(\beta = 0\), 35 allow \(\beta \le  1\), 9 allow \(\beta \le  2\), none allow \(\beta \ge  3\).
+Parity kills nothing: the Euler relation makes the natural parity condition a tautology.
+
+\subsection{\texorpdfstring{Appendix D. \(M(g)\), \(F_{c}\), and the capacity arithmetic}{Appendix D. M(g), F\_\{c\}, and the capacity arithmetic}}\label{appendix-d.-mg-f_c-and-the-capacity-arithmetic}
+
+The complete verified table, \(g = 0\,..\,20\):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllllllllll@{}}
+\toprule\noalign{}
+\(g\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(M(g)\) & 4 & 4 & 7 & 7 & 10 & 10 & 11 & 13 & 14 & 15 & 16 \\
+\(M(g) - g\) & 4 & 3 & 5 & 4 & 6 & 5 & 5 & 6 & 6 & 6 & 6 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllllllllll@{}}
+\toprule\noalign{}
+\(g\) & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(M(g)\) & 17 & 19 & 19 & 22 & 22 & 22 & 24 & 24 & 25 & 25 \\
+\(M(g) - g\) & 6 & 7 & 6 & \textbf{8} & 7 & 6 & 7 & 6 & 6 & 5 \\
+\end{longtable}
+}
+
+\(g = 0\,..\,5\) reproduce the values of the consultation that introduced the table.
+\(g = 14\,..\,19\) are confirmed by \textbf{full unpruned enumeration}, so they rest on no bound. A C
+implementation reproduces all 14 Python \(M\) values and all 14 prefix counts exactly
+(4, 11, 43, 149, 536, 1850, 6300, 19979, 64021, 199245, 610191, 1826904, 5389260, 15560230),
+and pruned mode agrees with full enumeration at every budget \(0\,..\,19\).
+
+Three things to take from the table.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(M(g) \le  g + 6\) and \(M(g) \le  g + 7\) are both \textbf{false}. The gap reaches 8, at \(g = 14\) and
+  nowhere else. That single unit is what kept \((0,4)\) alive at \(\Delta = 14\).
+\item
+  The true table is stronger than the \texttt{4 + 3 floor(g/2)} extrapolation past \(g = 5\).
+\item
+  \(M\) is \textbf{not superadditive}: \(M(2) + M(2) = 14 > 10 = M(4)\), so \(F_{2}(4) = 14 > M(4)\).
+  Splitting the budget can strictly increase capacity, and partition maxima must be computed
+  rather than bounded linearly.
+\end{enumerate}
+
+\(\Delta \ge  21\) needs no table at all. Supports are pairwise disjoint subsets of the 120 classes
+with \(|A_{g}| = 5 - g\), so a chain of length \(L\) at budget \(g\) obeys \(5L - g \le  120\), hence
+\texttt{M(g) <= 24 + g/5}. Survival of \((0,4)\) needs \texttt{8 + Delta <= 24 + Delta/5}, so \(\Delta \le  20\),
+and the table above is complete for that column.
+
+\textbf{The safe capacity bound.} The retracted bound was \(\mathrm{sum} g_{i} \le  \Delta\). It is false because a
+component revisit manufactures five budget units; the correct accounting is Proposition 3.6 and
+Theorem 5.10. In the sector \(\eta_{\mathrm{int}} = \eta_{\mathrm{rev}} = 0\) the master theorem recovers
+\(\kappa \le  F_{\eta+1}(\Delta)\) exactly. We reimplemented the sectorized form independently,
+maximizing over every split of \(\eta\) into \((\eta_{\mathrm{conn}}, \eta_{\mathrm{int}}, \eta_{\mathrm{rev}})\), and reproduced the
+source sectors entry for entry (\texttt{math/MATH.md} §8.20.2).
+
+\subsection{Appendix E. Specifications of the finite generators}\label{appendix-e.-specifications-of-the-finite-generators}
+
+Each finite object below is generated by a specified procedure. These are the specifications
+against which (O3) and (O4) of Section 8 must be checked. They are written as mathematics and
+as pseudocode, not as a description of a workflow.
+
+\subsubsection{\texorpdfstring{E.1 \(M(g)\): exact chains of distinct interval macros}{E.1 M(g): exact chains of distinct interval macros}}\label{e.1-mg-exact-chains-of-distinct-interval-macros}
+
+\begin{verbatim}
+Input   g >= 0.
+State   (z, used_classes, spent, length)  with z a break state.
+Init    z = 123456, used = {}, spent = 0, length = 0.
+Step    choose an exposed gap  g' in 0..4  with  spent + g' <= g;
+        let  A = A_{g'}(z) = Inc(Lambda(z)) \ Mask_{g'}(z);
+        require  A  disjoint from  used;
+        emit a macro; set used := used u A; spent := spent + g';
+        length := length + 1;  z := any z'' with  I(z'') = O(T_{g'}(z)).
+Output  max length over all reachable states.
+\end{verbatim}
+
+Distinctness is enforced by support disjointness, which is exactly the statement that two
+components cannot share a rotation class. The reference implementation is
+\texttt{src/port\_macros.py}; the C port \texttt{src/macro\_chain.c} reproduces it, and the unpruned mode is
+what certifies \(g = 14\,..\,19\).
+
+\subsubsection{\texorpdfstring{E.2 \(F_{c}(g)\): max-plus convolution}{E.2 F\_\{c\}(g): max-plus convolution}}\label{e.2-f_cg-max-plus-convolution}
+
+\begin{verbatim}
+F_0(g) = 0 for g >= 0, and -infinity for g < 0.
+F_c(g) = max { M(g') + F_{c-1}(g - g')  :  0 <= g' <= min(g, 20) }.
+\end{verbatim}
+
+Implemented in \texttt{src/profile\_table.py}. It returns \(\mathrm{None}\) rather than a number whenever the
+recursion would need an \(M\) value beyond the verified table, so no result silently rests on an
+extrapolation.
+
+\subsubsection{E.3 The confinement universe}\label{e.3-the-confinement-universe}
+
+\begin{quote}\begin{gather*}
+\mathrm{for} l \mathrm{in} 0\,..\,\delta: \\
+e := \delta - l \\
+\mathrm{for} s \mathrm{in} 0\,..\,5l: \\
+\mathrm{for} j \mathrm{in} 0\,..\,e: \\
+\mathrm{yield} \mathrm{cell} (e, l, s, j) \mathrm{with} \Delta := 5l - s, B := 24 + l - s + j, x := e - j
+\end{gather*}\end{quote}
+
+Note that the campaign's own helper defaulted to dropping \(l = 0\), and we once quoted a census
+from the narrowed universe. The specification above has no default (\texttt{ERRATA.md} §9).
+
+\subsubsection{E.4 Incidence kernels}\label{e.4-incidence-kernels}
+
+A \textbf{kernel} for a component is a pair (loop set, incidence set) realizable as a component of
+some \(D(P)\). The generation procedure adds loops one at a time; at each addition the new loop
+contributes at least one incidence to the classes already selected, so that the partial kernel
+stays connected, and may contribute more, up to its five generators minus its local omissions.
+The completeness theorem states that this reaches every kernel including cyclic ones. \textbf{The
+two conditions a production implementation must honour} are (O4) of Section 8: a single new
+incidence must be permitted at every addition even when the final kernel is cyclic, and any
+deduplication of intermediate states must key on everything future transitions can depend on.
+
+\subsubsection{E.5 The exceptional-portfolio and clean-complement join}\label{e.5-the-exceptional-portfolio-and-clean-complement-join}
+
+\begin{verbatim}
+for each exceptional portfolio record  (component shapes, deficiencies, block counts, physical ports):
+    budget := Delta - d(Exc)
+    chains := 1 + x + h_exc + q
+    if  kappa - h_exc  >  F_chains(budget):  prune            # Theorem 5.10
+    for each assignment of clean components to chains within budget:
+        for each layout of the exceptional blocks among the chains:
+            check port equations at every boundary
+            check class-mask disjointness across all components
+            check that the union of supports is all 120 rotation classes
+            if all pass:  emit a completion
+\end{verbatim}
+
+A cell is \emph{enumerated-zero} when this emits nothing. Theorem 8.1 says that this proves the cell
+\emph{closed} provided the record generators are complete and the prune is monotone, which are
+(O3), (O4) and (O6).
+
+\subsection{Appendix F. The 209 cells, by first projection}\label{appendix-f.-the-209-cells-by-first-projection}
+
+Read: for each \((e, l)\) at each level, how many of its cells are killed by branch (a), the
+linear duals plus the \(l = 0\) reset bound; by branch (b), the max-plus capacity bound of
+Corollary 5.11; and how many reach branch (c), the exact layer. A cell is assigned to the
+\emph{weakest} branch that already suffices, which is not necessarily the branch the ledger records
+as its owner, because several cells are killed more than one way.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rlrrrr@{}}
+\toprule\noalign{}
+level & \((e, l)\) & cells & (a) linear & (b) max-plus & (c) exact \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & (1,0) & 2 & 2 & 0 & 0 \\
+1 & (0,1) & 6 & 6 & 0 & 0 \\
+2 & (2,0) & 3 & 3 & 0 & 0 \\
+2 & (1,1) & 12 & 7 & 5 & 0 \\
+2 & (0,2) & 11 & 4 & 7 & 0 \\
+3 & (3,0) & 4 & 4 & 0 & 0 \\
+3 & (2,1) & 18 & 7 & 7 & 4 \\
+3 & (1,2) & 22 & 5 & 13 & 4 \\
+3 & (0,3) & 16 & 3 & 13 & 0 \\
+4 & (4,0) & 5 & 5 & 0 & 0 \\
+4 & (3,1) & 24 & 5 & 4 & 15 \\
+4 & (2,2) & 33 & 4 & 7 & 22 \\
+4 & (1,3) & 32 & 3 & 8 & 21 \\
+4 & (0,4) & 21 & 2 & 18 & 1 \\
+& \textbf{total} & \textbf{209} & \textbf{60} & \textbf{82} & \textbf{67} \\
+\end{longtable}
+}
+
+The eight \(\delta = 3\) cells in the exact layer are \((2,1)\) at \(s = 0,1,2,3\) with \(j = 2\), and
+\((1,2)\) at \(s = 0,1,2,4\) with \(j = 1\). The single \((0,4)\) cell in the exact layer is \(s = 6\),
+\(\Delta = 14\), the unique budget at which \(M(g) - g = 8\).
+
+References are in \texttt{references.md}. The evidence, the process history and the errata are in
+\texttt{AUDIT\_REPORT.md}.
+\end{document}
