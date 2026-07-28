@@ -13,13 +13,22 @@ from __future__ import annotations
 import pathlib
 import sys
 from collections import Counter
+from hashlib import sha256
 
-CAMPAIGN = pathlib.Path(
-    "/Volumes/TOSHIBA/superperm_a6_872_handoff_20260728/superperm_n6"
-)
-sys.path.insert(0, str(CAMPAIGN / "src"))
+PACKAGE = pathlib.Path(__file__).resolve().parents[2]
+FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
+sys.path.insert(0, str(PACKAGE / "src"))
 
 from components import Path, genloop, wt  # noqa: E402
+
+
+EXPECTED_FIXTURE_WORD_SHA256 = {
+    "corpus-e0_l5": "c6cf10750ddabfe7ac3ed7a569ace35de29f8ef41156bcc5d4bac7cc08d6f3d9",
+    "corpus-e1_l4": "2f26b76c2605e0fd616f0fb325d5886e2e9e5c517655ef665c8966c17813c2c0",
+    "corpus-e2_l3": "24f695d409e2f9061cbdc687a91c6f3ec5363802b1145f9308e8ae2fe5dcaef6",
+    "corpus-872-1": "4b736b3db1b061c35c9cd95659537f73e08e063a201a3b4a439b66f826bb22f3",
+    "corpus-872-2": "d5d2a3bb512b3d27f2c0a83d315658f1619e4f91ac877155192896d4c968707d",
+}
 
 
 def maximal_weight2_blocks(p: Path) -> tuple[list[int], list[int]]:
@@ -119,25 +128,22 @@ def check(name: str, word: str) -> dict[str, object]:
 
 
 def main() -> int:
-    data = CAMPAIGN / "data"
+    data = PACKAGE / "data"
     cases = [
         ("Houston-872", (data / "houston_872_raw.txt").read_text()),
         ("campaign-873", (data / "superperm_n6_873.txt").read_text()),
     ]
-    for filename in ("e0_l5.txt", "e1_l4.txt", "e2_l3.txt"):
-        words = [
-            line.strip()
-            for line in (data / "witnesses_872" / filename).read_text().splitlines()
-            if line.strip()
-        ]
-        cases.append((f"corpus-{filename.removesuffix('.txt')}", words[0]))
-    sample = [
-        line.strip()
-        for line in (data / "w872_sample49.txt").read_text().splitlines()
+    fixture_lines = [
+        line.split(maxsplit=1)
+        for line in (FIXTURES / "real_n6_objects.txt").read_text().splitlines()
         if line.strip()
     ]
-    for i, word in enumerate(sample[:2], start=1):
-        cases.append((f"corpus-872-{i}", word))
+    fixtures = {name: word for name, word in fixture_lines}
+    assert fixtures.keys() == EXPECTED_FIXTURE_WORD_SHA256.keys()
+    for name, expected in EXPECTED_FIXTURE_WORD_SHA256.items():
+        word = fixtures[name]
+        assert sha256(word.encode()).hexdigest() == expected
+        cases.append((name, word))
     for name, word in cases:
         check(name, word)
     print(f"PASS: {len(cases)} real n=6 objects")

@@ -1,0 +1,127 @@
+{
+  "containment": {
+    "category_keyed_unique_enriched_signatures": 144,
+    "expected_projection_rows": 144,
+    "mismatched_rows": 0,
+    "missing_rows": 0,
+    "per_fibre_signature_sha256": "4ae47ccccb8e68e794e1d66d84fb4feb6f8b58be6c1a849d877f87389d357731",
+    "remaining_within_fibre_enriched_collisions": 0,
+    "unique_59_byte_rows_without_category": 48
+  },
+  "domain": {
+    "in_domain_fibres": 72,
+    "in_domain_raw_members": 144,
+    "in_domain_seed_categories": 33,
+    "out_of_domain_fibres": 2038,
+    "record_categories": 104
+  },
+  "mechanical_reexpansion_check": {
+    "builder_reads_raw_chain_to_compute_omissions": true,
+    "emitter_reads_and_preserves_omissions": true,
+    "forest_input_bytes": 65,
+    "forest_lost_identifiers_checked_absent": {
+      "macro_id": false,
+      "q_sequence": false,
+      "raw_chain": false,
+      "trailing_phase": false
+    },
+    "forest_reconstructs_clean_roots_from_omissions": true,
+    "raw_phase_derived_field": "sorted omitted incidence identifiers",
+    "serialized_clean_record_bytes": 59
+  },
+  "production_sources": {
+    "PRODUCER_IDENTITIES.md": {
+      "citations": [
+        "lines 7-18",
+        "43-50"
+      ],
+      "sha256": "d0a49d81b4cbc1ae3dec490a1845be8d9ca203d137432f1743ed6d51aca835d5"
+    },
+    "build_s3_catalogues.py": {
+      "citations": [
+        "lines 198-213",
+        "245-272"
+      ],
+      "sha256": "8a9a50626c8d86831611304575135b745b48296b529bafbdbf7994f23be6d24b"
+    },
+    "exact_forest_generic.cpp": {
+      "citations": [
+        "lines 3-5",
+        "15-19",
+        "21-113",
+        "115-121"
+      ],
+      "sha256": "a16cd5d4ae5f09888715c7325e02060c296fd888b142217bb158e23572200f31"
+    },
+    "forest_total1_rev.cpp": {
+      "sha256": "4981aae1c8ee454ec27b2dea5c5882133c4e5408c2231b0ee12a66bb2bfe15ea"
+    },
+    "reverse_10_hkkh_emit.cpp": {
+      "citations": [
+        "lines 30-35",
+        "67-74",
+        "158-196",
+        "260-311",
+        "351-383",
+        "479-486"
+      ],
+      "sha256": "2e862272c97783a3ae9827400a40378cd624fd6eb352e68b9f8ba80647fb24b9"
+    }
+  },
+  "projection_provenance": {
+    "kind": "source-bound, not independent global-table verification",
+    "projection_rows": 144,
+    "projection_sha256": "774cc8df39902463d0e0731233f3db1208573f306c37d59457cd4dbfc4731811",
+    "upstream_cases_bytes": 4942048,
+    "upstream_cases_sha256": "1a3edbfd38613fa432582db02e6f76cdfff6d17e2032fe0de17622cd1a62be88",
+    "upstream_records_bytes": 82710228,
+    "upstream_records_sha256": "6ace7adf70cfe8afd6620108252174e6bca6eda56cd90ae8cf615c9f87260bb7",
+    "upstream_table_vendored": false
+  },
+  "result": "No in-scope lost field: omission data derived from raw chains is retained before the forest consumer. The 2,038 out-of-domain fibres and global forward simulation remain open.",
+  "schema": "continuation-phase-residual-forest-v1",
+  "scope": "current S3 recut residual-forest interface; source-bound membership projection for its exact 72-fibre intersection",
+  "seed": {
+    "budgets": {
+      "2": 4,
+      "3": 27,
+      "4": 70,
+      "5": 178,
+      "6": 322,
+      "7": 660,
+      "8": 333,
+      "9": 516
+    },
+    "canonical_seed_sha256": "dccfd9dc3e9bc0b0e06176f7cfd0a38f02ea91fb62c2a7da862e0077974d027c",
+    "categories": 112,
+    "distinct_q_sequences": {
+      "2": 1603,
+      "3": 27,
+      "4": 468,
+      "8": 12
+    },
+    "fibre_sizes": {
+      "10": 12,
+      "2": 1603,
+      "3": 27,
+      "4": 468
+    },
+    "fibres": 2110,
+    "modes": {
+      "b": 700,
+      "i": 700,
+      "t": 700,
+      "u": 10
+    },
+    "raw_members": 5279
+  },
+  "selected_case_projection": {
+    "cases": 9880,
+    "dh": 1,
+    "dk": 0,
+    "pattern": "HKKH",
+    "slot_fibre_occurrences": 2215,
+    "used_categories": 90
+  },
+  "status": "PASS"
+}

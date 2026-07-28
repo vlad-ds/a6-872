@@ -1,0 +1,15 @@
+{
+  "configurations_with_live_redundancy": 16560,
+  "empty_region": 2,
+  "engine_sha256": "02fa0da2790320245c7cb83924f4326b7cbc64a54ced0ef42ffab5a738f5c230",
+  "kernel_count": 230,
+  "kernels_with_preterminal_carrier": 0,
+  "preterminal_carriers": 0,
+  "schema": "l2j1-empty-tail-independent-regression-v1",
+  "split_regions": [
+    0,
+    1
+  ],
+  "status": "PASS",
+  "type_count": 6
+}

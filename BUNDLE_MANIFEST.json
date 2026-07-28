@@ -1,7 +1,7 @@
 {
  "builder_sha256": "ef6076b68e05b2f8213d822250f9f1ef0eae3dbc455a1b812104e6a82d70bb62",
  "claim": "a(6) = 872",
- "file_count": 169,
+ "file_count": 445,
  "files": [
   {
    "bytes": 44,
@@ -18,11 +18,11 @@
    "sha256": "106b3211f641305db47ca35a30268768ce8c7600a464413154eb65d491671495"
   },
   {
-   "bytes": 21903,
+   "bytes": 28941,
    "mode": "0700",
    "path": "AUDIT.md",
    "role": "audit-matrix",
-   "sha256": "845cfcaf013d270d97f032be2ba1d5ab8f4b1921d4b287874175d5266f44051f"
+   "sha256": "95cefc78fbc8fdaf02ff39331c5d890754a41a50c26409a913e6544a76ae232d"
   },
   {
    "bytes": 1088,
@@ -32,11 +32,11 @@
    "sha256": "e29df13ec8ed917dd1d8b068e567d99eafd8074b2a459757253c3d07a383d201"
   },
   {
-   "bytes": 13037,
+   "bytes": 13217,
    "mode": "0700",
    "path": "CLAIM.md",
    "role": "theorem-statement",
-   "sha256": "9bcb8dc21c3c26bdbee62862f842f2de06feb2da845e9c558538d5e5999bf9a0"
+   "sha256": "5aee70caa3329cbdd480ecd2b61b107056060a38366dd34d926043db31feb018"
   },
   {
    "bytes": 4812,
@@ -46,11 +46,11 @@
    "sha256": "e567f2fcabae567fddbf708e6eedc58b52cc9ed4d08f8230ec86ca8354eb5990"
   },
   {
-   "bytes": 13808,
+   "bytes": 15291,
    "mode": "0700",
    "path": "GAPS.md",
    "role": "known-gaps",
-   "sha256": "193bec55971d9fc22201c2058b0b5541ceba52c3b89b10ce6f7e225995efacfb"
+   "sha256": "db8161b83edcd8988c891451072ef150a762d5cb2ff4c78eeeca922dab99cf30"
   },
   {
    "bytes": 1087,
@@ -75,7 +75,7 @@
   },
   {
    "bytes": 4860,
-   "mode": "0644",
+   "mode": "0700",
    "path": "README.md",
    "role": "other",
    "sha256": "07263e7fbf302f3bd25e63a52f5c4ebdbb4c9f66bcd00c0abb1aeac50b710a79"
@@ -347,18 +347,18 @@
    "sha256": "755d36805251216abc5c7429c3a1c43e65778eb893dbf56a0d64a6b59f768a3a"
   },
   {
-   "bytes": 8798,
+   "bytes": 12173,
    "mode": "0700",
    "path": "archives/BULK_MANIFEST.json",
    "role": "bulk-binding",
-   "sha256": "83984bc4dfc3c17cb4a838a59d9bde40c45d197b5ed0eb7653f586123f676b7a"
+   "sha256": "6be86199e2ee9ed363e97718a017f386f38e98b2a3956390847c16008bf16138"
   },
   {
-   "bytes": 10577,
+   "bytes": 12299,
    "mode": "0700",
    "path": "archives/INVENTORY.md",
    "role": "bulk-binding",
-   "sha256": "c21a118b2eb14495444d15b2ede88f7319e00aab4fa78cb4a943f71657169017"
+   "sha256": "a3fab1012c813514d1491a7a598e30621106f13a26f3ec9db729f5e90a4d1711"
   },
   {
    "bytes": 1972,
@@ -375,11 +375,172 @@
    "sha256": "b759d44f2e1d5499957b8021113f2969269e6358e2a00a505142333d3b937dcf"
   },
   {
+   "bytes": 7491,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/README.md",
+   "role": "adversarial-audit",
+   "sha256": "e14a9f7597e3d98673b63b31d743d81ece3e9f522c457d25a26f01ac320aed42"
+  },
+  {
+   "bytes": 2748,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/SHA256SUMS",
+   "role": "adversarial-audit",
+   "sha256": "99f588fed384ed5244278b04725cd90e49dfd08baa2806926741da7ce21b432f"
+  },
+  {
+   "bytes": 15913,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/audit_common.py",
+   "role": "adversarial-audit",
+   "sha256": "07e9980d2ef148f28450a0a802cdd25ff8eaa1632b9076e071d7462bd31b0e54"
+  },
+  {
+   "bytes": 11979,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/build_residual_projection.py",
+   "role": "adversarial-audit",
+   "sha256": "00c4dd8e7f71f7dac22442bfa4d49fb58f785e0d1f6ab89c15411f46684bbc36"
+  },
+  {
+   "bytes": 3892,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/case_layout_receipt.json",
+   "role": "adversarial-audit",
+   "sha256": "dd6c379035f24ccef0c9ccfaf49c2f9b3bb584ec74d3fa8c53d0c780d4442260"
+  },
+  {
+   "bytes": 16728,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/check_case_layout.py",
+   "role": "adversarial-audit",
+   "sha256": "2e0aad2714e7d9e5618d576dac42caa730eeb4f82f8799bf8365fc3637dc7cd3"
+  },
+  {
+   "bytes": 6950,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/check_component_kernel.py",
+   "role": "adversarial-audit",
+   "sha256": "88c78a7767a4e3449e9cb29b81ebeea89674b78bed8550f7235e820886c32480"
+  },
+  {
+   "bytes": 12771,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/check_residual_forest.py",
+   "role": "adversarial-audit",
+   "sha256": "d32ad903fe4a37a63be5d3c785fecd187f40d32cd5d972c3a51f10c37928eec4"
+  },
+  {
+   "bytes": 2600,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/component_kernel_receipt.json",
+   "role": "adversarial-audit",
+   "sha256": "313f586cbcb4ec4c98920b57865286b706ac56071305b678c7b154258a4d5a78"
+  },
+  {
+   "bytes": 3795,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/residual_forest_receipt.json",
+   "role": "adversarial-audit",
+   "sha256": "c602dec4ac84a6f2c5a2482d29eec5cb5eb9f18feb209856227599e8145a7d16"
+  },
+  {
+   "bytes": 6703,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/PRODUCER_IDENTITIES.md",
+   "role": "adversarial-audit",
+   "sha256": "d0a49d81b4cbc1ae3dec490a1845be8d9ca203d137432f1743ed6d51aca835d5"
+  },
+  {
+   "bytes": 16981,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/build_s3_catalogues.py",
+   "role": "adversarial-audit",
+   "sha256": "8a9a50626c8d86831611304575135b745b48296b529bafbdbf7994f23be6d24b"
+  },
+  {
+   "bytes": 4569,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/corrected_s4_one_d0_cases.txt",
+   "role": "adversarial-audit",
+   "sha256": "89e857846377007464f10156f512387655c09851ac9ecfa9c33bbb9671a7ee99"
+  },
+  {
+   "bytes": 7879,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/exact_forest_generic.cpp",
+   "role": "adversarial-audit",
+   "sha256": "a16cd5d4ae5f09888715c7325e02060c296fd888b142217bb158e23572200f31"
+  },
+  {
+   "bytes": 6778,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/forest_total1_rev.cpp",
+   "role": "adversarial-audit",
+   "sha256": "4981aae1c8ee454ec27b2dea5c5882133c4e5408c2231b0ee12a66bb2bfe15ea"
+  },
+  {
+   "bytes": 1412,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/historical_build_s4_one_data.py",
+   "role": "adversarial-audit",
+   "sha256": "87c9ed9391bc35609c147eb309a2400b76eea02f813c3e99b024018faad24aea"
+  },
+  {
+   "bytes": 3937,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/historical_one_colour_full_s5.cpp",
+   "role": "adversarial-audit",
+   "sha256": "df3dab342f201000719c52e11efcfa7b0f057d35bf29a165c28b4e4a9e17efe8"
+  },
+  {
+   "bytes": 4557,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/historical_s4_one_d0_cases.txt",
+   "role": "adversarial-audit",
+   "sha256": "40aa17fdb4a4eadd1b335f199276cde7d31591c476a160409306590be5a7382f"
+  },
+  {
+   "bytes": 118216,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/residual_projection.json",
+   "role": "adversarial-audit",
+   "sha256": "774cc8df39902463d0e0731233f3db1208573f306c37d59457cd4dbfc4731811"
+  },
+  {
+   "bytes": 18474,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/reverse_10_hkkh_emit.cpp",
+   "role": "adversarial-audit",
+   "sha256": "2e862272c97783a3ae9827400a40378cd624fd6eb352e68b9f8ba80647fb24b9"
+  },
+  {
+   "bytes": 3802756,
+   "mode": "0700",
+   "path": "audits/continuation_phase_fibres_20260728/vendor/s1_j2_x0_complete_release.zip",
+   "role": "adversarial-audit",
+   "sha256": "d60e93782109240d2042b131ae368d285ee4f36ab666e9e616cc2a5db76cf564"
+  },
+  {
+   "bytes": 809,
+   "mode": "0700",
+   "path": "audits/fable_review_20260728/README.md",
+   "role": "adversarial-audit",
+   "sha256": "f73cea5370249f8a65f53f197df63b2bf62b7db4b4992c85420e2127d42da714"
+  },
+  {
    "bytes": 9505,
    "mode": "0700",
    "path": "audits/fable_review_20260728/REVIEW_VERDICT.md",
    "role": "adversarial-audit",
    "sha256": "4e83cdbe2039c77c915712787ac0f0a170f9033c5bd6666cda3c72f92380587a"
+  },
+  {
+   "bytes": 1023,
+   "mode": "0700",
+   "path": "audits/fable_review_20260728/SHA256SUMS",
+   "role": "adversarial-audit",
+   "sha256": "688eb1026bf3b7e51d8d277cf9ddbe59f80695af607263ab5e561c02955051ba"
   },
   {
    "bytes": 9294,
@@ -515,11 +676,11 @@
    "sha256": "c1db01737887ec08860f4743ee546dcc0175ff80cea54197ef9cf7cb5ccb90fd"
   },
   {
-   "bytes": 5336,
+   "bytes": 5685,
    "mode": "0700",
    "path": "audits/redteam_1/reproduce_components_internal_splice.py",
    "role": "adversarial-audit",
-   "sha256": "96e7a1a703246daf6c9c852b4d66b79082f8980756fe41ec245864e73e0d28bf"
+   "sha256": "b3ad7424d318c5d7c66e86eb6da49da1cbb48a151fdff640e32ed4ef2c902edf"
   },
   {
    "bytes": 17661,
@@ -613,6 +774,1672 @@
    "sha256": "165486f0ed865ce25e22dff475335d6aa6336f7ff544c521eb4c9bd27ffc8f1a"
   },
   {
+   "bytes": 109357,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/CANONICAL_SHA256SUMS",
+   "role": "adversarial-audit",
+   "sha256": "9630b54b42ffed6f7847ee65eb40b74e094e5345b02fcec1fa886a615e3db12d"
+  },
+  {
+   "bytes": 8786,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/COLUMN_INVENTORY_FRAGMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "cbfacf51ba75b32730892f0cfb54120b327fb6981bec6fd0c7bb21a9468d87b2"
+  },
+  {
+   "bytes": 3560,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/EXECUTION_LOG.md",
+   "role": "adversarial-audit",
+   "sha256": "f23e495e750d4665347da6c65b91cbbd2cedab3379215c168c1bf21661788c5e"
+  },
+  {
+   "bytes": 8535,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/L3_INVENTORY_FRAGMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "b6f86a505a737b89bbffc0a0c9de6cd0fcac09a0f4152c0c61af4741ced69fe9"
+  },
+  {
+   "bytes": 11485,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/LEDGER_EDIT_SPEC.md",
+   "role": "adversarial-audit",
+   "sha256": "a9829d5c2d0c2037044b60be4c6ea1192a8deb8487309b3ec45f5194a8df755c"
+  },
+  {
+   "bytes": 29183,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/PRUNE_INVENTORY.md",
+   "role": "adversarial-audit",
+   "sha256": "aebddaf4b693417b30835c9cfbf6ef31f6a804a8a23fcbe7ebb4f2f43057ad3a"
+  },
+  {
+   "bytes": 1236,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/R0R1_INVENTORY_FRAGMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "e85b515bf3166e5c0f061fca22cca9b6a94451b0b8721e9a7a88b460c3402e98"
+  },
+  {
+   "bytes": 9382,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/REPORT.md",
+   "role": "adversarial-audit",
+   "sha256": "3c987da5e0c099c164f6e41c71429f24bab65ced2919f679c804416e7f13f8ea"
+  },
+  {
+   "bytes": 13601,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/RISK_D_INVENTORY_FRAGMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "e01b12ebbf59ad150be162e76c96f3f53968bb5b42ab08e78127f336eea49a62"
+  },
+  {
+   "bytes": 11113,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/RISK_D_L3_LOW_FRAGMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "34fc17b1a466a7f10aad33e0528eb86601d1b0da1c7eddff14b71763b93bd43c"
+  },
+  {
+   "bytes": 3006,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/RISK_D_L3_LOW_SHA256SUMS",
+   "role": "adversarial-audit",
+   "sha256": "7efe7b0d55e07b600ad0d81929ff6835220ba136853c13a3df6eb76704cce0a6"
+  },
+  {
+   "bytes": 9854,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/RISK_D_TWOCOLOR_FRAGMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "9fd3b6f7acb50c1ca6119bc04d8e8bee3d124d2bfacf493a225cba88a1608f8b"
+  },
+  {
+   "bytes": 26178,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/SHA256SUMS",
+   "role": "adversarial-audit",
+   "sha256": "9474fc7471042eb9b096bbc0662828866fe8881e6c23b95999b0594cc004a4a7"
+  },
+  {
+   "bytes": 2494,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/TASK1_SOL_A_ROUND2_CROSSCHECK.md",
+   "role": "adversarial-audit",
+   "sha256": "13e514c7784915d24ab6240222280377eb05da6acb0536abf30bc41dc1ca4d0e"
+  },
+  {
+   "bytes": 1649,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P01A-CHAIN-BUDGET.md",
+   "role": "adversarial-audit",
+   "sha256": "d38f4598eb2350ea6607efbff24ec4e4a7447f6aa908a2f9139a2c39ae645d62"
+  },
+  {
+   "bytes": 1669,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P01B-CHAIN-DISJOINT.md",
+   "role": "adversarial-audit",
+   "sha256": "3a0fd63a9e362c6cb4a220fad65b52e06ed406b6e89396ca7afcf76923d32a35"
+  },
+  {
+   "bytes": 1424,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P01C-ENDPOINT-MODE.md",
+   "role": "adversarial-audit",
+   "sha256": "2792192d292246d968c8fce9b14d8f6f34e860dc79390baf394bf71d9ccfa431"
+  },
+  {
+   "bytes": 1574,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P02A-LAYOUT-RESIDUAL.md",
+   "role": "adversarial-audit",
+   "sha256": "942fedea76440486186b013a1e6368ee6ca9d773edfa7f4dfd85d2e56101c1a8"
+  },
+  {
+   "bytes": 3290,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P02B-NO-LAYOUT-GEOMETRY.md",
+   "role": "adversarial-audit",
+   "sha256": "c399ce9eed0c0aae07d63ad14ebd1f00ce434577a7dafa9b9816dcd9c8b538bb"
+  },
+  {
+   "bytes": 1492,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P03-RECORD-IDENTITY.md",
+   "role": "adversarial-audit",
+   "sha256": "e9bbf1d20b34e2cb96b52c341c150f2613b7d996dc0e883897dc88594e352a61"
+  },
+  {
+   "bytes": 1499,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P04-CATEGORY-INTERN.md",
+   "role": "adversarial-audit",
+   "sha256": "71f719446ca6cc3b341f595c94c3acf25fec06d1119b7774974aaba8fc5e412c"
+  },
+  {
+   "bytes": 1446,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P05A-BETA-J-CAPACITY.md",
+   "role": "adversarial-audit",
+   "sha256": "93098524a8dc617610cff896468628e092593630a16f540ed1ea15c971a7747c"
+  },
+  {
+   "bytes": 1274,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P05B-BETA-JMINUS1-CAPACITY.md",
+   "role": "adversarial-audit",
+   "sha256": "45d22f0eb8ab979726ec470d51aa3ecf8330772a69f5a31b9a484f01f51228d5"
+  },
+  {
+   "bytes": 1545,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P06-FIRST-STATE-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "a95020991e7d75d7ad032a0ed80f2ed7b0b1260857c8e205fb1d8de651cc126f"
+  },
+  {
+   "bytes": 3634,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P07-COLOR-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "950a983c8f20e78dd6e09fc22eceffe75f8d752e4154a0c19978f92324336dc0"
+  },
+  {
+   "bytes": 1420,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P08A-REVERSAL-ANTIISOMETRY.md",
+   "role": "adversarial-audit",
+   "sha256": "4f01155f3045562a2958d883c06204a79625e127d129fd994382e8824bdba391"
+  },
+  {
+   "bytes": 1199,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P08B-REVERSAL-BRANCH-MAP.md",
+   "role": "adversarial-audit",
+   "sha256": "814d43894d6a58d92e7a3b50a266c91785186cff8891a75e10637b25ac71391c"
+  },
+  {
+   "bytes": 2656,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P09A-S7-FOUND-EARLY.md",
+   "role": "adversarial-audit",
+   "sha256": "7f9c88b7498d7f1b8be91e820c21db19bf1cc7d4e2e5d4413c675d78854512cd"
+  },
+  {
+   "bytes": 1193,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/G2-P09B-S8-FOUND-EARLY.md",
+   "role": "adversarial-audit",
+   "sha256": "dd60298a36b7f2a5cd4355b2ff52b4ab51beb698489f7b033cb6973e3c0354b5"
+  },
+  {
+   "bytes": 2247,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-CASE-RESOURCE.md",
+   "role": "adversarial-audit",
+   "sha256": "2817fb1cd85954184dc470efb33f5087d55de8815b6a2cfb43cfa6dcf5fbee1d"
+  },
+  {
+   "bytes": 2298,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-CLEAN-EXTEND.md",
+   "role": "adversarial-audit",
+   "sha256": "8d4f8567599d34208d36f22d022dd27bd6355670582c93c25e09a320ceb9b1b8"
+  },
+  {
+   "bytes": 2386,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-DIRECT-JOINS.md",
+   "role": "adversarial-audit",
+   "sha256": "cd94ea816d8ee8a00e6da3dbfdda47f24c0c7278393c53ce75d52f3d6fe66aa4"
+  },
+  {
+   "bytes": 1832,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-EMPTY-CATEGORY.md",
+   "role": "adversarial-audit",
+   "sha256": "1cca62312db45c7db3b1cc93c0322e440b3f32aeb844d11f5020d476dcdc880e"
+  },
+  {
+   "bytes": 2440,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-FOURFULL-ENDPOINT.md",
+   "role": "adversarial-audit",
+   "sha256": "cf07cc224f1d6d14afe50c0ca8164f191519f75a23bde87a613b46236583a81a"
+  },
+  {
+   "bytes": 2031,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-JOIN-CACHES.md",
+   "role": "adversarial-audit",
+   "sha256": "d1c1a4a4a26769a1b38c0573d03478ebf1bd4f5225b421c27dff3a3849b81b86"
+  },
+  {
+   "bytes": 2023,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-KERNEL-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "5a4316572002e5086a7fe48e91bfa56bba232e43415b21658def8fde9ba39523"
+  },
+  {
+   "bytes": 2234,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-KERNEL-LOOPPAIR.md",
+   "role": "adversarial-audit",
+   "sha256": "5d022313a5ebaede4da1fd030bd1c87168e016450696687d4787ab9c3ab06bb2"
+  },
+  {
+   "bytes": 2235,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-KERNEL-STRATUM.md",
+   "role": "adversarial-audit",
+   "sha256": "18dfbc6aa0511136f3f51f68f00c1629f146c3405de717a7b027c9ebdf2a25a4"
+  },
+  {
+   "bytes": 2159,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-LAYOUT-CACHE.md",
+   "role": "adversarial-audit",
+   "sha256": "f8c726fd209fa01eb311902a9d457109af79b6a82e9e81208b0bda115181c0bc"
+  },
+  {
+   "bytes": 2175,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-PATH-COVER.md",
+   "role": "adversarial-audit",
+   "sha256": "ea4908f46d4c083373a4e2aab874cfe908f5a01fcb63909d31f1a03fa831f6c3"
+  },
+  {
+   "bytes": 2239,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-PATH-ORDER-NORMALIZE.md",
+   "role": "adversarial-audit",
+   "sha256": "57e190f167864cc71cff753ade3b5bfe384e70f389c6e4dfe422121003e97d3d"
+  },
+  {
+   "bytes": 2215,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-PROPER-TRANSITION-ONLY.md",
+   "role": "adversarial-audit",
+   "sha256": "db7bba67d6af47c8b8298c7f18e4edb745e7ab0d8b2dfac9bcc1f2d3377b9e83"
+  },
+  {
+   "bytes": 2067,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-SK-EXCHANGE.md",
+   "role": "adversarial-audit",
+   "sha256": "66d7739b996a5d8fdb53b8628fa8da760c8f51ed9f37672d9a148442fee40e1c"
+  },
+  {
+   "bytes": 2041,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-T4-LAYOUT-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "5fb45cd237826677b6bb4a6bbf08b7c3c609c0e44efa06a4dd7cb275dff0a69d"
+  },
+  {
+   "bytes": 2384,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-TERMINAL-EARLY.md",
+   "role": "adversarial-audit",
+   "sha256": "d46da8c1f32bf9330fbbb74e09676b9a961e512ff386e6b0d598910aabd20675"
+  },
+  {
+   "bytes": 2159,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-J3-TWO-SHAPE-JOB-DROP.md",
+   "role": "adversarial-audit",
+   "sha256": "b74958ff410ecfd324ec8249b11c500c35ac04055eec4736ab6c03cc9ccaa0ad"
+  },
+  {
+   "bytes": 5719,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-CHECKPOINT-SKIP.md",
+   "role": "adversarial-audit",
+   "sha256": "3324466e1caf333d7d6fc47aa0a3195c04aca8351580923ee9e0ed52eba49fc5"
+  },
+  {
+   "bytes": 1344,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-CHOICE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "e3b65d9e3a3b72d6222d1b0e49b402770fb314a8fb45a17cca25f2926d5f014d"
+  },
+  {
+   "bytes": 2109,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-COMPLETION-GROUP-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "f3e8a607a485eba1d28e1f36e9ef4230d48421dbf666200fc6bf81fc36175168"
+  },
+  {
+   "bytes": 1816,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-COVER-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "5265b9e816581395a80b1349b965ba95ef68b85c4f66e31c1af45f75701deb59"
+  },
+  {
+   "bytes": 1599,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-DP-STATE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "f4869d8859d5cda5eae6625df55d258bd31b111e00c9b83a046d9dc3206f49fe"
+  },
+  {
+   "bytes": 1654,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-DP-SUCCESSOR-GATES.md",
+   "role": "adversarial-audit",
+   "sha256": "8aa68c6a8263aaa8a26dcfa32118df02b99c74f4b06e9949e07640716f1ac88c"
+  },
+  {
+   "bytes": 1402,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-DP-TERMINAL.md",
+   "role": "adversarial-audit",
+   "sha256": "66e7529835007bc4e859c08264b26064c37fe30188bde8df23e48ea3c0c9edcd"
+  },
+  {
+   "bytes": 1649,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-H2-BRANCH-SHAPE.md",
+   "role": "adversarial-audit",
+   "sha256": "230807af0076cc3d581f4e96c0d5425fea5b344780a007f01ca17dcb46d44e13"
+  },
+  {
+   "bytes": 2993,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-H2-EARLY-WITNESS.md",
+   "role": "adversarial-audit",
+   "sha256": "54afb669a798dd30a38add5309fea0ab9ab426d74965e4a6e3cfb7021d8dbe31"
+  },
+  {
+   "bytes": 1551,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-H2-PACKET-BOUNDS.md",
+   "role": "adversarial-audit",
+   "sha256": "4c70a03bfead972b8a8be06a7e03eb1da64afdb7a6ec2536a309d65ebbdeac0a"
+  },
+  {
+   "bytes": 2033,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-H2-PACKET-COLUMNS.md",
+   "role": "adversarial-audit",
+   "sha256": "472f0d0dcc78715b8ded7e43cf39fe5893492f28c26dc663bedb71956d3f15a1"
+  },
+  {
+   "bytes": 2108,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-H3-SWEEP-PRODUCER-GAP.md",
+   "role": "adversarial-audit",
+   "sha256": "01e235fbfdd90f151ea7ccfde629adc12f4511033dc942f3793ecdb9cef87ed0"
+  },
+  {
+   "bytes": 1561,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-LOCAL-MATCHING-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "90a7c2a4080b242d4a68cd927958976278f824ee5fc8d337c1f7ef4645d1e466"
+  },
+  {
+   "bytes": 2021,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-LOCAL-PATH-FACTOR.md",
+   "role": "adversarial-audit",
+   "sha256": "b417ef01a5c143308d8976c5f661fa12f70374046f9f2c97af84d931e76cefd5"
+  },
+  {
+   "bytes": 1485,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S2-OPTION-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "6af851402c0123c4fdb46ab3ba7fae1369184a4b2fb6e33321b3c4c76ff282c3"
+  },
+  {
+   "bytes": 1902,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S3-BETA1-COMPONENT-PORTS.md",
+   "role": "adversarial-audit",
+   "sha256": "79aada99c1d80789e329f89abca3c06e8dffd9288440f6d5194203f3f2a68e6c"
+  },
+  {
+   "bytes": 1620,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S3-BETA1-KERNEL-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "85636787f70552b5992a03dfc5390342b9880d4cae4079da2ac1f769d235e0d6"
+  },
+  {
+   "bytes": 2044,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S3-ENTERED-COVER-ENUMERATION.md",
+   "role": "adversarial-audit",
+   "sha256": "be863c2b6b8ea476d5dd13240b3e5532089f2851cf8b9b8fd3fabef5f11fe43a"
+  },
+  {
+   "bytes": 4862,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S3-PACKET-KEY-DIGEST-IDENTITY.md",
+   "role": "adversarial-audit",
+   "sha256": "667a4f27c464ce06cfe9efe14998b76e8eff9c6c2296afd7c04ad0a31bd20326"
+  },
+  {
+   "bytes": 1609,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L1S3-RIGID-SKELETON-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "65657f5bad56991e77e092030363b454ab3a75e90e74a0715d1a0a0e2040035e"
+  },
+  {
+   "bytes": 1031,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-BETA1-UNICYCLE.md",
+   "role": "adversarial-audit",
+   "sha256": "a43ddac3a92f13c5b537a48fc0989c46cefbc54c2d1bc052dd42f47a52bf7ae6"
+  },
+  {
+   "bytes": 970,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-CHAIN-BUDGET.md",
+   "role": "adversarial-audit",
+   "sha256": "dddd45bea8bc4344ca4fb50b44648750287ee233782d5215c67169f0ac09a389"
+  },
+  {
+   "bytes": 913,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-CHAIN-RECORD-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "198d032d17050ce7ffcadf8f81dd43fd9825b5257b3fc64aa96228a427ea4d3c"
+  },
+  {
+   "bytes": 1596,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-EMPTY-TAIL-UNREACHABLE.md",
+   "role": "adversarial-audit",
+   "sha256": "7c2bffea0d933d4767308acf681dde6dd720e0012218e5ace8837df87b31418b"
+  },
+  {
+   "bytes": 1245,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-EXACT-TREE-EXPANSION.md",
+   "role": "adversarial-audit",
+   "sha256": "56794f68182ec63b1be07955ccb7956ec5cd9f9045be7f3e9a6f063cabd0d94b"
+  },
+  {
+   "bytes": 936,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-FOURFULL-MODE.md",
+   "role": "adversarial-audit",
+   "sha256": "c91bbc80c80d04479c3155cce6c7d4d3741f62cfc315257bf67a495474bf3385"
+  },
+  {
+   "bytes": 5379,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-HASH-EXACT-COMPLEMENT-SCOPE.md",
+   "role": "adversarial-audit",
+   "sha256": "06ae9296da56333e4e49fe171f727566aa9674a975c05aa6d7708a1052bdf394"
+  },
+  {
+   "bytes": 937,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-KERNEL-NORMALIZATION.md",
+   "role": "adversarial-audit",
+   "sha256": "d09cc10dc1e927d10fcaa5478793d8728d5cab2c3ea0a89bc9534d9804b0cad4"
+  },
+  {
+   "bytes": 977,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-KERNEL-PATH-COVERS.md",
+   "role": "adversarial-audit",
+   "sha256": "ea2a9d360457de76b74dc300fc6e6d007d382a3764db19b3163b12acfa59829e"
+  },
+  {
+   "bytes": 970,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-LAYOUT-RESOURCE.md",
+   "role": "adversarial-audit",
+   "sha256": "5635768bd5d484e3ec4cc609d7098d116f11befacb96f0207df739f949b41223"
+  },
+  {
+   "bytes": 1035,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-MASK-SEAM-FILTERS.md",
+   "role": "adversarial-audit",
+   "sha256": "8c45ae56d57b6f5a988e40e5e07c58683a71cf3b6509b29eef0e271e25d0b8df"
+  },
+  {
+   "bytes": 777,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-POSITIVE-EARLY.md",
+   "role": "adversarial-audit",
+   "sha256": "d9acb6e2fc4cfcab24f0c54c11d578978796bd4dde0f60323407d998a9d718d7"
+  },
+  {
+   "bytes": 871,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-R1-CONSTRAINT-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "9dce512ee4243405ee018ce546412f34248d95e7f63eaae2099157f4490a9a3d"
+  },
+  {
+   "bytes": 1042,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-R1-MANDATORY-SUPPORT.md",
+   "role": "adversarial-audit",
+   "sha256": "efe498b2d628a23c3b54b44b74e037584266213dffd27e9be42c242487a56aa7"
+  },
+  {
+   "bytes": 1322,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-REPLAY-SHARD-COVER.md",
+   "role": "adversarial-audit",
+   "sha256": "7b0836b341a882903b95e485fa5221fab02587cd03620150df23a33cbd14fbc9"
+  },
+  {
+   "bytes": 4526,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-R0R1-COMPLETE-TYPE-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "25e953b25107d65ce77b76d729be1b30c6ddbbc964e0a77cc630061db5fa0c51"
+  },
+  {
+   "bytes": 4136,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-S3-EMPTY-REGION-DROP.md",
+   "role": "adversarial-audit",
+   "sha256": "244909863b6caeffc691955d039d7c327a8b2c6a2018f90edd62499085b7122d"
+  },
+  {
+   "bytes": 4332,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-S4-CASE-ARITY-STREAM-DROP.md",
+   "role": "adversarial-audit",
+   "sha256": "4213abcdbef31d046bbd8b217d5c1b309322aab9db3c47d20bac1bfcfb15d5a7"
+  },
+  {
+   "bytes": 4638,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-S5-FULLFULL-OUTER-EMPTY-DROP.md",
+   "role": "adversarial-audit",
+   "sha256": "7d39fc12b120b2daafb3cc5c05958787f295d06230739828b2b6e99329a693eb"
+  },
+  {
+   "bytes": 3936,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P1-S6-FULLFULL-OUTER-EMPTY-DROP.md",
+   "role": "adversarial-audit",
+   "sha256": "060daece8959eba209f28b640060d3696c41fedaa9caab33f3247846d3bab306"
+  },
+  {
+   "bytes": 1630,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-ENGINE-ALLOWED-LOOP-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "a4f6425d37a17d13dff32e6f2303c22f401c75945a09cdbc2dec62610b34581a"
+  },
+  {
+   "bytes": 1367,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-ENGINE-COVER-CACHE.md",
+   "role": "adversarial-audit",
+   "sha256": "5db505b03b79af14d8834477f5106f5f87720949d3cda950d31c32f784fa2d23"
+  },
+  {
+   "bytes": 1330,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-ENGINE-LOOP-CAP.md",
+   "role": "adversarial-audit",
+   "sha256": "01dd2fb625a000898ea5fb41ffbb5e121425268e29eae8070a2de0c59dd9fb88"
+  },
+  {
+   "bytes": 1428,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-ENGINE-PATH-LABEL-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "4b6133f5adc3680b59aa591554bcfbd33769ef74e9ac7b247ee8a193a64b7689"
+  },
+  {
+   "bytes": 1589,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-ENGINE-STRUCTURAL-CACHE.md",
+   "role": "adversarial-audit",
+   "sha256": "78d919cdf21152212a96856c4950859926613a8fbd82a40f83effbad768d02ba"
+  },
+  {
+   "bytes": 1609,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-CANONICAL-ROOT-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "39223fd583c39af9153d22cb4056c9075e5b242a3f5c0fe57d67d70acf2efa5e"
+  },
+  {
+   "bytes": 1888,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-CONNECTED-ATTACHMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "8785c5d6c7520d44df6412f6b0cb1cd3a75d68117a9ee8f0140a52eed16120aa"
+  },
+  {
+   "bytes": 1334,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-EMPTY-FRONTIER-STOP.md",
+   "role": "adversarial-audit",
+   "sha256": "83e8168ea5de6ae6832bbca3643d50eb92d06e840ede6c9ffbdd934b214df18e"
+  },
+  {
+   "bytes": 1257,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-EXPANSION-ELIGIBILITY.md",
+   "role": "adversarial-audit",
+   "sha256": "5da031d5efb8831b24cb22bf25edf3d832c8798b178396baba33c96472613565"
+  },
+  {
+   "bytes": 1432,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-FINAL-EDGE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "64c3d8a3bfcaebd40defe15ea2d4e4b842b075fea87f67d04f1dff7405273666"
+  },
+  {
+   "bytes": 2199,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-FROZEN-STATE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "27af8a16228c76495528e475cc9ac2a638afd8206bed1fe201580ad8dee01653"
+  },
+  {
+   "bytes": 1857,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-RESOURCE-FEASIBILITY.md",
+   "role": "adversarial-audit",
+   "sha256": "b9c4c0f339c59e60c980bfd53bb101cd6d87b32579b3c940cbe3914e62d70695"
+  },
+  {
+   "bytes": 1331,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-ROOT-CONSTRAINTS.md",
+   "role": "adversarial-audit",
+   "sha256": "a009ade1758ed1674349e3ad39d07ec9e1690ef9e0057147e689113fb4de0a86"
+  },
+  {
+   "bytes": 1421,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-SUBSET-DEFICIENCY.md",
+   "role": "adversarial-audit",
+   "sha256": "7ca64635437de44f44306e918121b58dddd5a3299324b0bf1ff993dfbe2c07b7"
+  },
+  {
+   "bytes": 1173,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-GENERATOR-TERMINAL-CONSTRAINTS.md",
+   "role": "adversarial-audit",
+   "sha256": "18b9cbfac6417fc79208fa2904ba0822de6040f1c5b30779c65633ceb61404c3"
+  },
+  {
+   "bytes": 1383,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-METRIC-COVER-DEDUP-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "c6c2c22ad60074acbbcaf2f53509d750055721190dbbdb2518604ff7c17dc032"
+  },
+  {
+   "bytes": 1319,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-METRIC-LINK-COUNT-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "025577957ff3316874f7c4ca01cfd8faba2288e66501c45cdb482887987d8210"
+  },
+  {
+   "bytes": 1392,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-METRIC-PATH-INVARIANTS.md",
+   "role": "adversarial-audit",
+   "sha256": "d20cd07fb6f33db9410cb90086d1af22ebf00ea2d3abd174df743e42340bd1ac"
+  },
+  {
+   "bytes": 1250,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-METRIC-TRANSITION-TARGET-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "efd58b8270b903051f439a0f119f27f720e545f62d524eecbfcac65f4a75f91f"
+  },
+  {
+   "bytes": 2162,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-ADJACENCY-TARGET-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "d9a4d5edbcd91afc041bd0d46e6986896a3ae9675745d923f498075ec749fc7d"
+  },
+  {
+   "bytes": 2863,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-BUNDLED-TWO-PATH-COVER.md",
+   "role": "adversarial-audit",
+   "sha256": "411d27f54cc8cb403d01c586ef7e78246283d872db526db9aa420e3eb2a3bc76"
+  },
+  {
+   "bytes": 1991,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-COMPLETE-VERTEX-COVER-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "5a166912456b2ec1ca63f1c120c449ebec4b1c2f308bbb1082169c4e0a4935fc"
+  },
+  {
+   "bytes": 1429,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-COMPONENT-SEEN-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "ec07729f322d19506aaaac0395653e18bd8209355c8d220a9aa19d5622c1a90e"
+  },
+  {
+   "bytes": 2145,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-COVER-RECORD-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "e252076d178b51485076c16a7ad06d4d6ba84697f8d071a55c6cd1d8fb40d676"
+  },
+  {
+   "bytes": 1982,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-CYCLE-REJECTION.md",
+   "role": "adversarial-audit",
+   "sha256": "11cc5dcfd4241f21fd3884ba16d3c61d66a43521a2a42a7042ed7059a737f6c0"
+  },
+  {
+   "bytes": 1894,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-EXACT-LINK-COUNT-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "601e0505ff97ece78c879a8a421467644d96bbb1a2fcff8ed41ee8e7d1580d03"
+  },
+  {
+   "bytes": 1768,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-FIXED-PORT-AND-WITNESS-STOP.md",
+   "role": "adversarial-audit",
+   "sha256": "7cfe4d63129d06327ab0d38c938098398b77b19278e643d7adbd218e3ee92309"
+  },
+  {
+   "bytes": 1980,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-INDEGREE-ONE-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "9435dfa5be6fc39e02813771e39541ffb5171886333fa5bffb2b56345a7bb9e1"
+  },
+  {
+   "bytes": 2156,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-LINK-COUNT-REACHABILITY-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "e162aedb728244734370ecfd308cd64adbad16f4783a11bae00282d95acfc0f2"
+  },
+  {
+   "bytes": 1834,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-ONE-HOLE-FEASIBILITY.md",
+   "role": "adversarial-audit",
+   "sha256": "abba4097d4e07b4bdf86c0e7effdb8276cf6903aa9b345b06b519fc445731263"
+  },
+  {
+   "bytes": 1498,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-ONE-HOLE-TREE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "04ced99a488e30107d02dd665b1492e14e0d0a4bdd3d823d882ab76809af6573"
+  },
+  {
+   "bytes": 2010,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-PATH-LABEL-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "29118ab0a54d8ca924ccacec8e18420f3b6ca81cefedfadd0df989e23829af26"
+  },
+  {
+   "bytes": 1916,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-REPEATED-VERTEX-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "d48f82b429dba112491e2e139c68e1ceb02da291d71ac9ec5c0a84c4b620a214"
+  },
+  {
+   "bytes": 1582,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-SUPPORT-CANDIDATE-COST-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "c74d1e0b1d1bbc6b617d55687982ffc06e231cfaa1b28ca3c25248933539b642"
+  },
+  {
+   "bytes": 2024,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S10-TWO-START-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "d7300040407e54c532eb92ba3cf7823f9a1768366c04a7833473fb0d3ccbdaf0"
+  },
+  {
+   "bytes": 1450,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S11-PARTIAL-CONFLICT-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "d63065d6c1437838f0443ce177e5bd3c99a6f29fa8c80f25b9def8d0aa0dbacb"
+  },
+  {
+   "bytes": 929,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-A2-BOUNDARY-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "9cda95e28c8ae84cb1d92cf09782da39fae70cfa18bc98ab67e2462d4c62498b"
+  },
+  {
+   "bytes": 1707,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-CONFLICT-COST-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "a852d93bd76b0bca97590c2f618d940969ae4fd562ce931ff04f16b487076f28"
+  },
+  {
+   "bytes": 1961,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-ELIGIBLE-ROOT-REQUIRED-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "b7a548a082481430bd22b71e696e48aa46aff171df438d81717fd09e73d4e0d2"
+  },
+  {
+   "bytes": 2169,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-FRONTIER-STATE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "7b1d20095a5666fc23de7172182a2cde94a1207d1ca9eb8fb7f922c340527a69"
+  },
+  {
+   "bytes": 2102,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-FULL-TREE-EXPANSION.md",
+   "role": "adversarial-audit",
+   "sha256": "42da76b63863eaf68c7e1eee697139142d2cdcc45592f44c117cf166706f9462"
+  },
+  {
+   "bytes": 1145,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-NONEMPTY-MIDDLE-INVARIANT.md",
+   "role": "adversarial-audit",
+   "sha256": "4c8f67224dc6f80ff4b70c8705521448e21731f61221516b96594741eba19b3f"
+  },
+  {
+   "bytes": 916,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-R0-BOUNDARY-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "26aed758d4ca15163d2e1c7fa474f3b0d3e6f6ba3593f305e9d47f68d2cf9128"
+  },
+  {
+   "bytes": 982,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-R01-DISJOINTNESS.md",
+   "role": "adversarial-audit",
+   "sha256": "69a0aae10e0fc20eae593e9efd5a78b85974e97b24120a4179f7fe8f2f2d5c7f"
+  },
+  {
+   "bytes": 1530,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-R2-CACHES.md",
+   "role": "adversarial-audit",
+   "sha256": "ce878e8059077462c58ef4485e3f6f98a6263515294c2240770cfc48d741b55e"
+  },
+  {
+   "bytes": 1144,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-R2-DISJOINT-BOUNDARY-GATES.md",
+   "role": "adversarial-audit",
+   "sha256": "7ca720f6d69207734b3d82d874821c4db07dcc8cb941613e548d27422af2fe5a"
+  },
+  {
+   "bytes": 1230,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-R2-ELIGIBLE-FULL-LOOPS.md",
+   "role": "adversarial-audit",
+   "sha256": "bf0f4e13250ff464c11c511e2b046b590a428b7b774e1e400546387b3c4d1ed7"
+  },
+  {
+   "bytes": 1473,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-R2-PORT-GATES.md",
+   "role": "adversarial-audit",
+   "sha256": "84fc4ea3d4cd65d2a561843a2cfe2eff77a303728bf5c602bf541517573dd67b"
+  },
+  {
+   "bytes": 2077,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-REQUIRED-LOOP-OUTPUT-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "9e7abb9f884c5352e01ab950bc4ba8d3c0606249bb1318ea7fd913d6e28c7a63"
+  },
+  {
+   "bytes": 1885,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-TEN-LOOP-CAP.md",
+   "role": "adversarial-audit",
+   "sha256": "37a9581be40ae919cf3ca4e3091a5ac7e7f42aed6ffd266e588208a89e86ea1f"
+  },
+  {
+   "bytes": 2100,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-UNIQUE-ATTACHMENT-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "da120e007322243fb8064d477d585854e428475660dbb0c20081876341a6805a"
+  },
+  {
+   "bytes": 1931,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-S9-USED-LOOP-SKIP.md",
+   "role": "adversarial-audit",
+   "sha256": "931f929486fdfe6a6c7a7dc65138555d4f066b81e3a0a44c40cc3b5d80224011"
+  },
+  {
+   "bytes": 1653,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P3-L3-SUPPORT-MANDATORY-BOUNDARY-CONFLICT.md",
+   "role": "adversarial-audit",
+   "sha256": "7b97b100043c7798e9b04b5a21e7fd0a4f9613d0d38107a3258cb349b20f2f3f"
+  },
+  {
+   "bytes": 1866,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P4-R0-CLEAN-OVERLAP-GATES.md",
+   "role": "adversarial-audit",
+   "sha256": "92080f0166b2a831d12c005fb106d236bbfec5c65d7db0ed3f52304e01c4a559"
+  },
+  {
+   "bytes": 1610,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P4-R0-PORT-WEIGHT-GATE.md",
+   "role": "adversarial-audit",
+   "sha256": "c39f0a49d7562767cdcf8dbcdffe4bb1bb4c10b734facc1a45af224601fe559c"
+  },
+  {
+   "bytes": 1769,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P4-R1-OMEGA-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "16f023713e6f761280bf9091dc79d3262d555b730767b2f39f4bfff1917dc7b0"
+  },
+  {
+   "bytes": 1635,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P4-R1-OWNERSHIP-COLLISION-GATES.md",
+   "role": "adversarial-audit",
+   "sha256": "d94df0816e450c710cbaf624c61854fe7f786b2b8ce4907e570bbdaebaf2c6d5"
+  },
+  {
+   "bytes": 1821,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/P4-R1-SCHEMA-SUPPORT-GATES.md",
+   "role": "adversarial-audit",
+   "sha256": "37270490acfd199ab1d1c0bd352b04c189a8f4900c09d6c164b15ac514564ed3"
+  },
+  {
+   "bytes": 3540,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-01-SINGLETON-SPLIT-CAPACITY.md",
+   "role": "adversarial-audit",
+   "sha256": "584719658edc91913b928f9d02e534d34d2f1ce5c5005dd65d6b8a53dfec1dc5"
+  },
+  {
+   "bytes": 3536,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-02-ANOMALY-DEFICIENCY-CAPACITY.md",
+   "role": "adversarial-audit",
+   "sha256": "663630dc9c65dfbd2f8bbd510df30086fd7426a491953d40e68ea41848fe31d0"
+  },
+  {
+   "bytes": 3345,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-03-SURPLUS-SHAPE-ENVELOPE.md",
+   "role": "adversarial-audit",
+   "sha256": "698d2afc9b064799efbdfb3a11c70f095db97b048a111e1ec1c4d8880cec7e5d"
+  },
+  {
+   "bytes": 3276,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-04-BETA-BRANCH-DISPATCH.md",
+   "role": "adversarial-audit",
+   "sha256": "7d3af54a9a528dc5f3f864d7c7958e7c85bf3a5bf36a1fc9353d69f129b5601e"
+  },
+  {
+   "bytes": 2568,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-05-CLEAN-CHAIN-RESOURCE-BOUNDS.md",
+   "role": "adversarial-audit",
+   "sha256": "7bac094a3e9df9d441d7ffb17cab00f43ba5e809c4093dbe013b5833fd7c99ac"
+  },
+  {
+   "bytes": 2095,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-06-CLEAN-CHAIN-DISJOINTNESS.md",
+   "role": "adversarial-audit",
+   "sha256": "7182367a4893b5eb12066bf3355881fdc439c4e15d96f7c06a159a87f781897a"
+  },
+  {
+   "bytes": 2161,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-07-CLEAN-CHAIN-RECORD-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "165168df1459b954bfed41685e047c17046d430a83d1d24c5441cb885c557b26"
+  },
+  {
+   "bytes": 2377,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-08-LAYOUT-CAPACITY-AND-EMPTY-REGIONS.md",
+   "role": "adversarial-audit",
+   "sha256": "c964c418024f22c47d8b10f6725d14d3e4ff4f2a1bd9c6efe672f43d860e5619"
+  },
+  {
+   "bytes": 2467,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-09-ORIENTED-LIST-CACHES.md",
+   "role": "adversarial-audit",
+   "sha256": "cf3fac7f995ebd7383451796d2856231aafb07250c1010bb2252710885257dbf"
+  },
+  {
+   "bytes": 2268,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-10-JOIN-PORT-AND-DISJOINTNESS.md",
+   "role": "adversarial-audit",
+   "sha256": "2bdafa45445c6db1b311dda7d7f03c9fbfd21143f323944eda4f2a1de649d27e"
+  },
+  {
+   "bytes": 2633,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-11-EXACT-COMPLEMENT-LOOKUP.md",
+   "role": "adversarial-audit",
+   "sha256": "b9bbf3548110af25f94f876f33c25944c54948006f5711331ce739b47d2e754e"
+  },
+  {
+   "bytes": 2052,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-12-JOIN-PROJECTION-INDEX.md",
+   "role": "adversarial-audit",
+   "sha256": "5aa9d088cedd31f226bcb314b882d9d7190174dd84db8b51af5d8fbc598d61a0"
+  },
+  {
+   "bytes": 2224,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-13-POSITIVE-EARLY-STOP.md",
+   "role": "adversarial-audit",
+   "sha256": "61e33bf27dd5ae433ccd23a6c5d4d137a88217237359c2674e049bb83403d4c9"
+  },
+  {
+   "bytes": 3525,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-14-CATALOGUE-ROOT-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "186ed7a2785a37a32fe9cb250699019e7816922b80e645f9d3dac0d5b3535d9f"
+  },
+  {
+   "bytes": 2734,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-15-CATALOGUE-STATE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "026f27bf93b3666d824e4e38b8fb79aea385f84ddb43a80cbbb0ea34628b35fe"
+  },
+  {
+   "bytes": 2649,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-16-CATALOGUE-RESOURCE-BOUND.md",
+   "role": "adversarial-audit",
+   "sha256": "26f9c32a2361604eb3522712865137f8ed3aa334f525002b2b2c078dca94d7b5"
+  },
+  {
+   "bytes": 2674,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-17-CATALOGUE-CONNECTED-ATTACHMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "67f950211e96956c59501eb8ed2e29a5c8707cb7ca006bd345e2496998759150"
+  },
+  {
+   "bytes": 2458,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-18-CANONICAL-REMOVABLE-LOOP.md",
+   "role": "adversarial-audit",
+   "sha256": "eed2702359dd2021e8861be8714a8c4de943d03e4893595e38fbf10fec9c2193"
+  },
+  {
+   "bytes": 2588,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-19-METRIC-TRANSITION-TARGET-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "cf48cad8fb7c8f48ba5114d1d7f425ec6b8c692eeb2ba53cbe468a257f322d0a"
+  },
+  {
+   "bytes": 2917,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-20-PATH-COVER-FEASIBILITY.md",
+   "role": "adversarial-audit",
+   "sha256": "03d2681f212255ab15d0f1d865c872b40a3cce7b3434fdfbb586e88bfaf51100"
+  },
+  {
+   "bytes": 2942,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-21-CATALOGUE-OBSERVABLE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "9038e3b95107f6b40eda25e534bb87697201d77298ace0355fa198f86dc9df2b"
+  },
+  {
+   "bytes": 2273,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-22-S1-PROPER-ONLY.md",
+   "role": "adversarial-audit",
+   "sha256": "37601ae0d79314784c2bb20d5647e1f6255aa11abcf96f627053ed8ce409d67d"
+  },
+  {
+   "bytes": 3431,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-L3L-23-HIDDEN-DECORATION-RELAXATION.md",
+   "role": "adversarial-audit",
+   "sha256": "79f2ee7ff21eebd8bf301db3285eaa3d51af28e6dd5da5d3ab1ad7e60dd4f34c"
+  },
+  {
+   "bytes": 2216,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P01-CLEAN-LAYOUT-RESOURCE.md",
+   "role": "adversarial-audit",
+   "sha256": "47920dc1e7fc4dd1356812b38bedfa39d0d1dd946c2fc2f99dd37822dc03fc9b"
+  },
+  {
+   "bytes": 2824,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P02-CLEAN-CHAIN-EXPANSION.md",
+   "role": "adversarial-audit",
+   "sha256": "7509169ef94e9cd9746923f448a4d8df040fb7549efda720145b8f813418dd53"
+  },
+  {
+   "bytes": 2371,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P03-ENDPOINT-FOURFULL.md",
+   "role": "adversarial-audit",
+   "sha256": "7e3b788d35df8ce11e66b08dde104cc73b1840505884c1c3bd9c3f08f2ff53c7"
+  },
+  {
+   "bytes": 1940,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04-KERNEL-INCIDENCE-RESOURCE.md",
+   "role": "adversarial-audit",
+   "sha256": "7bd8cd2e85ec0895e3613c715ed05f8f5f06f2b7055c4f24b764c3366ec63d7f"
+  },
+  {
+   "bytes": 2462,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04A-LOOP-PAIR-ADMISSIBILITY.md",
+   "role": "adversarial-audit",
+   "sha256": "6482921f914392ada1d255e86b87a8991c70f9dc088c79ac9385cddbb8cb44b3"
+  },
+  {
+   "bytes": 2576,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04B-INCIDENCE-CARDINALITY.md",
+   "role": "adversarial-audit",
+   "sha256": "33a7aaecf90d16683c08bd47fa82dd13e8fb5fcb39aae6607f75e21b4be5ecde"
+  },
+  {
+   "bytes": 2565,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04C-CONNECTED-INCIDENCE-TREE.md",
+   "role": "adversarial-audit",
+   "sha256": "808e7a52454ada6717d17b411ff7c8b231c2c570d4f36316bf11f7a008133200"
+  },
+  {
+   "bytes": 2178,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04D-PATH-LINK-COUNT.md",
+   "role": "adversarial-audit",
+   "sha256": "593414b553cc4b07a7f9ceb9d7a340fc9b545502948ec2b81b4bcd839d85c005"
+  },
+  {
+   "bytes": 1946,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04E-PATH-INDEGREE.md",
+   "role": "adversarial-audit",
+   "sha256": "ed8962c4df5ecb75790215422cdb1004b41f81e977d1d467344eb7f3e3b5f3f0"
+  },
+  {
+   "bytes": 1905,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04F-PATH-ACYCLIC.md",
+   "role": "adversarial-audit",
+   "sha256": "ddb32b294eefd6cfe98adab538b04ef3c37e8d61308331992ed6b5dee93c75cd"
+  },
+  {
+   "bytes": 1825,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04G-PATH-START-COUNT.md",
+   "role": "adversarial-audit",
+   "sha256": "e20e141c72d7c2e29a5d92026973620205601c9bfc642db2f353044954d6b39e"
+  },
+  {
+   "bytes": 2039,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P04H-PATH-SPANNING.md",
+   "role": "adversarial-audit",
+   "sha256": "1af44e3d8a82163f0f718b614ecd0b1392b2e82565ac6842d4d84948c110f623"
+  },
+  {
+   "bytes": 1837,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P05-KERNEL-SIGNATURE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "45d99d27bb1f30a1dba505f2c46465853ec844efa6b7efeb34958276b7b82c5c"
+  },
+  {
+   "bytes": 4583,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P06-WEIGHT-EMPTY-REGION.md",
+   "role": "adversarial-audit",
+   "sha256": "f95817e90f56de2674970ff431b867aea007b09323ff5a78c9dfd05bfe534037"
+  },
+  {
+   "bytes": 4424,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P07-SUPPORT-DISJOINTNESS.md",
+   "role": "adversarial-audit",
+   "sha256": "49123a993cc4e9955f2b0e593e6e09ca1c75dcf20615a90d12d0eb75d84e49fb"
+  },
+  {
+   "bytes": 5216,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P08-QUERY-CACHE.md",
+   "role": "adversarial-audit",
+   "sha256": "759e9684331cd84b4213b1513f1f0b9c7117de546b27d22b1b39f4eb3a01b636"
+  },
+  {
+   "bytes": 2055,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P09-TERMINAL-COMPLETION.md",
+   "role": "adversarial-audit",
+   "sha256": "bbfab30dc43cd38c5757d2b8bd1848417bb2af780aa3c0f8c284a80f12f4f11b"
+  },
+  {
+   "bytes": 1583,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P10-SUFFIX-MASK-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "31361d778a55ba5e1c630a0f4dfe09fd374af8a7df51eb25afbbb403928d5584"
+  },
+  {
+   "bytes": 2380,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P11-FULL-BOUNDARY-OBLIGATION.md",
+   "role": "adversarial-audit",
+   "sha256": "33cc9e52b4d0f2c2765fe500d329ebc22445e6582b3d66a2936347cb9a6ad82a"
+  },
+  {
+   "bytes": 2197,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P12-ONEHOLE-OMEGA.md",
+   "role": "adversarial-audit",
+   "sha256": "a34fb6dcf4299295b78e487521a2f407ff3093ff238ee51c29e7cd5525da9686"
+  },
+  {
+   "bytes": 1481,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13-ONEHOLE-PORT-PROJECTION.md",
+   "role": "adversarial-audit",
+   "sha256": "36a75caf9cc290fc93e19f41eaa7666cd251c81f7ff602678ebbe5b69c194490"
+  },
+  {
+   "bytes": 2276,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13A-REQUIRED-LOOP-DEFECT.md",
+   "role": "adversarial-audit",
+   "sha256": "6aed6611590a8276ad96e71baafc0ad0f5d9705e818cea20ac96872447afa678"
+  },
+  {
+   "bytes": 1842,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13B-REQUIRED-INCIDENCE.md",
+   "role": "adversarial-audit",
+   "sha256": "c0d2816246ce446318c71331aa0425ece4429bff4726f450dee1aab3882d6061"
+  },
+  {
+   "bytes": 1987,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13C-CONNECTED-LOOP-ATTACHMENT.md",
+   "role": "adversarial-audit",
+   "sha256": "eb8f08cc2c49c1095aa88d04cf82499b497f320217a697dda6299f57ed7b3209"
+  },
+  {
+   "bytes": 2015,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13D-LOOP-STATE-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "14a8dc030cd47bddb7dd7c2a9ed69a5ea95eedbf742521791dee34c740cd00ff"
+  },
+  {
+   "bytes": 1948,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13E-TRANSITION-OCCUPANCY.md",
+   "role": "adversarial-audit",
+   "sha256": "0f807f2452b8a6733f6ff6d050e4ca66df941b5a34dbf74b2bb761a784527ad1"
+  },
+  {
+   "bytes": 1886,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13F-TWO-PATH-EDGE-COUNT.md",
+   "role": "adversarial-audit",
+   "sha256": "2881c1b992fb12aac55a154fc97e8e02e1a7a7ac86bc9dcee3429fd19cd8fb4a"
+  },
+  {
+   "bytes": 1450,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13G-TWO-STARTS.md",
+   "role": "adversarial-audit",
+   "sha256": "c412b8cc0a13908ad0d631c167bfc720ad4a2cad9f330e8c55f0edc22bbe0d04"
+  },
+  {
+   "bytes": 1627,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13H-COVER-ACYCLIC.md",
+   "role": "adversarial-audit",
+   "sha256": "7d9c9d5a929e390d80ec123eba64195b19d973d661991750fccaee5af1368ba6"
+  },
+  {
+   "bytes": 1653,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13I-COVER-SPANNING.md",
+   "role": "adversarial-audit",
+   "sha256": "c8fd7fe3b8b80ea4d93d0bf655bdc7adcdf93792377b0a28eee1c19a7d87e3a3"
+  },
+  {
+   "bytes": 1946,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13J-REQUIRED-FIRST-START.md",
+   "role": "adversarial-audit",
+   "sha256": "da564baa6d1d51b948b5f20f474e07623932c1ae0e98b0e9c840d8c6f2e28c44"
+  },
+  {
+   "bytes": 2630,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P13K-PORT-PROJECTION-DEDUP.md",
+   "role": "adversarial-audit",
+   "sha256": "1e25c94682bdf40ec45f605afd3da9910903cb18789a3b3b04651b3d3916b7ed"
+  },
+  {
+   "bytes": 1606,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P14-SYMBOL-RELABEL-QUOTIENT.md",
+   "role": "adversarial-audit",
+   "sha256": "396b759a83f7b3d24dbe99e5b69530569296b84b7e95eafbffaf81b0e6958e68"
+  },
+  {
+   "bytes": 5027,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P15-EARLY-SUCCESS.md",
+   "role": "adversarial-audit",
+   "sha256": "f77976d6650ea8f01ffe33942400f1f99a0a36304c87dea7e088874ffd0293f5"
+  },
+  {
+   "bytes": 2940,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P16-GENERAL-KERNEL-SHARED.md",
+   "role": "adversarial-audit",
+   "sha256": "33f046ccd7afcafa83197a7876002fdb602f002deb3e79e331a9843260ef4882"
+  },
+  {
+   "bytes": 1917,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P17-S2-PORT-ONLY-RELAXATION.md",
+   "role": "adversarial-audit",
+   "sha256": "1fe71564735b69ed4177c7514edeab56ef35101c5755dc0cf6fe103b5b8cdd37"
+  },
+  {
+   "bytes": 5184,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/RD-P18-JOB-SHARD-COVER.md",
+   "role": "adversarial-audit",
+   "sha256": "30f1c571cc2d9910cca5cbaef16cbc14f7f7404805ce40a4b83882882195f9db"
+  },
+  {
+   "bytes": 1784,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P10A-QUERY-WEIGHT-FILTERS.md",
+   "role": "adversarial-audit",
+   "sha256": "fddaaf7c370e4f9e3a636c2845c753adfe46d415e83dba181cc0554cc77a569a"
+  },
+  {
+   "bytes": 1467,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P10B-EMPTY-REGION-IDENTITY.md",
+   "role": "adversarial-audit",
+   "sha256": "95759e64158f7d5b779863b895cf5398afe6fee7d13694dbb4b47ee6cd6843a6"
+  },
+  {
+   "bytes": 1284,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P11A-FULL-KERNEL-ENUMERATION.md",
+   "role": "adversarial-audit",
+   "sha256": "d4db7f2230e9ada06b09e3261a1bae59137ef27821ad24f3a3bd7326ddf55e39"
+  },
+  {
+   "bytes": 1510,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P11B-FULL-SUPPORT-DISJOINT.md",
+   "role": "adversarial-audit",
+   "sha256": "d9bffe08d3b26375c0d42862214663ae7ad260338ed975f6da0617b75df91ef9"
+  },
+  {
+   "bytes": 1454,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P12-QUERY-CACHE.md",
+   "role": "adversarial-audit",
+   "sha256": "7467d957177d83a0a46cb3a8a6ea158c4aeba358f4240691a07245481525c8ba"
+  },
+  {
+   "bytes": 1720,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P13-FULL-DEFICIENT-R1.md",
+   "role": "adversarial-audit",
+   "sha256": "5556bcebd03c83443682c555446f6713481fd463f9c756bbcd52619bbd983e0f"
+  },
+  {
+   "bytes": 2292,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P14-DEFICIENT-FULL-R1.md",
+   "role": "adversarial-audit",
+   "sha256": "f2c45108eafac30802fd8a2cb20cb3abd16a4a8aa96461f203096012cb3bce31"
+  },
+  {
+   "bytes": 1362,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P15-SHARD-COVER.md",
+   "role": "adversarial-audit",
+   "sha256": "1ecb13ff4e76bb7692b5544efcb4e0e640d44c8b55fb5e1dc0a95d03a0299e49"
+  },
+  {
+   "bytes": 1493,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S7-P16-ONECOLOUR-CAPACITY.md",
+   "role": "adversarial-audit",
+   "sha256": "6ef0f08451b35b627f858aa4648e742920c3b40da02c2199154b59c093fcca23"
+  },
+  {
+   "bytes": 1509,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P17A-QUERY-WEIGHT-FILTERS.md",
+   "role": "adversarial-audit",
+   "sha256": "6afdbacee8706da37f72d149c47452a250b6cb94498c2b78825255c4368eb103"
+  },
+  {
+   "bytes": 1449,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P17B-EMPTY-REGION-IDENTITY.md",
+   "role": "adversarial-audit",
+   "sha256": "3bd2c79d48ecfe3f1a1ed59eb0c42ae809aee7baf4e7dd2425b6285b12785ac3"
+  },
+  {
+   "bytes": 1391,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P17C-FULL-SUPPORT-DISJOINT.md",
+   "role": "adversarial-audit",
+   "sha256": "e1a89e7d9150d6ceb50ac975873e9dbd533d35c82723f1570d9b195c6d370e1e"
+  },
+  {
+   "bytes": 1322,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P17D-QUERY-CACHE.md",
+   "role": "adversarial-audit",
+   "sha256": "0c64ce4720cf23227ff7807c99fe06b059bd366f9115a31e63ee2dfe314ce46f"
+  },
+  {
+   "bytes": 1414,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P18A-CLEAN-FULL-DISJOINT.md",
+   "role": "adversarial-audit",
+   "sha256": "fc146a9071466b88cd717ae534552cdc8c2f6c162c5a095004506143fee74695"
+  },
+  {
+   "bytes": 1598,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P18B-ONEHOLE-OMEGA.md",
+   "role": "adversarial-audit",
+   "sha256": "e10a3d7225913180ac7a2c14e978b556c920555f32e24c11e20223f206d452c5"
+  },
+  {
+   "bytes": 1130,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P19A-ONECOLOUR-CAPACITY.md",
+   "role": "adversarial-audit",
+   "sha256": "a24757974a8cc452ba1e0a9541fc78d67057dfddf3a152e1c4071477d72a8a02"
+  },
+  {
+   "bytes": 1350,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P19B-TWOCOLOUR-DEFICIENCY-CAPACITY.md",
+   "role": "adversarial-audit",
+   "sha256": "f35f6789affaf717cc81c0d265cf9c42e357746b82f80f472540b1af93cd60a2"
+  },
+  {
+   "bytes": 1385,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/certificates/S8-P20-SHARD-COVER.md",
+   "role": "adversarial-audit",
+   "sha256": "5589da989c485f6fc142aaf8c2137bd5e5c6e8aa01c88804cb2eadd0edf97f0a"
+  },
+  {
+   "bytes": 518,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/audit_bundle.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "8b07639012cdd012c1dd5c3610eead4dc4168513afad73a3caca471800a46677"
+  },
+  {
+   "bytes": 8378,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/build_prune_inventory.py",
+   "role": "adversarial-audit",
+   "sha256": "34298e915d244f5d468c0a113c303e7a2f88ddc474d9dfa595c2535dde253a6c"
+  },
+  {
+   "bytes": 4717,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/check_audit_bundle.py",
+   "role": "adversarial-audit",
+   "sha256": "1c575dff9314b08d101ca11e24e1361c59f644881fda19655ad357c799c8f81e"
+  },
+  {
+   "bytes": 3908,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/check_l2j1_empty_tail.py",
+   "role": "adversarial-audit",
+   "sha256": "4348414f98f69047995059a46ad334d06c352e6ff3194adde4cbc9b52061ffbb"
+  },
+  {
+   "bytes": 4642,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/check_outer_empty_layouts.py",
+   "role": "adversarial-audit",
+   "sha256": "c45c75a77eca9c6b9acc8aa6af1319c6ccaffc89230dd93223bef05747087bbb"
+  },
+  {
+   "bytes": 3282,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/check_r0r1_complete_type_confusion.py",
+   "role": "adversarial-audit",
+   "sha256": "286379b92dccdbc009200952ba477ec0a7655466f73eb1ab35faccaba62b89de"
+  },
+  {
+   "bytes": 5809,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/check_risk_d_l3_low_invariants.py",
+   "role": "adversarial-audit",
+   "sha256": "99d6c3359eded39c4b2c2d5941548defac6385be42f6d3e71be8c19a0d7e5b37"
+  },
+  {
+   "bytes": 8632,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/check_s1_j3_prune_universes.py",
+   "role": "adversarial-audit",
+   "sha256": "5a9ecdba4f69aad620314de4f2d12d743182185671dd1ffdb2c7a2c9afe4ea7a"
+  },
+  {
+   "bytes": 282,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/l2j1_empty_tail.SHA256SUMS",
+   "role": "adversarial-audit",
+   "sha256": "d02bedf0ad23b832fddd155014cb63312c07d15e0e65102b2e377aaecd0b9fcb"
+  },
+  {
+   "bytes": 387,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/l2j1_empty_tail.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "c1250b839dc39692186ed391b093e2234e3cdb5e9d398dfb3dd0d09bd05919ac"
+  },
+  {
+   "bytes": 387,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/l2j1_empty_tail.receipt.json",
+   "role": "adversarial-audit",
+   "sha256": "c1250b839dc39692186ed391b093e2234e3cdb5e9d398dfb3dd0d09bd05919ac"
+  },
+  {
+   "bytes": 1203,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/outer_empty_layouts.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "2f05647f2ad34434a487b21a79320da9ed50fb72e0a9a73dc545b7833c2d76ed"
+  },
+  {
+   "bytes": 276,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/r0r1_complete_type_confusion.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "2d63cfac4bd7a26566ca62b97544c8c2e2883e9060e72449fffa050e66f3215b"
+  },
+  {
+   "bytes": 7164,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/risk_d_l3_low_invariants.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "661395f665c31515f0741cd8b2b0a597e64da275d0836ec7b8bf3c70a5d11581"
+  },
+  {
+   "bytes": 2094,
+   "mode": "0700",
+   "path": "audits/sol_prune_certs_20260728/receipts/s1_j3_prune_universes.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "2f7d473789af55adbb0a0c0353fb9e3b7150fa15322ce92770aa4d7beabae5f5"
+  },
+  {
+   "bytes": 2233,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/README.md",
+   "role": "adversarial-audit",
+   "sha256": "67063267ecb96c03336d4e6ef2342a3d4507de87d62a1e948ded8c6d3b0082e0"
+  },
+  {
    "bytes": 32576,
    "mode": "0700",
    "path": "audits/sol_verify_pro_20260728/REPORT.md",
@@ -620,11 +2447,74 @@
    "sha256": "d4613c23f16eda103cab86c3cc7e3f0a63a8d71d0e570385c70e4d87e68b7fed"
   },
   {
-   "bytes": 745,
+   "bytes": 2003,
    "mode": "0700",
    "path": "audits/sol_verify_pro_20260728/SHA256SUMS",
    "role": "adversarial-audit",
+   "sha256": "02e2fb2a8d522d3bf64f72570c6e499081803a55d7c55c8bb20522e669eb4cdf"
+  },
+  {
+   "bytes": 32576,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/REPORT.md",
+   "role": "adversarial-audit",
+   "sha256": "d4613c23f16eda103cab86c3cc7e3f0a63a8d71d0e570385c70e4d87e68b7fed"
+  },
+  {
+   "bytes": 745,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/SHA256SUMS",
+   "role": "adversarial-audit",
    "sha256": "3f27e23a943f35c35a51c471d95cf3c81fe8600e111284153b2d2aadbfc63860"
+  },
+  {
+   "bytes": 349,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/check_proper_incidence_cycles.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "fb47067c5400976f49aeb0fcc98afe6a177e606a2e2f6a2974571948927fe4ff"
+  },
+  {
+   "bytes": 2984,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/check_proper_incidence_cycles.py",
+   "role": "adversarial-audit",
+   "sha256": "55b6904677c3094e2db587413b3f37861a535617533c4de0dc9462a9936e584a"
+  },
+  {
+   "bytes": 627,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/independent_claim12_ports.expected.json",
+   "role": "adversarial-audit",
+   "sha256": "45a6d7f90064241613a6c6505e18e85f67e63346146719620557f8cc8d53e58f"
+  },
+  {
+   "bytes": 6592,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/independent_claim12_ports.py",
+   "role": "adversarial-audit",
+   "sha256": "c9f5bd87f0b7cb51d7e7503708ff9b953945bec302551bb857d3f14f96574ecf"
+  },
+  {
+   "bytes": 4680,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/p6_arithmetic.py",
+   "role": "adversarial-audit",
+   "sha256": "bfb344bbae224b7fb6473c5fd9bdd425a83948c175fbe62073b22fb9d8a2f40f"
+  },
+  {
+   "bytes": 4698,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/sanity_p6_objects.py",
+   "role": "adversarial-audit",
+   "sha256": "7b47e90f89e4fa0b6bcd498a65e768289eb69fab9e3a937d06bad9fd3488c079"
+  },
+  {
+   "bytes": 3630,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/canonical/verification_runs.json",
+   "role": "adversarial-audit",
+   "sha256": "45dfb43f02847f9be9d1bf532a3e267848f51fd76be404c996ae638621e2a0c4"
   },
   {
    "bytes": 349,
@@ -634,11 +2524,18 @@
    "sha256": "fb47067c5400976f49aeb0fcc98afe6a177e606a2e2f6a2974571948927fe4ff"
   },
   {
-   "bytes": 2984,
+   "bytes": 2989,
    "mode": "0700",
    "path": "audits/sol_verify_pro_20260728/check_proper_incidence_cycles.py",
    "role": "adversarial-audit",
-   "sha256": "55b6904677c3094e2db587413b3f37861a535617533c4de0dc9462a9936e584a"
+   "sha256": "c8d101ea126f0d1228e9099afa743d027bcfecc5ff4bfc7316ea4a74c24864ca"
+  },
+  {
+   "bytes": 4430,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/fixtures/real_n6_objects.txt",
+   "role": "adversarial-audit",
+   "sha256": "db8aae9114199d8e4a94c8ca1ff3619f8364cd5b144d15728834ad81cd2166d0"
   },
   {
    "bytes": 627,
@@ -662,11 +2559,25 @@
    "sha256": "bfb344bbae224b7fb6473c5fd9bdd425a83948c175fbe62073b22fb9d8a2f40f"
   },
   {
-   "bytes": 4698,
+   "bytes": 13443,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/production_snapshot/canonical_solc_first_parent_multiplicity_audit.py",
+   "role": "adversarial-audit",
+   "sha256": "1d7e1c857f4eb5ae9a224019e9fbd5a4cb983880ca3e2772c7f15fe6adf2102f"
+  },
+  {
+   "bytes": 13592,
+   "mode": "0700",
+   "path": "audits/sol_verify_pro_20260728/production_snapshot/solc_first_parent_multiplicity_audit.py",
+   "role": "adversarial-audit",
+   "sha256": "c1953d860c06882804cc362e448f86801f6a075d533d586f1d27245238103eb4"
+  },
+  {
+   "bytes": 5158,
    "mode": "0700",
    "path": "audits/sol_verify_pro_20260728/sanity_p6_objects.py",
    "role": "adversarial-audit",
-   "sha256": "7b47e90f89e4fa0b6bcd498a65e768289eb69fab9e3a937d06bad9fd3488c079"
+   "sha256": "13f37ecd023ba27f9641fb59dba5aca54b8d7bd452249d5b6ffdd8b15aadb88a"
   },
   {
    "bytes": 3630,
@@ -697,32 +2608,32 @@
    "sha256": "a508dbc423f21452afeb74f215b4620b4030366a5a5a30ddc99754add1f12883"
   },
   {
-   "bytes": 112846,
+   "bytes": 124005,
    "mode": "0700",
    "path": "ledger/cells.json",
    "role": "evidence-ledger",
-   "sha256": "4a29955803a6e9a66d190768f911428abaf2bd430c8841b6a06c74b47a12a787"
+   "sha256": "ef923f962b70534e3e59836502779582898969e863ebbde136d0964c7a7afef4"
   },
   {
-   "bytes": 193017,
+   "bytes": 233331,
    "mode": "0700",
    "path": "ledger/lemmas.json",
    "role": "evidence-ledger",
-   "sha256": "b8449b844830b4c37835c5dd574ea04b7a690a06394642b2fd9b06273b922cec"
+   "sha256": "e9ce650299f684b788add4ac795f5bf4a55db2436c8b5075f40ae1b4cc041f0a"
   },
   {
-   "bytes": 7050,
+   "bytes": 8261,
    "mode": "0700",
    "path": "ledger/rungs.json",
    "role": "evidence-ledger",
-   "sha256": "fc3600ddcbf114633dab1cd3018d5cd83e102ce30d769a98b3ee4298a8d25bf7"
+   "sha256": "c036c3126ddc282576f5361cdfa4d63b3aff523f1f3f3451fbaefdf5e417e6e2"
   },
   {
-   "bytes": 322389,
+   "bytes": 322815,
    "mode": "0700",
    "path": "math/MATH.md",
    "role": "derivation-record",
-   "sha256": "75500a880b8a776f829f0887bee7d82a7f9e94e4a4f22276359eab276378fee7"
+   "sha256": "2cb1cc5fcf2bfa156cca7d937bb774e96947f0f06d93b2f6e7e145e142ebe245"
   },
   {
    "bytes": 4829,
@@ -732,32 +2643,32 @@
    "sha256": "d07282e673da6253ce1c50ffc77ad295e80be16e7b7f1bca3ef7d9576e2f36bd"
   },
   {
-   "bytes": 31390,
+   "bytes": 32728,
    "mode": "0700",
    "path": "paper/AUDIT_REPORT.md",
    "role": "manuscript",
-   "sha256": "75b5905fda3e831993fb608bf158ccbb2eb4ade322456b28a56ebb568b2f25d7"
+   "sha256": "80d215bc7c6a8410024bfe5da614818dbdc26f7e60619934079c9d7f595a1399"
   },
   {
-   "bytes": 110812,
+   "bytes": 111281,
    "mode": "0700",
    "path": "paper/a6_872.md",
    "role": "manuscript",
-   "sha256": "32d7e681573b216bdc13451bafffee1112ef1fd71458e8a20c708af697d8d4d8"
+   "sha256": "5334eb0984f3d18779c056d0a313bd24aebfa5fca23bec00817d1ffdc74875ea"
   },
   {
-   "bytes": 255010,
-   "mode": "0644",
+   "bytes": 255476,
+   "mode": "0700",
    "path": "paper/a6_872.pdf",
    "role": "manuscript",
-   "sha256": "961a6939f7887db3449678fd447fba52ce0c5e9613a3b12d9d4395c51bb94d26"
+   "sha256": "962c95c7a6be1e32fa3fcebb93443660c9ae6f6aa4b133dda6d5efc87f1e10e9"
   },
   {
-   "bytes": 136457,
-   "mode": "0644",
+   "bytes": 136939,
+   "mode": "0700",
    "path": "paper/a6_872.tex",
    "role": "manuscript",
-   "sha256": "38159a2bbe200cafe571f86db3c3a08b45da18ff098438b55ec39b3f8de4e4c3"
+   "sha256": "085c32fedce05b96c17efb08917147f635ca5333d8a4c7a5d88af570a8f80075"
   },
   {
    "bytes": 12869,
@@ -795,11 +2706,11 @@
    "sha256": "1a90b935b4c25fbacbbbc5e947968b29381b865d593d5c2496b67daaa0b4489a"
   },
   {
-   "bytes": 22119,
+   "bytes": 24830,
    "mode": "0700",
    "path": "src/components.py",
    "role": "primitive",
-   "sha256": "fb57aadc5403c624a844326ed68ec1fe8e7f2f12ade88c3ce8a052a2f55484c8"
+   "sha256": "f0bcc608443322ff84b18814ff76f1922e66b62ae74f58f3cf9a12bf615c16f5"
   },
   {
    "bytes": 18862,
@@ -830,11 +2741,11 @@
    "sha256": "ee57ea1133081f24d8e49853eb446088e83c333939074618d183087178b07c16"
   },
   {
-   "bytes": 16302,
+   "bytes": 18535,
    "mode": "0700",
    "path": "src/ledger.py",
    "role": "primitive",
-   "sha256": "cb2b72e8c9d1c2e5737e0adbfb78cc0797a115d325aee804a1cfa4b532ba244f"
+   "sha256": "5bee22e433437d087f86936017abaaf9b9a7769d87d8defa1c4744a11dbb32af"
   },
   {
    "bytes": 3305,
@@ -942,11 +2853,11 @@
    "sha256": "1acfb7cece885fe83992ed76998bf486556f5d2bb11b12e7df57a453daedf726"
   },
   {
-   "bytes": 20450,
+   "bytes": 21028,
    "mode": "0700",
    "path": "src/verify_d4_priced.py",
    "role": "checker",
-   "sha256": "596a54314126539b3bed8f64157f4c6bf3a8c984568ff78e85d409f6ab342608"
+   "sha256": "7b66cd6b4c930cc0e87626178b53d87eabd2a1876bb1ad0095c5bf77811d3e2b"
   },
   {
    "bytes": 5382,
@@ -1005,11 +2916,18 @@
    "sha256": "fb718d3a58bad709f70dab10f0c3f0483a69dfb822ef38c5ce05ebf8d2b6b53d"
   },
   {
-   "bytes": 8075,
+   "bytes": 2607,
+   "mode": "0700",
+   "path": "src/verify_l2j1_rescue_bindings.py",
+   "role": "checker",
+   "sha256": "47cd33d4877d06833682b4ca50ff84342ab4f3886ab22ecf54b3cc463bacddb4"
+  },
+  {
+   "bytes": 8270,
    "mode": "0700",
    "path": "src/verify_l3_s3.py",
    "role": "checker",
-   "sha256": "ce073384331a4a2da27eb25c4b58b16b8495606902c0d5137193564886618590"
+   "sha256": "480853a317b30734f4c8ac8703f980fc45986b6f23e31e83c1d9001beb9f19d5"
   },
   {
    "bytes": 6055,
@@ -1068,6 +2986,13 @@
    "sha256": "a53c7d1b92dc38334abc2b1cd000080ea32332b8cf87be885c1ac534dcde96fc"
   },
   {
+   "bytes": 19451,
+   "mode": "0700",
+   "path": "src/verify_prune_program_points.py",
+   "role": "checker",
+   "sha256": "331b7afa5112b2134bfffd60c1ff698024ed7c4f9de6460dca08e7c673de8343"
+  },
+  {
    "bytes": 5655,
    "mode": "0700",
    "path": "src/verify_redteam_r2.py",
@@ -1089,11 +3014,11 @@
    "sha256": "58e7dcc87a24c7a4e1da7ecb818caf02ac7db2a90d680bb9885b5cd9602a9405"
   },
   {
-   "bytes": 4926,
+   "bytes": 6617,
    "mode": "0700",
    "path": "src/verify_replay_signature_map.py",
    "role": "checker",
-   "sha256": "872cb7b02a19463b3ead85abb8b5335ecc5922a5cf0c38aef9d8b3b7666b9dcf"
+   "sha256": "b73959ec5de411f6e89e4d6be4151d6af26f7cfa01e5bfdc5c7a32c9403b9602"
   },
   {
    "bytes": 2746,
@@ -1108,6 +3033,13 @@
    "path": "src/verify_s0_uncovered_independent.py",
    "role": "checker",
    "sha256": "e08b372bfca524b8956894872a3593a797c440e073f56a3b9cc3ccff9ad43bc9"
+  },
+  {
+   "bytes": 1768,
+   "mode": "0700",
+   "path": "src/verify_s5s6_repair_bundle.py",
+   "role": "checker",
+   "sha256": "6e734f3cddda1d37694c1517405caa61fda2dd370c2d923bb08891a952c62e18"
   },
   {
    "bytes": 4836,
@@ -1138,11 +3070,11 @@
    "sha256": "4f90a8f147a53e20b63d58870d7a0d110df2e3bd421e8300512aba0794cbdd16"
   },
   {
-   "bytes": 17026,
+   "bytes": 17164,
    "mode": "0700",
    "path": "verify/fetch_archives.py",
    "role": "verification-driver",
-   "sha256": "bd8d633695336172bff0805029cf026613ba103eefcb5c32e9957bc07c90735e"
+   "sha256": "e38596a4a76a72032ccdae097df2968573802cdcfba0c9b6c32f555931e78939"
   },
   {
    "bytes": 6810,
@@ -1189,5 +3121,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 2536026
+ "total_bytes": 7533593
 }

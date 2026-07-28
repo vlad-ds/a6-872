@@ -13,12 +13,13 @@ import json
 from pathlib import Path
 
 
-CAMPAIGN = Path(
-    "/Volumes/TOSHIBA/superperm_a6_872_handoff_20260728/superperm_n6"
+SOURCE_LABEL = (
+    "pro/r0r1/superperm_certificate_pipeline/"
+    "solc_first_parent_multiplicity_audit.py"
 )
 SOURCE = (
-    CAMPAIGN
-    / "pro/r0r1/superperm_certificate_pipeline"
+    Path(__file__).resolve().parent
+    / "production_snapshot"
     / "solc_first_parent_multiplicity_audit.py"
 )
 
@@ -65,7 +66,7 @@ def main() -> int:
                 )
 
     result = {
-        "source_primitive": str(SOURCE.relative_to(CAMPAIGN)),
+        "source_primitive": SOURCE_LABEL,
         "scope": "all anchored full incidence trees with 1, 2, or 3 loops",
         "kernel_counts": kernel_counts,
         "proper_cycle_length_histogram": {

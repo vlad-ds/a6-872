@@ -1,0 +1,54 @@
+{
+  "method": "independent declarative capacity enumeration",
+  "s5": {
+    "all_layouts": 21960,
+    "configurations_per_row": 720,
+    "lost_configurations": 645120,
+    "lost_rows": 896,
+    "one_empty_counts": {
+      "HHKK:r0": 224,
+      "HHKK:r1": 224,
+      "HHKK:r2": 224,
+      "HHKK:r3": 224,
+      "HHKK:r4": 224,
+      "HKHK:r0": 224,
+      "HKHK:r1": 224,
+      "HKHK:r2": 224,
+      "HKHK:r3": 224,
+      "HKHK:r4": 224,
+      "HKKH:r0": 224,
+      "HKKH:r1": 224,
+      "HKKH:r2": 224,
+      "HKKH:r3": 224,
+      "HKKH:r4": 224
+    },
+    "post_r4_hkkh_lost_rows": 224,
+    "pre_r0_lost_rows": 672
+  },
+  "s6": {
+    "all_layouts": 8445,
+    "configurations_per_row": 720,
+    "lost_configurations": 253440,
+    "lost_rows": 352,
+    "one_empty_counts": {
+      "HHKK:r0": 88,
+      "HHKK:r1": 88,
+      "HHKK:r2": 88,
+      "HHKK:r3": 88,
+      "HHKK:r4": 88,
+      "HKHK:r0": 88,
+      "HKHK:r1": 88,
+      "HKHK:r2": 88,
+      "HKHK:r3": 88,
+      "HKHK:r4": 88,
+      "HKKH:r0": 88,
+      "HKKH:r1": 88,
+      "HKKH:r2": 88,
+      "HKKH:r3": 88,
+      "HKKH:r4": 88
+    },
+    "post_r4_hkkh_lost_rows": 88,
+    "pre_r0_lost_rows": 264
+  },
+  "status": "DEFECT_UNIVERSE_CONFIRMED"
+}

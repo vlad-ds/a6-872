@@ -125,7 +125,12 @@ OWNERS = {
     "cellclass:d4-s3j2-twocolour":  [(3, 1, 3, 2)],
     "cellclass:d4-l1s3j3-delta2":   [(3, 1, 3, 3)],
     "cellclass:d4-delta1-exactboundary": [(3, 1, 4, 3), (2, 2, 9, 2)],
-    "cellclass:d4-l2j2-column":     [(2, 2, s, 2) for s in (8, 7, 6, 5, 4, 3)],
+    "cellclass:d4-l2j2-s8":         [(2, 2, 8, 2)],
+    "cellclass:d4-l2j2-s7":         [(2, 2, 7, 2)],
+    "cellclass:d4-l2j2-s6":         [(2, 2, 6, 2)],
+    "cellclass:d4-l2j2-s5":         [(2, 2, 5, 2)],
+    "cellclass:d4-l2j2-s4":         [(2, 2, 4, 2)],
+    "cellclass:d4-l2j2-s3":         [(2, 2, 3, 2)],
     "cellclass:d4-l3s1-metric":     [(1, 3, 1, 1)],
     "cellclass:d4-l3s2":            [(1, 3, 2, 1)],
     "cellclass:d4-l3s4":            [(1, 3, 4, 1)],
@@ -164,8 +169,11 @@ ANOMALOUS_SEQUENCE = [
     ("(3,1) s=3 j=3 x=0, pro2's phase cactus", ["cellclass:d4-l1s3j3-delta2"]),
     ("the whole Delta=1 exact-boundary layer, uniform in l and beta",
      ["cellclass:d4-delta1-exactboundary"]),
-    ("pro1 walks the (2,2) j=2 x=0 column down: s=8,7,6,5,4,3",
-     ["cellclass:d4-l2j2-column"]),
+    ("the split (2,2) j=2 x=0 column: s=8,7 and repaired s=4,3 close; "
+     "s=6,5 are reopened",
+     ["cellclass:d4-l2j2-s8", "cellclass:d4-l2j2-s7",
+      "cellclass:d4-l2j2-s6", "cellclass:d4-l2j2-s5",
+      "cellclass:d4-l2j2-s4", "cellclass:d4-l2j2-s3"]),
     ("(2,2) s=1 j=2 x=0, metric", ["cellclass:d4-l2s1j2-metric"]),
     ("(2,2) s=2 j=2 x=0 -- the (2,2) family is finished",
      ["cellclass:d4-l2s2j2-column-end"]),
@@ -325,30 +333,35 @@ def main(rederive=DEFAULT_REDERIVE):
     residual = sorted(alive_keys - set(named))
     check(len(residual) == 0,
           f"{len(residual)} survivors are claimed by no other row -- the delta = 4 "
-          f"frontier is EMPTY and cellclass:d4-anomalous records 0")
+          f"ownership residue is empty and cellclass:d4-anomalous records 0")
     check(rows["cellclass:d4-anomalous"].get("count") == len(residual),
           "cellclass:d4-anomalous's count is exactly that residue, so all 50 "
-          "survivors are named and nothing is left over")
+          "survivors are named (without implying that every owner is dead)")
     check(all(k[0] - k[1] - k[3] <= 0 or True for k in residual)
           and not [k for k in residual if 4 - k[1] - k[3] >= 1],
           "every surviving cell has x = 0 -- no separator-bearing cell remains")
     check(all(k[3] >= 1 for k in residual),
           "every residual cell has j >= 1, as cellclass:d4-anomalous states "
           "(\"survive paranoid pricing with j>=1\")")
-    check(all(r.get("dead") for r in rows.values()
-              if r.get("kind") == "cellclass" and (r.get("by_delta") or {}).get("4")),
-          "and EVERY delta = 4 row is now recorded dead -- the frontier is closed")
-    print("    open cells remaining:", "NONE" if not residual else "")
+    recorded_open = sorted(
+        rid for rid, r in rows.items()
+        if r.get("kind") == "cellclass"
+        and (r.get("by_delta") or {}).get("4")
+        and not r.get("dead"))
+    check(recorded_open == [],
+          "all delta = 4 owner rows are recorded dead after the S5/S6 "
+          "empty-aware repair")
+    print("    open cell rows: (none)")
     for k in sorted(residual, key=lambda k: (-k[0], k[3], k[2])):
         print(f"      ({k[0]},{k[1]}) s={k[2]:>2} j={k[3]}")
 
     # the reduction sequence the anomalous row's note records
     n, seq = len(alive), []
     for _, rids in ANOMALOUS_SEQUENCE:
-        n -= sum(len(OWNERS[r]) for r in rids)
+        n -= sum(len(OWNERS[r]) for r in rids if rows[r].get("dead"))
         seq.append(n)
     check(seq[0] == 44 and seq[-1] == 0,
-          f"the note's 50 -> 44 -> ... -> 0 reduction reproduces off this "
+          f"the restored 50 -> 44 -> ... -> 0 reduction reproduces off this "
           f"ownership map: {' -> '.join(str(x) for x in [len(alive)] + seq)}")
 
     # ----------------------------------------------------- ledger closure #
@@ -396,8 +409,9 @@ def main(rederive=DEFAULT_REDERIVE):
         return 1
     print(f"cellclass:d4-priced replayed: 18 of the 68 open delta = 4 cells die at")
     print(f"paranoid c = 2j pricing -- every kill off an M table re-derived here --")
-    print(f"and the 50 survivors are exactly the cells the other thirty rows own;")
-    print(f"cellclass:d4-anomalous carries no cells still open.")
+    print(f"and the 50 survivors are exactly the cells the split owner rows name;")
+    print(f"S5 and S6 are recorded closed by their repair rows; "
+          f"cellclass:d4-anomalous carries no unnamed cells.")
     return 0
 
 

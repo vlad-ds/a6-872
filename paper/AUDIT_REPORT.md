@@ -300,6 +300,22 @@ definitions changed a numeric result. This is the strongest single piece of evid
 reduction's definitions pin down the objects they claim to, and it closed the highest-value item
 on the campaign's own task register.
 
+### 6.6 The certification programme and the reopen-repair cycle (28 July 2026)
+
+A per-site certification of every production prune under the corrected schema (208 certificate
+documents: 190 certified, seven insufficient, six failed) produced the project's most serious
+late findings: the frozen S5 and S6 full/full scans of the `(2,2) j = 2` column had omitted
+empty-outer-region case families — at S6, 380 genuine scan survivors the frozen pipeline had
+never examined. Both cells were **reopened in the ledger**, which displayed `Open cells: 2` and
+a weakened rung while the repair ran: complete universes regenerated from the declarative
+definitions, swept by two independent implementations with exact semantic survivor-set equality
+and **zero completions**, then re-closed at own tier `V-orch` — a strictly higher standard than
+before the reopening. The same programme proved the L1/S3 packet-key digest substitution exact
+(39,300 buckets, literal within-bucket equality, zero conflicts), and replaced the project's
+oldest unarchived claim — the 182,460-overlay sweep — with a double-implemented, archived
+computation at `V-2impl`. The reopen-repair archaeology is retained in full: the ledger's
+history shows the honest sequence closed, reopened, repaired, re-closed.
+
 ## 7. The evidence machinery
 
 ### 7.1 The ladder
@@ -325,14 +341,14 @@ weakest link.
 
 `AUDIT.md` is generated from `ledger/` by `audit/build_audit_matrix.py`, never hand-edited, and
 regenerates deterministically. It displays, per cell class, both the row's own tier and its
-effective tier; the effective column is the one to quote. As of this revision the result's closure
-has 89 rows including the rung itself: by own tier, two rows at `L` (the `(2,2) j = 2` column and
-the continuation-abstraction obligation); by effective tier, eighteen rows at `L`, all reached
-through those two; nothing at `agent` or `sketch`. The closure contains the finite L4 premise row,
-the continuation-abstraction obligation, the discharged kernel-conformance row, and the
-upper-bound witness row, and excludes the general port-theorem sketch. **Twenty-two of the 115
-`delta = 4` cells stand at effective `L`** (fifteen classes: one at own tier `L`, fourteen pulled
-down by the continuation-abstraction obligation); the remaining 93 stand at `receipts` or above.
+effective tier; the effective column is the one to quote. As of the settled pre-release state, nothing
+in the result's closure sits at `agent` or `sketch`; the closure contains the pairwise port
+premise, the discharged kernel-conformance row, the upper-bound witness row, and the two open
+obligations — continuation abstraction and production prune certificates — and excludes the
+general port-theorem sketch. **Twenty-two of the 115 `delta = 4` cells stand at effective `L`,
+in twenty classes: exactly two cells (the `s = 3, 4` members of the split `(2,2) j = 2` column)
+at own tier `L`, the rest held only by the two open obligations.** The remaining 93 stand at
+`receipts` or above; the audit matrix carries the live per-class view.
 
 Ledger coverage: `verify/verify_all.py` prints the live row and checker counts (138 rows at last
 run: 48 with offline checkers, 44 bundle-bound, 46 with no checker). Of the 20 cells an outside
@@ -365,8 +381,7 @@ audited by a second, which found and repaired four proof and scope gaps in the s
 consumes G1 over any beta branch of any affected cell. The audit also surfaced and specified
 fixes for a package definition conflict (`eta_rev`), a hidden ledger dependency, and an unsound
 composition step in the first submitted prune schema — each recorded rather than silently
-repaired. The audit's specified ledger rows and dependency edits are in execution and land as
-ordinary ledger mutations with their own gates.
+repaired. The audit's specified rows and dependency edits are executed and gated in the ledger.
 
 ### 7.4 What a shipped archive verifier is worth
 
@@ -418,9 +433,11 @@ In order of value, with current status:
    family, seeded from the collided-fibre danger set. The one open item that is a logical
    obligation rather than an evidence shortfall, and now — with fourteen classes held at
    effective `L` by this single row — by far the highest-leverage remaining computation.
-3. **Independent replay of the `(2,2) j = 2` column** (six cells). For `s = 3` no download can
-   substitute — the producer shards are gone; it needs regeneration, which the fail-closed recut
-   already provides for the branch that had the provenance hole.
+3. **Independent replay of the residual `(2,2) j = 2` cells.** After the reopen-repair cycle,
+   `s = 5, 6` carry two-implementation full-universe replays and `s = 7, 8` carry the
+   prune-evidence bundle; only `s = 3` and `s = 4` remain single-implementation. For `s = 3` no
+   download can substitute — the producer shards are gone; the fail-closed recut already covers
+   the branch that had the provenance hole.
 4. **Recompute and archive the `beta = 0` branch of `(3,1) s = 2 j = 3`** (182,460 overlays, no
    archived source).
 5. **Independent regeneration of the pre-clean portfolio set compared by set equality** (risk C's
@@ -460,5 +477,4 @@ The release archives and the 872 corpus are not in git; their hashes are, and
 `verify/fetch_archives.py` retrieves and hash-checks them. `ledger.py validate` fails if any row
 references a path that is neither present nor listed in the bulk manifest. One ledger row cited in
 the paper (the defect-frontier result of its §10) lives in the campaign repository with its
-checker; it is the only such row, and it is scheduled to move into this package with its
-checker in the next ledger round.
+checker; it is the only such row, scheduled to move into the package at the next ledger round.

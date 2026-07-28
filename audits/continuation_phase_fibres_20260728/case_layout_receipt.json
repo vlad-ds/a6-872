@@ -1,0 +1,151 @@
+{
+  "case_census": {
+    "cases": 749745,
+    "categories": 209,
+    "explicit_empty_slot_cases": 101358,
+    "explicit_empty_slot_position_occurrences": {
+      "0": 20670,
+      "1": 20724,
+      "2": 20730,
+      "3": 20724,
+      "4": 20670
+    },
+    "patterns": {
+      "HHKK": 252239,
+      "HKHK": 247591,
+      "HKKH": 249915
+    },
+    "seed_categories_unseen": []
+  },
+  "compact_membership": {
+    "categories": 209,
+    "missing_rows": 0,
+    "multiplicity_mismatches": 0,
+    "seed_fibres_present": 2110,
+    "seed_raw_members_represented": 5279
+  },
+  "containment": {
+    "observation_sha256": "b59799156dd821710f48c7a4c6ae7e7511475a3b00adbe8773cc05f284e385a5",
+    "raw_member_slot_contexts": 1804164,
+    "slot_fibre_occurrences": 866997,
+    "within_fibre_observation_splits": 0
+  },
+  "historical_s4_remaining_scope": {
+    "builder_sha256": "87c9ed9391bc35609c147eb309a2400b76eea02f813c3e99b024018faad24aea",
+    "categories": 39,
+    "citations": {
+      "builder": "lines 19-25",
+      "consumer": "lines 6, 8, 10"
+    },
+    "consumer_sha256": "df3dab342f201000719c52e11efcfa7b0f057d35bf29a165c28b4e4a9e17efe8",
+    "corrected_cases_sha256": "89e857846377007464f10156f512387655c09851ac9ecfa9c33bbb9671a7ee99",
+    "corrected_empty_positions": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+    },
+    "historical_cases_sha256": "40aa17fdb4a4eadd1b335f199276cde7d31591c476a160409306590be5a7382f",
+    "historical_short_rows": 4,
+    "interpretation": "The lost empty-slot position remains a historical/global unexamined scope; intersection 0/2110 means it is not an in-seed STOP for this checker.",
+    "seed_category_key_intersection": 0,
+    "seed_fibre_intersection": 0,
+    "status": "REAL_POSITIONAL_LOSS_OUTSIDE_THIS_SEED"
+  },
+  "mechanical_dead_field_check": {
+    "consumer_record_fields": [
+      "start",
+      "exit",
+      "class_mask",
+      "loop_mask"
+    ],
+    "fixed_chronological_slots": 5,
+    "lost_identifiers_checked_absent": {
+      "macro_id": false,
+      "q_sequence": false,
+      "raw_chain": false,
+      "trailing_phase": false
+    },
+    "slot_roles": {
+      "HHKK": [
+        "before",
+        "between",
+        "after",
+        "between",
+        "after"
+      ],
+      "HKHK": [
+        "before",
+        "after",
+        "between",
+        "between",
+        "after"
+      ],
+      "HKKH": [
+        "before",
+        "after",
+        "between",
+        "between",
+        "after"
+      ]
+    },
+    "source_hashes_pinned": true
+  },
+  "production_sources": {
+    "archive_member:build_cases.py": {
+      "citations": [
+        "lines 16",
+        "43",
+        "51-54"
+      ],
+      "sha256": "16407cf50c2129d2d316709da9c0cc6cb4440742fca488e61c0037ddf9e678e5"
+    },
+    "archive_member:compact_two_all.cpp": {
+      "citations": [
+        "lines 7-10",
+        "19",
+        "23-26",
+        "30-58"
+      ],
+      "sha256": "00dd578bd14f3d6181cf1f78299565b1dce197af405a8e2ff928aca3faae6256"
+    }
+  },
+  "result": "No in-scope lost-field read and no behaviour split. Historical S4 remains open outside the exact seed domain.",
+  "schema": "continuation-phase-case-layout-v1",
+  "scope": "finite containment for the shipped s1_j2 two-colour HHKK/HKHK/HKKH fixed-five-slot case interface only",
+  "seed": {
+    "budgets": {
+      "2": 4,
+      "3": 27,
+      "4": 70,
+      "5": 178,
+      "6": 322,
+      "7": 660,
+      "8": 333,
+      "9": 516
+    },
+    "canonical_seed_sha256": "dccfd9dc3e9bc0b0e06176f7cfd0a38f02ea91fb62c2a7da862e0077974d027c",
+    "categories": 112,
+    "distinct_q_sequences": {
+      "2": 1603,
+      "3": 27,
+      "4": 468,
+      "8": 12
+    },
+    "fibre_sizes": {
+      "10": 12,
+      "2": 1603,
+      "3": 27,
+      "4": 468
+    },
+    "fibres": 2110,
+    "modes": {
+      "b": 700,
+      "i": 700,
+      "t": 700,
+      "u": 10
+    },
+    "raw_members": 5279
+  },
+  "status": "PASS"
+}

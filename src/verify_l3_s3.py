@@ -163,7 +163,9 @@ def main() -> int:
     print("every scalar in the last cell reproduces from our own tables, the frozen "
           "ledger is internally consistent, and its input catalogues match three "
           "independently hash-bound releases.")
-    print("209 cells, 209 dead.  a(6) = 872.")
+    print("This checker establishes the scoped L3/S3 cell only. The current ledger "
+          "records all 209 confinement-partition cells dead; other load-bearing "
+          "evidence gaps still control the global rung's effective tier.")
     return 0
 
 

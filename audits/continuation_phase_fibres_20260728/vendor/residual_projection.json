@@ -1,0 +1,3927 @@
+{
+  "case_projection": {
+    "all_cases": 73824,
+    "selected_cases": 9880,
+    "selected_category_slot_counts": {
+      "0": 1806,
+      "1": 602,
+      "10": 2026,
+      "100": 4,
+      "101": 30,
+      "102": 10,
+      "103": 10,
+      "13": 216,
+      "14": 72,
+      "15": 72,
+      "16": 672,
+      "17": 224,
+      "18": 224,
+      "19": 1572,
+      "2": 602,
+      "20": 524,
+      "21": 524,
+      "23": 3012,
+      "24": 1004,
+      "25": 1004,
+      "27": 18,
+      "28": 6,
+      "29": 6,
+      "30": 84,
+      "31": 28,
+      "32": 28,
+      "33": 264,
+      "34": 88,
+      "35": 88,
+      "36": 660,
+      "37": 220,
+      "38": 220,
+      "4": 3528,
+      "40": 1341,
+      "41": 447,
+      "42": 447,
+      "44": 2340,
+      "45": 780,
+      "46": 780,
+      "48": 3582,
+      "49": 1194,
+      "5": 1176,
+      "50": 1194,
+      "52": 36,
+      "53": 12,
+      "54": 12,
+      "55": 156,
+      "56": 52,
+      "57": 52,
+      "58": 420,
+      "59": 140,
+      "6": 1176,
+      "60": 140,
+      "61": 888,
+      "62": 296,
+      "63": 296,
+      "65": 12,
+      "66": 4,
+      "67": 4,
+      "68": 48,
+      "69": 16,
+      "70": 16,
+      "71": 138,
+      "72": 46,
+      "73": 46,
+      "74": 312,
+      "75": 104,
+      "76": 104,
+      "78": 564,
+      "79": 188,
+      "8": 6078,
+      "80": 188,
+      "82": 888,
+      "83": 296,
+      "84": 296,
+      "86": 12,
+      "87": 4,
+      "88": 4,
+      "89": 48,
+      "9": 2026,
+      "90": 16,
+      "91": 16,
+      "92": 120,
+      "93": 40,
+      "94": 40,
+      "95": 3,
+      "96": 1,
+      "97": 1,
+      "98": 12,
+      "99": 4
+    },
+    "selected_dh": 1,
+    "selected_dk": 0,
+    "selected_empty_cases": 1290,
+    "selected_nonempty_slot_occurrences": 48100,
+    "selected_pattern": "HKKH",
+    "selected_slot_fibre_occurrences": 2215,
+    "selected_used_categories": 90
+  },
+  "domain_categories": [
+    {
+      "budget": 0,
+      "category_id": 0,
+      "length": 1,
+      "mode": "b",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 1,
+      "length": 1,
+      "mode": "i",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 2,
+      "length": 1,
+      "mode": "t",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 3,
+      "length": 1,
+      "mode": "u",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 4,
+      "length": 2,
+      "mode": "b",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 5,
+      "length": 2,
+      "mode": "i",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 6,
+      "length": 2,
+      "mode": "t",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 7,
+      "length": 2,
+      "mode": "u",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 8,
+      "length": 3,
+      "mode": "b",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 9,
+      "length": 3,
+      "mode": "i",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 10,
+      "length": 3,
+      "mode": "t",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 11,
+      "length": 3,
+      "mode": "u",
+      "record_count": 720
+    },
+    {
+      "budget": 0,
+      "category_id": 12,
+      "length": 4,
+      "mode": "u",
+      "record_count": 720
+    },
+    {
+      "budget": 1,
+      "category_id": 13,
+      "length": 1,
+      "mode": "b",
+      "record_count": 720
+    },
+    {
+      "budget": 1,
+      "category_id": 14,
+      "length": 1,
+      "mode": "i",
+      "record_count": 720
+    },
+    {
+      "budget": 1,
+      "category_id": 15,
+      "length": 1,
+      "mode": "t",
+      "record_count": 720
+    },
+    {
+      "budget": 1,
+      "category_id": 16,
+      "length": 2,
+      "mode": "b",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 17,
+      "length": 2,
+      "mode": "i",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 18,
+      "length": 2,
+      "mode": "t",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 19,
+      "length": 3,
+      "mode": "b",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 20,
+      "length": 3,
+      "mode": "i",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 21,
+      "length": 3,
+      "mode": "t",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 22,
+      "length": 3,
+      "mode": "u",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 23,
+      "length": 4,
+      "mode": "b",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 24,
+      "length": 4,
+      "mode": "i",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 25,
+      "length": 4,
+      "mode": "t",
+      "record_count": 1440
+    },
+    {
+      "budget": 1,
+      "category_id": 26,
+      "length": 4,
+      "mode": "u",
+      "record_count": 1440
+    },
+    {
+      "budget": 2,
+      "category_id": 27,
+      "length": 1,
+      "mode": "b",
+      "record_count": 720
+    },
+    {
+      "budget": 2,
+      "category_id": 28,
+      "length": 1,
+      "mode": "i",
+      "record_count": 720
+    },
+    {
+      "budget": 2,
+      "category_id": 29,
+      "length": 1,
+      "mode": "t",
+      "record_count": 720
+    },
+    {
+      "budget": 2,
+      "category_id": 30,
+      "length": 2,
+      "mode": "b",
+      "record_count": 6480
+    },
+    {
+      "budget": 2,
+      "category_id": 31,
+      "length": 2,
+      "mode": "i",
+      "record_count": 6480
+    },
+    {
+      "budget": 2,
+      "category_id": 32,
+      "length": 2,
+      "mode": "t",
+      "record_count": 6480
+    },
+    {
+      "budget": 2,
+      "category_id": 33,
+      "length": 3,
+      "mode": "b",
+      "record_count": 5040
+    },
+    {
+      "budget": 2,
+      "category_id": 34,
+      "length": 3,
+      "mode": "i",
+      "record_count": 5040
+    },
+    {
+      "budget": 2,
+      "category_id": 35,
+      "length": 3,
+      "mode": "t",
+      "record_count": 5040
+    },
+    {
+      "budget": 2,
+      "category_id": 36,
+      "length": 4,
+      "mode": "b",
+      "record_count": 5040
+    },
+    {
+      "budget": 2,
+      "category_id": 37,
+      "length": 4,
+      "mode": "i",
+      "record_count": 5040
+    },
+    {
+      "budget": 2,
+      "category_id": 38,
+      "length": 4,
+      "mode": "t",
+      "record_count": 5040
+    },
+    {
+      "budget": 2,
+      "category_id": 39,
+      "length": 4,
+      "mode": "u",
+      "record_count": 5040
+    },
+    {
+      "budget": 2,
+      "category_id": 40,
+      "length": 5,
+      "mode": "b",
+      "record_count": 3600
+    },
+    {
+      "budget": 2,
+      "category_id": 41,
+      "length": 5,
+      "mode": "i",
+      "record_count": 3600
+    },
+    {
+      "budget": 2,
+      "category_id": 42,
+      "length": 5,
+      "mode": "t",
+      "record_count": 3600
+    },
+    {
+      "budget": 2,
+      "category_id": 43,
+      "length": 5,
+      "mode": "u",
+      "record_count": 3600
+    },
+    {
+      "budget": 2,
+      "category_id": 44,
+      "length": 6,
+      "mode": "b",
+      "record_count": 1440
+    },
+    {
+      "budget": 2,
+      "category_id": 45,
+      "length": 6,
+      "mode": "i",
+      "record_count": 1440
+    },
+    {
+      "budget": 2,
+      "category_id": 46,
+      "length": 6,
+      "mode": "t",
+      "record_count": 1440
+    },
+    {
+      "budget": 2,
+      "category_id": 47,
+      "length": 6,
+      "mode": "u",
+      "record_count": 1440
+    },
+    {
+      "budget": 2,
+      "category_id": 48,
+      "length": 7,
+      "mode": "b",
+      "record_count": 720
+    },
+    {
+      "budget": 2,
+      "category_id": 49,
+      "length": 7,
+      "mode": "i",
+      "record_count": 720
+    },
+    {
+      "budget": 2,
+      "category_id": 50,
+      "length": 7,
+      "mode": "t",
+      "record_count": 720
+    },
+    {
+      "budget": 2,
+      "category_id": 51,
+      "length": 7,
+      "mode": "u",
+      "record_count": 720
+    },
+    {
+      "budget": 3,
+      "category_id": 52,
+      "length": 4,
+      "mode": "b",
+      "record_count": 18720
+    },
+    {
+      "budget": 3,
+      "category_id": 53,
+      "length": 4,
+      "mode": "i",
+      "record_count": 18720
+    },
+    {
+      "budget": 3,
+      "category_id": 54,
+      "length": 4,
+      "mode": "t",
+      "record_count": 18720
+    },
+    {
+      "budget": 3,
+      "category_id": 55,
+      "length": 5,
+      "mode": "b",
+      "record_count": 18000
+    },
+    {
+      "budget": 3,
+      "category_id": 56,
+      "length": 5,
+      "mode": "i",
+      "record_count": 18000
+    },
+    {
+      "budget": 3,
+      "category_id": 57,
+      "length": 5,
+      "mode": "t",
+      "record_count": 18000
+    },
+    {
+      "budget": 3,
+      "category_id": 58,
+      "length": 6,
+      "mode": "b",
+      "record_count": 8640
+    },
+    {
+      "budget": 3,
+      "category_id": 59,
+      "length": 6,
+      "mode": "i",
+      "record_count": 8640
+    },
+    {
+      "budget": 3,
+      "category_id": 60,
+      "length": 6,
+      "mode": "t",
+      "record_count": 8640
+    },
+    {
+      "budget": 3,
+      "category_id": 61,
+      "length": 7,
+      "mode": "b",
+      "record_count": 2160
+    },
+    {
+      "budget": 3,
+      "category_id": 62,
+      "length": 7,
+      "mode": "i",
+      "record_count": 2160
+    },
+    {
+      "budget": 3,
+      "category_id": 63,
+      "length": 7,
+      "mode": "t",
+      "record_count": 2160
+    },
+    {
+      "budget": 3,
+      "category_id": 64,
+      "length": 7,
+      "mode": "u",
+      "record_count": 2160
+    },
+    {
+      "budget": 4,
+      "category_id": 65,
+      "length": 5,
+      "mode": "b",
+      "record_count": 66240
+    },
+    {
+      "budget": 4,
+      "category_id": 66,
+      "length": 5,
+      "mode": "i",
+      "record_count": 66240
+    },
+    {
+      "budget": 4,
+      "category_id": 67,
+      "length": 5,
+      "mode": "t",
+      "record_count": 66240
+    },
+    {
+      "budget": 4,
+      "category_id": 68,
+      "length": 6,
+      "mode": "b",
+      "record_count": 46080
+    },
+    {
+      "budget": 4,
+      "category_id": 69,
+      "length": 6,
+      "mode": "i",
+      "record_count": 46080
+    },
+    {
+      "budget": 4,
+      "category_id": 70,
+      "length": 6,
+      "mode": "t",
+      "record_count": 46080
+    },
+    {
+      "budget": 4,
+      "category_id": 71,
+      "length": 7,
+      "mode": "b",
+      "record_count": 15120
+    },
+    {
+      "budget": 4,
+      "category_id": 72,
+      "length": 7,
+      "mode": "i",
+      "record_count": 15120
+    },
+    {
+      "budget": 4,
+      "category_id": 73,
+      "length": 7,
+      "mode": "t",
+      "record_count": 15120
+    },
+    {
+      "budget": 4,
+      "category_id": 74,
+      "length": 8,
+      "mode": "b",
+      "record_count": 5040
+    },
+    {
+      "budget": 4,
+      "category_id": 75,
+      "length": 8,
+      "mode": "i",
+      "record_count": 5040
+    },
+    {
+      "budget": 4,
+      "category_id": 76,
+      "length": 8,
+      "mode": "t",
+      "record_count": 5040
+    },
+    {
+      "budget": 4,
+      "category_id": 77,
+      "length": 8,
+      "mode": "u",
+      "record_count": 5040
+    },
+    {
+      "budget": 4,
+      "category_id": 78,
+      "length": 9,
+      "mode": "b",
+      "record_count": 1440
+    },
+    {
+      "budget": 4,
+      "category_id": 79,
+      "length": 9,
+      "mode": "i",
+      "record_count": 1440
+    },
+    {
+      "budget": 4,
+      "category_id": 80,
+      "length": 9,
+      "mode": "t",
+      "record_count": 1440
+    },
+    {
+      "budget": 4,
+      "category_id": 81,
+      "length": 9,
+      "mode": "u",
+      "record_count": 1440
+    },
+    {
+      "budget": 4,
+      "category_id": 82,
+      "length": 10,
+      "mode": "b",
+      "record_count": 720
+    },
+    {
+      "budget": 4,
+      "category_id": 83,
+      "length": 10,
+      "mode": "i",
+      "record_count": 720
+    },
+    {
+      "budget": 4,
+      "category_id": 84,
+      "length": 10,
+      "mode": "t",
+      "record_count": 720
+    },
+    {
+      "budget": 4,
+      "category_id": 85,
+      "length": 10,
+      "mode": "u",
+      "record_count": 720
+    },
+    {
+      "budget": 5,
+      "category_id": 86,
+      "length": 8,
+      "mode": "b",
+      "record_count": 57600
+    },
+    {
+      "budget": 5,
+      "category_id": 87,
+      "length": 8,
+      "mode": "i",
+      "record_count": 57600
+    },
+    {
+      "budget": 5,
+      "category_id": 88,
+      "length": 8,
+      "mode": "t",
+      "record_count": 57600
+    },
+    {
+      "budget": 5,
+      "category_id": 89,
+      "length": 9,
+      "mode": "b",
+      "record_count": 21600
+    },
+    {
+      "budget": 5,
+      "category_id": 90,
+      "length": 9,
+      "mode": "i",
+      "record_count": 21600
+    },
+    {
+      "budget": 5,
+      "category_id": 91,
+      "length": 9,
+      "mode": "t",
+      "record_count": 21600
+    },
+    {
+      "budget": 5,
+      "category_id": 92,
+      "length": 10,
+      "mode": "b",
+      "record_count": 2880
+    },
+    {
+      "budget": 5,
+      "category_id": 93,
+      "length": 10,
+      "mode": "i",
+      "record_count": 2880
+    },
+    {
+      "budget": 5,
+      "category_id": 94,
+      "length": 10,
+      "mode": "t",
+      "record_count": 2880
+    },
+    {
+      "budget": 6,
+      "category_id": 95,
+      "length": 9,
+      "mode": "b",
+      "record_count": 128160
+    },
+    {
+      "budget": 6,
+      "category_id": 96,
+      "length": 9,
+      "mode": "i",
+      "record_count": 128160
+    },
+    {
+      "budget": 6,
+      "category_id": 97,
+      "length": 9,
+      "mode": "t",
+      "record_count": 128160
+    },
+    {
+      "budget": 6,
+      "category_id": 98,
+      "length": 10,
+      "mode": "b",
+      "record_count": 33120
+    },
+    {
+      "budget": 6,
+      "category_id": 99,
+      "length": 10,
+      "mode": "i",
+      "record_count": 33120
+    },
+    {
+      "budget": 6,
+      "category_id": 100,
+      "length": 10,
+      "mode": "t",
+      "record_count": 33120
+    },
+    {
+      "budget": 6,
+      "category_id": 101,
+      "length": 11,
+      "mode": "b",
+      "record_count": 2880
+    },
+    {
+      "budget": 6,
+      "category_id": 102,
+      "length": 11,
+      "mode": "i",
+      "record_count": 2880
+    },
+    {
+      "budget": 6,
+      "category_id": 103,
+      "length": 11,
+      "mode": "t",
+      "record_count": 2880
+    }
+  ],
+  "rows": [
+    {
+      "chain_sha256": "8a3a885a41c2cce34c038ad463a47b44bfba1e16b5dd80eed8fe9ae8ac54a7f1",
+      "enriched_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000040000150018008c00ffffffffffff",
+      "fibre_id": "025563afdc5d6025659ac3c2008230dc5d1f4743800806e5464b6c638d4b8aa0",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        0,
+        21,
+        24,
+        140
+      ],
+      "packed_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000",
+      "raw_template_index": 66,
+      "trailing_phase": 1,
+      "upstream_category_id": 67,
+      "upstream_record_index": 47520
+    },
+    {
+      "chain_sha256": "387a6e4f7aefabd707a7b09185016a936453ef191fa948c93e096514ee1687e4",
+      "enriched_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000040000140015001800ffffffffffff",
+      "fibre_id": "025563afdc5d6025659ac3c2008230dc5d1f4743800806e5464b6c638d4b8aa0",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        0,
+        20,
+        21,
+        24
+      ],
+      "packed_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000",
+      "raw_template_index": 68,
+      "trailing_phase": 2,
+      "upstream_category_id": 67,
+      "upstream_record_index": 48960
+    },
+    {
+      "chain_sha256": "a10b043b7eba9db669b15d10c23528770ae3fb3b3aebf03437a835fd30558398",
+      "enriched_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "06ab36a68a62e632327d870c0278501eb7daddf02b1c6cd537a7535cafc50cd5",
+      "key": [
+        4,
+        6,
+        "t"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000",
+      "raw_template_index": 14,
+      "trailing_phase": 1,
+      "upstream_category_id": 70,
+      "upstream_record_index": 10080
+    },
+    {
+      "chain_sha256": "93e981dc0a018a29b04674c661bf9110ae0d408af73fb610793549ddd1813fea",
+      "enriched_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "06ab36a68a62e632327d870c0278501eb7daddf02b1c6cd537a7535cafc50cd5",
+      "key": [
+        4,
+        6,
+        "t"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000",
+      "raw_template_index": 17,
+      "trailing_phase": 2,
+      "upstream_category_id": 70,
+      "upstream_record_index": 12240
+    },
+    {
+      "chain_sha256": "c5ff757f7a3de897cfc9b4dd206558fa918bd292bd7a9f065107e1e935eae1c4",
+      "enriched_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000045000510052008402ffffffffffff",
+      "fibre_id": "0753fbb414b5341b805a6dfc7bc54192e18543ecd0649ee79f24958868b1771d",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        644
+      ],
+      "packed_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000",
+      "raw_template_index": 27,
+      "trailing_phase": 1,
+      "upstream_category_id": 67,
+      "upstream_record_index": 19440
+    },
+    {
+      "chain_sha256": "84e42678b235d429316d76e89fdf5f2139deffe983db449bf8a7741eeb5a15b7",
+      "enriched_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000045000510052005400ffffffffffff",
+      "fibre_id": "0753fbb414b5341b805a6dfc7bc54192e18543ecd0649ee79f24958868b1771d",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        84
+      ],
+      "packed_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000",
+      "raw_template_index": 30,
+      "trailing_phase": 2,
+      "upstream_category_id": 67,
+      "upstream_record_index": 21600
+    },
+    {
+      "chain_sha256": "7590b4c4af2829691a74ab979b7184276abb34f3109f2e0dc989763a39da93ca",
+      "enriched_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000040000070009002701ffffffffffff",
+      "fibre_id": "08ac1b2b76d256e13b35dfe5eb46e960bfc9a8afc3a35bf95ffb00faae85a679",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        295
+      ],
+      "packed_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000",
+      "raw_template_index": 61,
+      "trailing_phase": 0,
+      "upstream_category_id": 66,
+      "upstream_record_index": 43920
+    },
+    {
+      "chain_sha256": "6c96749b3510a1ec2f2544753edc35185d3cdf9964b9548a298b66b9c3437fcf",
+      "enriched_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000040000060007000900ffffffffffff",
+      "fibre_id": "08ac1b2b76d256e13b35dfe5eb46e960bfc9a8afc3a35bf95ffb00faae85a679",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        0,
+        6,
+        7,
+        9
+      ],
+      "packed_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000",
+      "raw_template_index": 64,
+      "trailing_phase": 1,
+      "upstream_category_id": 66,
+      "upstream_record_index": 46080
+    },
+    {
+      "chain_sha256": "c5ff757f7a3de897cfc9b4dd206558fa918bd292bd7a9f065107e1e935eae1c4",
+      "enriched_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000045000510052008402ffffffffffff",
+      "fibre_id": "0a7e994f8470270db5be98c8e842f11a8c326e06102a09f4355279939a630cc9",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        644
+      ],
+      "packed_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000",
+      "raw_template_index": 27,
+      "trailing_phase": 1,
+      "upstream_category_id": 65,
+      "upstream_record_index": 19440
+    },
+    {
+      "chain_sha256": "84e42678b235d429316d76e89fdf5f2139deffe983db449bf8a7741eeb5a15b7",
+      "enriched_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000045000510052005400ffffffffffff",
+      "fibre_id": "0a7e994f8470270db5be98c8e842f11a8c326e06102a09f4355279939a630cc9",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        84
+      ],
+      "packed_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000",
+      "raw_template_index": 30,
+      "trailing_phase": 2,
+      "upstream_category_id": 65,
+      "upstream_record_index": 21600
+    },
+    {
+      "chain_sha256": "750b4dfd1ff0ad203f43f8b5c6a7643e8b0728a1e702a04a11ed2b67bdf621ee",
+      "enriched_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000035a005d00a901ffffffffffffffff",
+      "fibre_id": "0a81dd5414b28661c1359b0dbeed9e5c304a077b4d40fba9bef0168acd4729c8",
+      "key": [
+        3,
+        6,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        425
+      ],
+      "packed_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000",
+      "raw_template_index": 1,
+      "trailing_phase": 1,
+      "upstream_category_id": 60,
+      "upstream_record_index": 720
+    },
+    {
+      "chain_sha256": "72ceae3cfc97684bfd269931de4b07088f070a8aa5736cf0c543642c63f0f566",
+      "enriched_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000035a005c005d00ffffffffffffffff",
+      "fibre_id": "0a81dd5414b28661c1359b0dbeed9e5c304a077b4d40fba9bef0168acd4729c8",
+      "key": [
+        3,
+        6,
+        "t"
+      ],
+      "omissions": [
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000",
+      "raw_template_index": 4,
+      "trailing_phase": 2,
+      "upstream_category_id": 60,
+      "upstream_record_index": 2880
+    },
+    {
+      "chain_sha256": "03edb3c383269dcca961e019316770cf825c15a633efae0129ddf8473273dce0",
+      "enriched_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000042d002e0031004402ffffffffffff",
+      "fibre_id": "12b6dc64cfe363be0f11dee9fd52d35c5adaf809f32b772820f6543db3d3c9ad",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        45,
+        46,
+        49,
+        580
+      ],
+      "packed_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000",
+      "raw_template_index": 45,
+      "trailing_phase": 2,
+      "upstream_category_id": 65,
+      "upstream_record_index": 32400
+    },
+    {
+      "chain_sha256": "2b21660553857dffcef3c08cbff6e796f194a6e7f634040212c62a35f8e4da20",
+      "enriched_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000042d002e0030003100ffffffffffff",
+      "fibre_id": "12b6dc64cfe363be0f11dee9fd52d35c5adaf809f32b772820f6543db3d3c9ad",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        45,
+        46,
+        48,
+        49
+      ],
+      "packed_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000",
+      "raw_template_index": 48,
+      "trailing_phase": 3,
+      "upstream_category_id": 65,
+      "upstream_record_index": 34560
+    },
+    {
+      "chain_sha256": "6f163d594caaea77c1504fea4732ae8d71d1d196874e4584b9868d78c64ab816",
+      "enriched_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000063200340035005a005d002c01ffff",
+      "fibre_id": "17346979752f3af34f12f756831fe93aabe7af081d2489064bd623aa58c890bc",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        50,
+        52,
+        53,
+        90,
+        93,
+        300
+      ],
+      "packed_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000",
+      "raw_template_index": 23,
+      "trailing_phase": 2,
+      "upstream_category_id": 96,
+      "upstream_record_index": 16560
+    },
+    {
+      "chain_sha256": "a1e61cf2386fc0322bdf2845e8259397a1fc567cd319e62af38636359614924b",
+      "enriched_hex": "3101fb00830e09435b001828e34d2034410f000001060d0000000218000000000000000000000000000000000632003300340035005a005d00ffff",
+      "fibre_id": "17346979752f3af34f12f756831fe93aabe7af081d2489064bd623aa58c890bc",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        50,
+        51,
+        52,
+        53,
+        90,
+        93
+      ],
+      "packed_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000",
+      "raw_template_index": 25,
+      "trailing_phase": 3,
+      "upstream_category_id": 96,
+      "upstream_record_index": 18000
+    },
+    {
+      "chain_sha256": "f01e41b2e799773a62761aaa78ea67f452f0cb5d8ada7e4aee8d04f23c0e847a",
+      "enriched_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000065a005d00640066006800fd01ffff",
+      "fibre_id": "17f57780f7c90c0edd28742dfe386c504232a85d7c3175a51de5af66e3cfc3e7",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104,
+        509
+      ],
+      "packed_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000",
+      "raw_template_index": 15,
+      "trailing_phase": 1,
+      "upstream_category_id": 95,
+      "upstream_record_index": 10800
+    },
+    {
+      "chain_sha256": "65155317d72db4609171f995162ec070653ef398ec9827cc506fd53cc65a1021",
+      "enriched_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000065a005d006400660067006800ffff",
+      "fibre_id": "17f57780f7c90c0edd28742dfe386c504232a85d7c3175a51de5af66e3cfc3e7",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        103,
+        104
+      ],
+      "packed_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000",
+      "raw_template_index": 17,
+      "trailing_phase": 2,
+      "upstream_category_id": 95,
+      "upstream_record_index": 12240
+    },
+    {
+      "chain_sha256": "4ad80154a8bf8a4982bd558598b4db1a17a5e173ac92ea01ac38c2cc159089eb",
+      "enriched_hex": "3101f3000922034902004d00030000344101000001020100000048000000000000000000000000000000000003500052000e01ffffffffffffffff",
+      "fibre_id": "1a27eb9fecf7659d7f0067c6f0703147b8b06d2e8ac37ae180bf6758b112e776",
+      "key": [
+        3,
+        5,
+        "i"
+      ],
+      "omissions": [
+        80,
+        82,
+        270
+      ],
+      "packed_hex": "3101f3000922034902004d000300003441010000010201000000480000000000000000000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 1,
+      "upstream_category_id": 56,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "dc5203ba23e4f60b32c0804ec288e7eafcf8220a5c4d67b5b3f30e9f10b1084c",
+      "enriched_hex": "3101f3000922034902004d00030000344101000001020100000048000000000000000000000000000000000003500051005200ffffffffffffffff",
+      "fibre_id": "1a27eb9fecf7659d7f0067c6f0703147b8b06d2e8ac37ae180bf6758b112e776",
+      "key": [
+        3,
+        5,
+        "i"
+      ],
+      "omissions": [
+        80,
+        81,
+        82
+      ],
+      "packed_hex": "3101f3000922034902004d000300003441010000010201000000480000000000000000000000000000000000",
+      "raw_template_index": 9,
+      "trailing_phase": 2,
+      "upstream_category_id": 56,
+      "upstream_record_index": 6480
+    },
+    {
+      "chain_sha256": "c94f739d24661808420304d8d5945c7de51bc7234601f71ed0dda78434c1efd5",
+      "enriched_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000040000070009002701ffffffffffff",
+      "fibre_id": "21060caa3da17dd113be10257fc38b29d725a0055693d0a85e20a1acf7df62fd",
+      "key": [
+        4,
+        6,
+        "i"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        295
+      ],
+      "packed_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000",
+      "raw_template_index": 47,
+      "trailing_phase": 1,
+      "upstream_category_id": 69,
+      "upstream_record_index": 33840
+    },
+    {
+      "chain_sha256": "86abddc633500b4fcfe3a76d74553675320174be3904b88ca545575650bf8f10",
+      "enriched_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000040000060007000900ffffffffffff",
+      "fibre_id": "21060caa3da17dd113be10257fc38b29d725a0055693d0a85e20a1acf7df62fd",
+      "key": [
+        4,
+        6,
+        "i"
+      ],
+      "omissions": [
+        0,
+        6,
+        7,
+        9
+      ],
+      "packed_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000",
+      "raw_template_index": 50,
+      "trailing_phase": 2,
+      "upstream_category_id": 69,
+      "upstream_record_index": 36000
+    },
+    {
+      "chain_sha256": "4ad80154a8bf8a4982bd558598b4db1a17a5e173ac92ea01ac38c2cc159089eb",
+      "enriched_hex": "3101f3000922034902004d00030000344101000001020100000048000000000000000000000000000000000003500052000e01ffffffffffffffff",
+      "fibre_id": "216b3fdb376f0f4d352900ffc521a6c47ea7ae9e3fcdca766249350a47c7c25f",
+      "key": [
+        3,
+        5,
+        "t"
+      ],
+      "omissions": [
+        80,
+        82,
+        270
+      ],
+      "packed_hex": "3101f3000922034902004d000300003441010000010201000000480000000000000000000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 1,
+      "upstream_category_id": 57,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "dc5203ba23e4f60b32c0804ec288e7eafcf8220a5c4d67b5b3f30e9f10b1084c",
+      "enriched_hex": "3101f3000922034902004d00030000344101000001020100000048000000000000000000000000000000000003500051005200ffffffffffffffff",
+      "fibre_id": "216b3fdb376f0f4d352900ffc521a6c47ea7ae9e3fcdca766249350a47c7c25f",
+      "key": [
+        3,
+        5,
+        "t"
+      ],
+      "omissions": [
+        80,
+        81,
+        82
+      ],
+      "packed_hex": "3101f3000922034902004d000300003441010000010201000000480000000000000000000000000000000000",
+      "raw_template_index": 9,
+      "trailing_phase": 2,
+      "upstream_category_id": 57,
+      "upstream_record_index": 6480
+    },
+    {
+      "chain_sha256": "4ad80154a8bf8a4982bd558598b4db1a17a5e173ac92ea01ac38c2cc159089eb",
+      "enriched_hex": "3101f3000922034902004d00030000344101000001020100000048000000000000000000000000000000000003500052000e01ffffffffffffffff",
+      "fibre_id": "22abc725bc9ce8b327faf03ece5e762b82d8656f201f4fe5ce6bf9d7a784dcf1",
+      "key": [
+        3,
+        5,
+        "b"
+      ],
+      "omissions": [
+        80,
+        82,
+        270
+      ],
+      "packed_hex": "3101f3000922034902004d000300003441010000010201000000480000000000000000000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 1,
+      "upstream_category_id": 55,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "dc5203ba23e4f60b32c0804ec288e7eafcf8220a5c4d67b5b3f30e9f10b1084c",
+      "enriched_hex": "3101f3000922034902004d00030000344101000001020100000048000000000000000000000000000000000003500051005200ffffffffffffffff",
+      "fibre_id": "22abc725bc9ce8b327faf03ece5e762b82d8656f201f4fe5ce6bf9d7a784dcf1",
+      "key": [
+        3,
+        5,
+        "b"
+      ],
+      "omissions": [
+        80,
+        81,
+        82
+      ],
+      "packed_hex": "3101f3000922034902004d000300003441010000010201000000480000000000000000000000000000000000",
+      "raw_template_index": 9,
+      "trailing_phase": 2,
+      "upstream_category_id": 55,
+      "upstream_record_index": 6480
+    },
+    {
+      "chain_sha256": "6a2c60ba15153989fcc3669ed9bdd0c85173104b922bdf1cc795ac95ff6e110a",
+      "enriched_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000055a005d0066006800dc00ffffffff",
+      "fibre_id": "22cbae1ad8bc51c8096dea1ffaafd6d53b6199b3e5a545b67e5310b789b8de25",
+      "key": [
+        5,
+        8,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        102,
+        104,
+        220
+      ],
+      "packed_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 0,
+      "upstream_category_id": 87,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "e992caeffb4d5e27abd993374494bd0764e55cae6d692d17d2d59a47b73ad965",
+      "enriched_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000055a005d00640066006800ffffffff",
+      "fibre_id": "22cbae1ad8bc51c8096dea1ffaafd6d53b6199b3e5a545b67e5310b789b8de25",
+      "key": [
+        5,
+        8,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104
+      ],
+      "packed_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 87,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "51f4b784334533c46982876b29582582ef927bcb3598585233bceff3540514d3",
+      "enriched_hex": "31015e02920c04131b640038a1df041441061900930c040000000000000000000000004000100000000000000600000700090038003a00c002ffff",
+      "fibre_id": "2eb3b32b62774945cd4c1adc773efc8ab423651d907e7d6e46380984cd04f26f",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        56,
+        58,
+        704
+      ],
+      "packed_hex": "31015e02920c04131b640038a1df041441061900930c04000000000000000000000000400010000000000000",
+      "raw_template_index": 143,
+      "trailing_phase": 1,
+      "upstream_category_id": 96,
+      "upstream_record_index": 102960
+    },
+    {
+      "chain_sha256": "6630cb25fa7088c055f272e76f51ebe3df75a4d9fe6237e557c480b9781466ef",
+      "enriched_hex": "31015e02920c04131b640038a1df041441061900930c040000000000000000000000004000100000000000000600000700090038003a003b00ffff",
+      "fibre_id": "2eb3b32b62774945cd4c1adc773efc8ab423651d907e7d6e46380984cd04f26f",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        56,
+        58,
+        59
+      ],
+      "packed_hex": "31015e02920c04131b640038a1df041441061900930c04000000000000000000000000400010000000000000",
+      "raw_template_index": 146,
+      "trailing_phase": 2,
+      "upstream_category_id": 96,
+      "upstream_record_index": 105120
+    },
+    {
+      "chain_sha256": "d96ae61e67996abb33a459f5bde931dac3327dbb8113555e50c376d847e02e9d",
+      "enriched_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000055a005d0066006800dc00ffffffff",
+      "fibre_id": "33c0286a79ca74c5d6bd43847fd6818b4f2034f63d566a1d9e98342848eb47c2",
+      "key": [
+        5,
+        9,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        102,
+        104,
+        220
+      ],
+      "packed_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000",
+      "raw_template_index": 1,
+      "trailing_phase": 1,
+      "upstream_category_id": 91,
+      "upstream_record_index": 720
+    },
+    {
+      "chain_sha256": "7555f9cc30ef39334c71155b5229d0614c5be4ac9a840518e93d737442b4392e",
+      "enriched_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000055a005d00640066006800ffffffff",
+      "fibre_id": "33c0286a79ca74c5d6bd43847fd6818b4f2034f63d566a1d9e98342848eb47c2",
+      "key": [
+        5,
+        9,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104
+      ],
+      "packed_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 2,
+      "upstream_category_id": 91,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "42c4ae6d0fb950b4353451a9d1218b45b77d769e22117265148d242ced175b0a",
+      "enriched_hex": "3101f6000102004102004d00030000344101000001020100000040000000000000000000000000000000000003500052000e01ffffffffffffffff",
+      "fibre_id": "363e401946dec5d0d965fb37c29117332357b17880bc7103edc95c7d8a081c48",
+      "key": [
+        3,
+        4,
+        "t"
+      ],
+      "omissions": [
+        80,
+        82,
+        270
+      ],
+      "packed_hex": "3101f6000102004102004d000300003441010000010201000000400000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 0,
+      "upstream_category_id": 54,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "9cc3a4e7eeaba441380c9fa2b063fcc220f4cdb544d7964b12f1f6e709a69bbc",
+      "enriched_hex": "3101f6000102004102004d00030000344101000001020100000040000000000000000000000000000000000003500051005200ffffffffffffffff",
+      "fibre_id": "363e401946dec5d0d965fb37c29117332357b17880bc7103edc95c7d8a081c48",
+      "key": [
+        3,
+        4,
+        "t"
+      ],
+      "omissions": [
+        80,
+        81,
+        82
+      ],
+      "packed_hex": "3101f6000102004102004d000300003441010000010201000000400000000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 54,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "6f163d594caaea77c1504fea4732ae8d71d1d196874e4584b9868d78c64ab816",
+      "enriched_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000063200340035005a005d002c01ffff",
+      "fibre_id": "368f3548045dafa05975ea50f70e5acd75834fd0eb47445c7831b3f377f87855",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        50,
+        52,
+        53,
+        90,
+        93,
+        300
+      ],
+      "packed_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000",
+      "raw_template_index": 23,
+      "trailing_phase": 2,
+      "upstream_category_id": 95,
+      "upstream_record_index": 16560
+    },
+    {
+      "chain_sha256": "a1e61cf2386fc0322bdf2845e8259397a1fc567cd319e62af38636359614924b",
+      "enriched_hex": "3101fb00830e09435b001828e34d2034410f000001060d0000000218000000000000000000000000000000000632003300340035005a005d00ffff",
+      "fibre_id": "368f3548045dafa05975ea50f70e5acd75834fd0eb47445c7831b3f377f87855",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        50,
+        51,
+        52,
+        53,
+        90,
+        93
+      ],
+      "packed_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000",
+      "raw_template_index": 25,
+      "trailing_phase": 3,
+      "upstream_category_id": 95,
+      "upstream_record_index": 18000
+    },
+    {
+      "chain_sha256": "6a2c60ba15153989fcc3669ed9bdd0c85173104b922bdf1cc795ac95ff6e110a",
+      "enriched_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000055a005d0066006800dc00ffffffff",
+      "fibre_id": "37bdd9319325ccb752c1fab8b548fddda531650faf0c1a3f5e7caf988aece6e9",
+      "key": [
+        5,
+        8,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        102,
+        104,
+        220
+      ],
+      "packed_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 0,
+      "upstream_category_id": 86,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "e992caeffb4d5e27abd993374494bd0764e55cae6d692d17d2d59a47b73ad965",
+      "enriched_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000055a005d00640066006800ffffffff",
+      "fibre_id": "37bdd9319325ccb752c1fab8b548fddda531650faf0c1a3f5e7caf988aece6e9",
+      "key": [
+        5,
+        8,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104
+      ],
+      "packed_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 86,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "65e58fac38c7aee3b5b7c077758db98e047e482d33c06794301c7dbaf439bf89",
+      "enriched_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "3d902915a8c6be5bbe3513c6f80ccce4caabbe931c318f8adbea6e7381aeecb5",
+      "key": [
+        4,
+        7,
+        "i"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000",
+      "raw_template_index": 6,
+      "trailing_phase": 2,
+      "upstream_category_id": 72,
+      "upstream_record_index": 4320
+    },
+    {
+      "chain_sha256": "b85d1826756161390cc0bd5749dabfe1be60bd69e14dc69715e0af44909923aa",
+      "enriched_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "3d902915a8c6be5bbe3513c6f80ccce4caabbe931c318f8adbea6e7381aeecb5",
+      "key": [
+        4,
+        7,
+        "i"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 3,
+      "upstream_category_id": 72,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "442b8b9e467f76c65d62ffb601f8339e9c6bb834bc2d1038cf1b4874817bcfc3",
+      "enriched_hex": "3101eb013922315123b2085103a208344183030011023500000000000000000002080000000000000000000006140015005a005c005d00e901ffff",
+      "fibre_id": "42daffa0056b77bbc072e7ac72e8f5991aeab7b34f9e79ef204674d8e23c89e7",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        20,
+        21,
+        90,
+        92,
+        93,
+        489
+      ],
+      "packed_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000",
+      "raw_template_index": 53,
+      "trailing_phase": 1,
+      "upstream_category_id": 96,
+      "upstream_record_index": 38160
+    },
+    {
+      "chain_sha256": "8a31d41336046c39a8c73cde856de0e8e2b823b7fd496176ed52805b75b9a543",
+      "enriched_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000061400150017005a005c005d00ffff",
+      "fibre_id": "42daffa0056b77bbc072e7ac72e8f5991aeab7b34f9e79ef204674d8e23c89e7",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        20,
+        21,
+        23,
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000",
+      "raw_template_index": 56,
+      "trailing_phase": 2,
+      "upstream_category_id": 96,
+      "upstream_record_index": 40320
+    },
+    {
+      "chain_sha256": "aa3d7f41e212a7d958cba49a0efce6384ecf66d5ebfba561e231ac59d3cdac1c",
+      "enriched_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000065a005d00640066006800fd01ffff",
+      "fibre_id": "495cbe53953065837c8b3fc914d1d182852d3e278a734c5077378315e2e0b22a",
+      "key": [
+        6,
+        10,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104,
+        509
+      ],
+      "packed_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000",
+      "raw_template_index": 6,
+      "trailing_phase": 2,
+      "upstream_category_id": 99,
+      "upstream_record_index": 4320
+    },
+    {
+      "chain_sha256": "03279d0913f242d6c5b1ce95e24c1d5486f2bb72acdf0ddfaf1e7becb201a066",
+      "enriched_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000065a005d006400660067006800ffff",
+      "fibre_id": "495cbe53953065837c8b3fc914d1d182852d3e278a734c5077378315e2e0b22a",
+      "key": [
+        6,
+        10,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        103,
+        104
+      ],
+      "packed_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 3,
+      "upstream_category_id": 99,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "7590b4c4af2829691a74ab979b7184276abb34f3109f2e0dc989763a39da93ca",
+      "enriched_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000040000070009002701ffffffffffff",
+      "fibre_id": "496ca85dd260c012dfe2573c78b7858285c364bc2f46958a7e86a58fe6446d38",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        295
+      ],
+      "packed_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000",
+      "raw_template_index": 61,
+      "trailing_phase": 0,
+      "upstream_category_id": 67,
+      "upstream_record_index": 43920
+    },
+    {
+      "chain_sha256": "6c96749b3510a1ec2f2544753edc35185d3cdf9964b9548a298b66b9c3437fcf",
+      "enriched_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000040000060007000900ffffffffffff",
+      "fibre_id": "496ca85dd260c012dfe2573c78b7858285c364bc2f46958a7e86a58fe6446d38",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        0,
+        6,
+        7,
+        9
+      ],
+      "packed_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000",
+      "raw_template_index": 64,
+      "trailing_phase": 1,
+      "upstream_category_id": 67,
+      "upstream_record_index": 46080
+    },
+    {
+      "chain_sha256": "4069cacba6334aefbe77c6a8c94bfa4b1f5082b7f0a3cddce9c6a1f54ef64a10",
+      "enriched_hex": "3101720109730249061e458403008ef44171000009220300000000000004840000000000000000000000000006410042004400500052007601ffff",
+      "fibre_id": "4b1aacf1db250eb09ae4aedc7407131f67cbc469dc5106a903789fe1c9f90c48",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        65,
+        66,
+        68,
+        80,
+        82,
+        374
+      ],
+      "packed_hex": "3101720109730249061e458403008ef441710000092203000000000000048400000000000000000000000000",
+      "raw_template_index": 92,
+      "trailing_phase": 2,
+      "upstream_category_id": 97,
+      "upstream_record_index": 66240
+    },
+    {
+      "chain_sha256": "8549c6f7276f5c7c453cfb243e2341361975a29fe47ba7228dcb6789fa4e06fb",
+      "enriched_hex": "3101720109730249061e458403008ef44171000009220300000000000004840000000000000000000000000006410042004300440050005200ffff",
+      "fibre_id": "4b1aacf1db250eb09ae4aedc7407131f67cbc469dc5106a903789fe1c9f90c48",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        65,
+        66,
+        67,
+        68,
+        80,
+        82
+      ],
+      "packed_hex": "3101720109730249061e458403008ef441710000092203000000000000048400000000000000000000000000",
+      "raw_template_index": 93,
+      "trailing_phase": 3,
+      "upstream_category_id": 97,
+      "upstream_record_index": 66960
+    },
+    {
+      "chain_sha256": "f01e41b2e799773a62761aaa78ea67f452f0cb5d8ada7e4aee8d04f23c0e847a",
+      "enriched_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000065a005d00640066006800fd01ffff",
+      "fibre_id": "554653b71f295bd7705787269774cda4c6be122a81c7a256dcf40504d23f313a",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104,
+        509
+      ],
+      "packed_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000",
+      "raw_template_index": 15,
+      "trailing_phase": 1,
+      "upstream_category_id": 96,
+      "upstream_record_index": 10800
+    },
+    {
+      "chain_sha256": "65155317d72db4609171f995162ec070653ef398ec9827cc506fd53cc65a1021",
+      "enriched_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000065a005d006400660067006800ffff",
+      "fibre_id": "554653b71f295bd7705787269774cda4c6be122a81c7a256dcf40504d23f313a",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        103,
+        104
+      ],
+      "packed_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000",
+      "raw_template_index": 17,
+      "trailing_phase": 2,
+      "upstream_category_id": 96,
+      "upstream_record_index": 12240
+    },
+    {
+      "chain_sha256": "a10b043b7eba9db669b15d10c23528770ae3fb3b3aebf03437a835fd30558398",
+      "enriched_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "57b09fb92592bd99182ab3bc9ff77fa281cb9ad19b7c867c608522748b95cc98",
+      "key": [
+        4,
+        6,
+        "i"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000",
+      "raw_template_index": 14,
+      "trailing_phase": 1,
+      "upstream_category_id": 69,
+      "upstream_record_index": 10080
+    },
+    {
+      "chain_sha256": "93e981dc0a018a29b04674c661bf9110ae0d408af73fb610793549ddd1813fea",
+      "enriched_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "57b09fb92592bd99182ab3bc9ff77fa281cb9ad19b7c867c608522748b95cc98",
+      "key": [
+        4,
+        6,
+        "i"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000",
+      "raw_template_index": 17,
+      "trailing_phase": 2,
+      "upstream_category_id": 69,
+      "upstream_record_index": 12240
+    },
+    {
+      "chain_sha256": "c5ff757f7a3de897cfc9b4dd206558fa918bd292bd7a9f065107e1e935eae1c4",
+      "enriched_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000045000510052008402ffffffffffff",
+      "fibre_id": "65d0a38f9a1b2016ec8fd477267d3f9f2172cca33a37554a7939fd6862b138cf",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        644
+      ],
+      "packed_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000",
+      "raw_template_index": 27,
+      "trailing_phase": 1,
+      "upstream_category_id": 66,
+      "upstream_record_index": 19440
+    },
+    {
+      "chain_sha256": "84e42678b235d429316d76e89fdf5f2139deffe983db449bf8a7741eeb5a15b7",
+      "enriched_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000045000510052005400ffffffffffff",
+      "fibre_id": "65d0a38f9a1b2016ec8fd477267d3f9f2172cca33a37554a7939fd6862b138cf",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        84
+      ],
+      "packed_hex": "31016502010200c106102c000b00003441210000010201000000000000000000000000002100000000000000",
+      "raw_template_index": 30,
+      "trailing_phase": 2,
+      "upstream_category_id": 66,
+      "upstream_record_index": 21600
+    },
+    {
+      "chain_sha256": "42c4ae6d0fb950b4353451a9d1218b45b77d769e22117265148d242ced175b0a",
+      "enriched_hex": "3101f6000102004102004d00030000344101000001020100000040000000000000000000000000000000000003500052000e01ffffffffffffffff",
+      "fibre_id": "6c50df9b1fa919505c0e48ede3b767e3e6de330a26ce77c5c2d35a62ff694211",
+      "key": [
+        3,
+        4,
+        "i"
+      ],
+      "omissions": [
+        80,
+        82,
+        270
+      ],
+      "packed_hex": "3101f6000102004102004d000300003441010000010201000000400000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 0,
+      "upstream_category_id": 53,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "9cc3a4e7eeaba441380c9fa2b063fcc220f4cdb544d7964b12f1f6e709a69bbc",
+      "enriched_hex": "3101f6000102004102004d00030000344101000001020100000040000000000000000000000000000000000003500051005200ffffffffffffffff",
+      "fibre_id": "6c50df9b1fa919505c0e48ede3b767e3e6de330a26ce77c5c2d35a62ff694211",
+      "key": [
+        3,
+        4,
+        "i"
+      ],
+      "omissions": [
+        80,
+        81,
+        82
+      ],
+      "packed_hex": "3101f6000102004102004d000300003441010000010201000000400000000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 53,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "65e58fac38c7aee3b5b7c077758db98e047e482d33c06794301c7dbaf439bf89",
+      "enriched_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "70a0e55f5e0a106023e6358e88e5bdf4d7a63f0450cbaa015c580e179758f6a3",
+      "key": [
+        4,
+        7,
+        "t"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000",
+      "raw_template_index": 6,
+      "trailing_phase": 2,
+      "upstream_category_id": 73,
+      "upstream_record_index": 4320
+    },
+    {
+      "chain_sha256": "b85d1826756161390cc0bd5749dabfe1be60bd69e14dc69715e0af44909923aa",
+      "enriched_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "70a0e55f5e0a106023e6358e88e5bdf4d7a63f0450cbaa015c580e179758f6a3",
+      "key": [
+        4,
+        7,
+        "t"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 3,
+      "upstream_category_id": 73,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "cdeb1d194bb2e123009b9b81d0c862025bd465f84ffbf4a418407f554bc36f96",
+      "enriched_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000054200440050005200b900ffffffff",
+      "fibre_id": "72241bde5a64d2d524ae5c2959c2df7b18b2b2efc2377aa25a7dbf8529edfaf8",
+      "key": [
+        5,
+        8,
+        "t"
+      ],
+      "omissions": [
+        66,
+        68,
+        80,
+        82,
+        185
+      ],
+      "packed_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000",
+      "raw_template_index": 34,
+      "trailing_phase": 1,
+      "upstream_category_id": 88,
+      "upstream_record_index": 24480
+    },
+    {
+      "chain_sha256": "ba32c6e260e0762bd554003ff8d7bcf1fc93d9d2e59c593a386583704c0422fb",
+      "enriched_hex": "31017c00192202590236450003820cf4417100000922031020000000000000000000000000000000000000000541004200440050005200ffffffff",
+      "fibre_id": "72241bde5a64d2d524ae5c2959c2df7b18b2b2efc2377aa25a7dbf8529edfaf8",
+      "key": [
+        5,
+        8,
+        "t"
+      ],
+      "omissions": [
+        65,
+        66,
+        68,
+        80,
+        82
+      ],
+      "packed_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000",
+      "raw_template_index": 36,
+      "trailing_phase": 2,
+      "upstream_category_id": 88,
+      "upstream_record_index": 25920
+    },
+    {
+      "chain_sha256": "26b60ed44a91610ad69b73ff4a9ef97c207548c5aefb0b8c502e2de0249c6da6",
+      "enriched_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "74fa77ccead9d60863f66d2f7cbf36fc05dde0c775cfec88f6a21ee7490e6c16",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 0,
+      "upstream_category_id": 66,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "364f948ade6acd2b3b22fde5c9d0ae92513e2dbc8de3ec0ef4cf2b6044a5fd38",
+      "enriched_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "74fa77ccead9d60863f66d2f7cbf36fc05dde0c775cfec88f6a21ee7490e6c16",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000",
+      "raw_template_index": 8,
+      "trailing_phase": 1,
+      "upstream_category_id": 66,
+      "upstream_record_index": 5760
+    },
+    {
+      "chain_sha256": "aa3d7f41e212a7d958cba49a0efce6384ecf66d5ebfba561e231ac59d3cdac1c",
+      "enriched_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000065a005d00640066006800fd01ffff",
+      "fibre_id": "77fae108897b1d8154af333b43560623593ea10a94581b99c92a7e5aef6e0535",
+      "key": [
+        6,
+        10,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104,
+        509
+      ],
+      "packed_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000",
+      "raw_template_index": 6,
+      "trailing_phase": 2,
+      "upstream_category_id": 100,
+      "upstream_record_index": 4320
+    },
+    {
+      "chain_sha256": "03279d0913f242d6c5b1ce95e24c1d5486f2bb72acdf0ddfaf1e7becb201a066",
+      "enriched_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000065a005d006400660067006800ffff",
+      "fibre_id": "77fae108897b1d8154af333b43560623593ea10a94581b99c92a7e5aef6e0535",
+      "key": [
+        6,
+        10,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        103,
+        104
+      ],
+      "packed_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 3,
+      "upstream_category_id": 100,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "4069cacba6334aefbe77c6a8c94bfa4b1f5082b7f0a3cddce9c6a1f54ef64a10",
+      "enriched_hex": "3101720109730249061e458403008ef44171000009220300000000000004840000000000000000000000000006410042004400500052007601ffff",
+      "fibre_id": "78ef6d6955f03b59761a2ea9b3e2a45a27fc2b5de679331e1511214cae960518",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        65,
+        66,
+        68,
+        80,
+        82,
+        374
+      ],
+      "packed_hex": "3101720109730249061e458403008ef441710000092203000000000000048400000000000000000000000000",
+      "raw_template_index": 92,
+      "trailing_phase": 2,
+      "upstream_category_id": 96,
+      "upstream_record_index": 66240
+    },
+    {
+      "chain_sha256": "8549c6f7276f5c7c453cfb243e2341361975a29fe47ba7228dcb6789fa4e06fb",
+      "enriched_hex": "3101720109730249061e458403008ef44171000009220300000000000004840000000000000000000000000006410042004300440050005200ffff",
+      "fibre_id": "78ef6d6955f03b59761a2ea9b3e2a45a27fc2b5de679331e1511214cae960518",
+      "key": [
+        6,
+        9,
+        "i"
+      ],
+      "omissions": [
+        65,
+        66,
+        67,
+        68,
+        80,
+        82
+      ],
+      "packed_hex": "3101720109730249061e458403008ef441710000092203000000000000048400000000000000000000000000",
+      "raw_template_index": 93,
+      "trailing_phase": 3,
+      "upstream_category_id": 96,
+      "upstream_record_index": 66960
+    },
+    {
+      "chain_sha256": "c94f739d24661808420304d8d5945c7de51bc7234601f71ed0dda78434c1efd5",
+      "enriched_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000040000070009002701ffffffffffff",
+      "fibre_id": "796e4ea7b03cf777e2ef7484fd4c45e2e593c406520bc32b26c71efa13e8c129",
+      "key": [
+        4,
+        6,
+        "b"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        295
+      ],
+      "packed_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000",
+      "raw_template_index": 47,
+      "trailing_phase": 1,
+      "upstream_category_id": 68,
+      "upstream_record_index": 33840
+    },
+    {
+      "chain_sha256": "86abddc633500b4fcfe3a76d74553675320174be3904b88ca545575650bf8f10",
+      "enriched_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000040000060007000900ffffffffffff",
+      "fibre_id": "796e4ea7b03cf777e2ef7484fd4c45e2e593c406520bc32b26c71efa13e8c129",
+      "key": [
+        4,
+        6,
+        "b"
+      ],
+      "omissions": [
+        0,
+        6,
+        7,
+        9
+      ],
+      "packed_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000",
+      "raw_template_index": 50,
+      "trailing_phase": 2,
+      "upstream_category_id": 68,
+      "upstream_record_index": 36000
+    },
+    {
+      "chain_sha256": "6a2c60ba15153989fcc3669ed9bdd0c85173104b922bdf1cc795ac95ff6e110a",
+      "enriched_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000055a005d0066006800dc00ffffffff",
+      "fibre_id": "79b993a6b630113de5b8016659ba265f59aad5abe7b57aabe60c30de3ee527e9",
+      "key": [
+        5,
+        8,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        102,
+        104,
+        220
+      ],
+      "packed_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 0,
+      "upstream_category_id": 88,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "e992caeffb4d5e27abd993374494bd0764e55cae6d692d17d2d59a47b73ad965",
+      "enriched_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000055a005d00640066006800ffffffff",
+      "fibre_id": "79b993a6b630113de5b8016659ba265f59aad5abe7b57aabe60c30de3ee527e9",
+      "key": [
+        5,
+        8,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104
+      ],
+      "packed_hex": "31018c0001061941730018202328203445df000001061d000010000000000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 88,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "c94f739d24661808420304d8d5945c7de51bc7234601f71ed0dda78434c1efd5",
+      "enriched_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000040000070009002701ffffffffffff",
+      "fibre_id": "7cec2fc58cc0cdce1e01dd30c97806eaa26407658fccb4be780fd970689f2339",
+      "key": [
+        4,
+        6,
+        "t"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        295
+      ],
+      "packed_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000",
+      "raw_template_index": 47,
+      "trailing_phase": 1,
+      "upstream_category_id": 70,
+      "upstream_record_index": 33840
+    },
+    {
+      "chain_sha256": "86abddc633500b4fcfe3a76d74553675320174be3904b88ca545575650bf8f10",
+      "enriched_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000040000060007000900ffffffffffff",
+      "fibre_id": "7cec2fc58cc0cdce1e01dd30c97806eaa26407658fccb4be780fd970689f2339",
+      "key": [
+        4,
+        6,
+        "t"
+      ],
+      "omissions": [
+        0,
+        6,
+        7,
+        9
+      ],
+      "packed_hex": "31010601120004000b600038e113000401061d00130004000000000840000000000000000000000000000000",
+      "raw_template_index": 50,
+      "trailing_phase": 2,
+      "upstream_category_id": 70,
+      "upstream_record_index": 36000
+    },
+    {
+      "chain_sha256": "a10b043b7eba9db669b15d10c23528770ae3fb3b3aebf03437a835fd30558398",
+      "enriched_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "8057d97dd77d94dbdb39f6ddaca3990b4a5d4f4479eaccb58299156eb3b2c8a8",
+      "key": [
+        4,
+        6,
+        "b"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000",
+      "raw_template_index": 14,
+      "trailing_phase": 1,
+      "upstream_category_id": 68,
+      "upstream_record_index": 10080
+    },
+    {
+      "chain_sha256": "93e981dc0a018a29b04674c661bf9110ae0d408af73fb610793549ddd1813fea",
+      "enriched_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "8057d97dd77d94dbdb39f6ddaca3990b4a5d4f4479eaccb58299156eb3b2c8a8",
+      "key": [
+        4,
+        6,
+        "b"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101fd00010201412300087103b2003441030000010205000000002100000000000000000000000000000000",
+      "raw_template_index": 17,
+      "trailing_phase": 2,
+      "upstream_category_id": 68,
+      "upstream_record_index": 12240
+    },
+    {
+      "chain_sha256": "aa3d7f41e212a7d958cba49a0efce6384ecf66d5ebfba561e231ac59d3cdac1c",
+      "enriched_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000065a005d00640066006800fd01ffff",
+      "fibre_id": "83402f5233c872bcc6842b0dd657927b9ca0f2c15464b682bd6e1073bb5bad5f",
+      "key": [
+        6,
+        10,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104,
+        509
+      ],
+      "packed_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000",
+      "raw_template_index": 6,
+      "trailing_phase": 2,
+      "upstream_category_id": 98,
+      "upstream_record_index": 4320
+    },
+    {
+      "chain_sha256": "03279d0913f242d6c5b1ce95e24c1d5486f2bb72acdf0ddfaf1e7becb201a066",
+      "enriched_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000065a005d006400660067006800ffff",
+      "fibre_id": "83402f5233c872bcc6842b0dd657927b9ca0f2c15464b682bd6e1073bb5bad5f",
+      "key": [
+        6,
+        10,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        103,
+        104
+      ],
+      "packed_hex": "3101ee010106bb417300d861232860b441cf820001061d000000000000000000204080000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 3,
+      "upstream_category_id": 98,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "d9ea40308ffe1c974388d71787c6dcf637dc21457e42b46ca3b830076cb4c8a1",
+      "enriched_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000045000510052008402ffffffffffff",
+      "fibre_id": "87d37b5f1585ca2fda42f56b30b0a10b0d6fe572a852680edb2354b55ab3b583",
+      "key": [
+        4,
+        6,
+        "t"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        644
+      ],
+      "packed_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000",
+      "raw_template_index": 27,
+      "trailing_phase": 2,
+      "upstream_category_id": 70,
+      "upstream_record_index": 19440
+    },
+    {
+      "chain_sha256": "16bb8ddb3096d264e8f1f595e0b08a6d18f992a2ca07105b0d3ac209bae7f05f",
+      "enriched_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000045000510052005400ffffffffffff",
+      "fibre_id": "87d37b5f1585ca2fda42f56b30b0a10b0d6fe572a852680edb2354b55ab3b583",
+      "key": [
+        4,
+        6,
+        "t"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        84
+      ],
+      "packed_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000",
+      "raw_template_index": 30,
+      "trailing_phase": 3,
+      "upstream_category_id": 70,
+      "upstream_record_index": 21600
+    },
+    {
+      "chain_sha256": "d96ae61e67996abb33a459f5bde931dac3327dbb8113555e50c376d847e02e9d",
+      "enriched_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000055a005d0066006800dc00ffffffff",
+      "fibre_id": "8902aaac400a1a7ac950a11e34fe777830264643f11837e344463cc2e2a71e99",
+      "key": [
+        5,
+        9,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        102,
+        104,
+        220
+      ],
+      "packed_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000",
+      "raw_template_index": 1,
+      "trailing_phase": 1,
+      "upstream_category_id": 89,
+      "upstream_record_index": 720
+    },
+    {
+      "chain_sha256": "7555f9cc30ef39334c71155b5229d0614c5be4ac9a840518e93d737442b4392e",
+      "enriched_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000055a005d00640066006800ffffffff",
+      "fibre_id": "8902aaac400a1a7ac950a11e34fe777830264643f11837e344463cc2e2a71e99",
+      "key": [
+        5,
+        9,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104
+      ],
+      "packed_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 2,
+      "upstream_category_id": 89,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "8a3a885a41c2cce34c038ad463a47b44bfba1e16b5dd80eed8fe9ae8ac54a7f1",
+      "enriched_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000040000150018008c00ffffffffffff",
+      "fibre_id": "941a3dc88c5dd9a601c3cc0c8901ac5ad8d46eb547024598942509cd1ee7d97e",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        0,
+        21,
+        24,
+        140
+      ],
+      "packed_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000",
+      "raw_template_index": 66,
+      "trailing_phase": 1,
+      "upstream_category_id": 65,
+      "upstream_record_index": 47520
+    },
+    {
+      "chain_sha256": "387a6e4f7aefabd707a7b09185016a936453ef191fa948c93e096514ee1687e4",
+      "enriched_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000040000140015001800ffffffffffff",
+      "fibre_id": "941a3dc88c5dd9a601c3cc0c8901ac5ad8d46eb547024598942509cd1ee7d97e",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        0,
+        20,
+        21,
+        24
+      ],
+      "packed_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000",
+      "raw_template_index": 68,
+      "trailing_phase": 2,
+      "upstream_category_id": 65,
+      "upstream_record_index": 48960
+    },
+    {
+      "chain_sha256": "d9ea40308ffe1c974388d71787c6dcf637dc21457e42b46ca3b830076cb4c8a1",
+      "enriched_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000045000510052008402ffffffffffff",
+      "fibre_id": "95d53cd4c1f239314c31096d60dca5166c51df714151f44c9cfa84116b478a6b",
+      "key": [
+        4,
+        6,
+        "b"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        644
+      ],
+      "packed_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000",
+      "raw_template_index": 27,
+      "trailing_phase": 2,
+      "upstream_category_id": 68,
+      "upstream_record_index": 19440
+    },
+    {
+      "chain_sha256": "16bb8ddb3096d264e8f1f595e0b08a6d18f992a2ca07105b0d3ac209bae7f05f",
+      "enriched_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000045000510052005400ffffffffffff",
+      "fibre_id": "95d53cd4c1f239314c31096d60dca5166c51df714151f44c9cfa84116b478a6b",
+      "key": [
+        4,
+        6,
+        "b"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        84
+      ],
+      "packed_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000",
+      "raw_template_index": 30,
+      "trailing_phase": 3,
+      "upstream_category_id": 68,
+      "upstream_record_index": 21600
+    },
+    {
+      "chain_sha256": "42c4ae6d0fb950b4353451a9d1218b45b77d769e22117265148d242ced175b0a",
+      "enriched_hex": "3101f6000102004102004d00030000344101000001020100000040000000000000000000000000000000000003500052000e01ffffffffffffffff",
+      "fibre_id": "96312ec15838d4f521bac7e11d86088b5cce10281164e6dca5b6b8ae709729cd",
+      "key": [
+        3,
+        4,
+        "b"
+      ],
+      "omissions": [
+        80,
+        82,
+        270
+      ],
+      "packed_hex": "3101f6000102004102004d000300003441010000010201000000400000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 0,
+      "upstream_category_id": 52,
+      "upstream_record_index": 2160
+    },
+    {
+      "chain_sha256": "9cc3a4e7eeaba441380c9fa2b063fcc220f4cdb544d7964b12f1f6e709a69bbc",
+      "enriched_hex": "3101f6000102004102004d00030000344101000001020100000040000000000000000000000000000000000003500051005200ffffffffffffffff",
+      "fibre_id": "96312ec15838d4f521bac7e11d86088b5cce10281164e6dca5b6b8ae709729cd",
+      "key": [
+        3,
+        4,
+        "b"
+      ],
+      "omissions": [
+        80,
+        81,
+        82
+      ],
+      "packed_hex": "3101f6000102004102004d000300003441010000010201000000400000000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 52,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "8dc2a8477c1d8e8b690b170241b0483becdc0224d3d3809ff547ab4211e2e0b5",
+      "enriched_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000032d002e007a02ffffffffffffffff",
+      "fibre_id": "97fbab53bddf0bdc367e07cf48ed3e5bdc7bf94827b63ca25058fb65d055195d",
+      "key": [
+        3,
+        4,
+        "t"
+      ],
+      "omissions": [
+        45,
+        46,
+        634
+      ],
+      "packed_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000",
+      "raw_template_index": 11,
+      "trailing_phase": 1,
+      "upstream_category_id": 54,
+      "upstream_record_index": 7920
+    },
+    {
+      "chain_sha256": "376794146932c1a52176bcb88c794cb4228285e1c69d37e041e3c158a720c64e",
+      "enriched_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000032d002e003100ffffffffffffffff",
+      "fibre_id": "97fbab53bddf0bdc367e07cf48ed3e5bdc7bf94827b63ca25058fb65d055195d",
+      "key": [
+        3,
+        4,
+        "t"
+      ],
+      "omissions": [
+        45,
+        46,
+        49
+      ],
+      "packed_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000",
+      "raw_template_index": 14,
+      "trailing_phase": 2,
+      "upstream_category_id": 54,
+      "upstream_record_index": 10080
+    },
+    {
+      "chain_sha256": "8dc2a8477c1d8e8b690b170241b0483becdc0224d3d3809ff547ab4211e2e0b5",
+      "enriched_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000032d002e007a02ffffffffffffffff",
+      "fibre_id": "9d85c4fdb01548609f0b73b0474b4a9eff694f90689ec71f4bc9e74e4f7a81d6",
+      "key": [
+        3,
+        4,
+        "b"
+      ],
+      "omissions": [
+        45,
+        46,
+        634
+      ],
+      "packed_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000",
+      "raw_template_index": 11,
+      "trailing_phase": 1,
+      "upstream_category_id": 52,
+      "upstream_record_index": 7920
+    },
+    {
+      "chain_sha256": "376794146932c1a52176bcb88c794cb4228285e1c69d37e041e3c158a720c64e",
+      "enriched_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000032d002e003100ffffffffffffffff",
+      "fibre_id": "9d85c4fdb01548609f0b73b0474b4a9eff694f90689ec71f4bc9e74e4f7a81d6",
+      "key": [
+        3,
+        4,
+        "b"
+      ],
+      "omissions": [
+        45,
+        46,
+        49
+      ],
+      "packed_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000",
+      "raw_template_index": 14,
+      "trailing_phase": 2,
+      "upstream_category_id": 52,
+      "upstream_record_index": 10080
+    },
+    {
+      "chain_sha256": "4127f7e5025dc75f3169d57f4ce959c5475ff5854c69cac7dfc92c63b7ba126f",
+      "enriched_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000035a005d00a901ffffffffffffffff",
+      "fibre_id": "9e654cd2158a22b40752e26dc28259888caa28d819de51a698deb727798e6f33",
+      "key": [
+        3,
+        5,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        425
+      ],
+      "packed_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000",
+      "raw_template_index": 2,
+      "trailing_phase": 0,
+      "upstream_category_id": 55,
+      "upstream_record_index": 1440
+    },
+    {
+      "chain_sha256": "942bc8290479bd54efe7bc520260ee9b3a1202f78c86d6d92fec9aaf86489f40",
+      "enriched_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000035a005c005d00ffffffffffffffff",
+      "fibre_id": "9e654cd2158a22b40752e26dc28259888caa28d819de51a698deb727798e6f33",
+      "key": [
+        3,
+        5,
+        "b"
+      ],
+      "omissions": [
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 55,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "7a355984f520a3a003bd6f2bbe6b80bfd5000154f80f10a6cbce513e92b3e6c6",
+      "enriched_hex": "31015802130004000200000001000004010000000100000000000000000000000000000100000000000000000200005c02ffffffffffffffffffff",
+      "fibre_id": "a08b93f288f24b3bd608bc2416b2f19d05a6aea205dec683ca86745988e36b3a",
+      "key": [
+        2,
+        2,
+        "b"
+      ],
+      "omissions": [
+        0,
+        604
+      ],
+      "packed_hex": "3101580213000400020000000100000401000000010000000000000000000000000000010000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 0,
+      "upstream_category_id": 30,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "172b0632bd6e737b5ae038cc650fe2e504155a1466860ed6a2924997c569d0aa",
+      "enriched_hex": "31015802130004000200000001000004010000000100000000000000000000000000000100000000000000000200000400ffffffffffffffffffff",
+      "fibre_id": "a08b93f288f24b3bd608bc2416b2f19d05a6aea205dec683ca86745988e36b3a",
+      "key": [
+        2,
+        2,
+        "b"
+      ],
+      "omissions": [
+        0,
+        4
+      ],
+      "packed_hex": "3101580213000400020000000100000401000000010000000000000000000000000000010000000000000000",
+      "raw_template_index": 8,
+      "trailing_phase": 1,
+      "upstream_category_id": 30,
+      "upstream_record_index": 5760
+    },
+    {
+      "chain_sha256": "51f4b784334533c46982876b29582582ef927bcb3598585233bceff3540514d3",
+      "enriched_hex": "31015e02920c04131b640038a1df041441061900930c040000000000000000000000004000100000000000000600000700090038003a00c002ffff",
+      "fibre_id": "a3fc76c51a4670f292142b00267125542b91d03d8d175d2f327135938c412df3",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        56,
+        58,
+        704
+      ],
+      "packed_hex": "31015e02920c04131b640038a1df041441061900930c04000000000000000000000000400010000000000000",
+      "raw_template_index": 143,
+      "trailing_phase": 1,
+      "upstream_category_id": 97,
+      "upstream_record_index": 102960
+    },
+    {
+      "chain_sha256": "6630cb25fa7088c055f272e76f51ebe3df75a4d9fe6237e557c480b9781466ef",
+      "enriched_hex": "31015e02920c04131b640038a1df041441061900930c040000000000000000000000004000100000000000000600000700090038003a003b00ffff",
+      "fibre_id": "a3fc76c51a4670f292142b00267125542b91d03d8d175d2f327135938c412df3",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        56,
+        58,
+        59
+      ],
+      "packed_hex": "31015e02920c04131b640038a1df041441061900930c04000000000000000000000000400010000000000000",
+      "raw_template_index": 146,
+      "trailing_phase": 2,
+      "upstream_category_id": 97,
+      "upstream_record_index": 105120
+    },
+    {
+      "chain_sha256": "cdeb1d194bb2e123009b9b81d0c862025bd465f84ffbf4a418407f554bc36f96",
+      "enriched_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000054200440050005200b900ffffffff",
+      "fibre_id": "a875c8b6d3c72f2f06002d2e6f1b9b262e3c5e4eb2deffa893422e1698e87eb8",
+      "key": [
+        5,
+        8,
+        "b"
+      ],
+      "omissions": [
+        66,
+        68,
+        80,
+        82,
+        185
+      ],
+      "packed_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000",
+      "raw_template_index": 34,
+      "trailing_phase": 1,
+      "upstream_category_id": 86,
+      "upstream_record_index": 24480
+    },
+    {
+      "chain_sha256": "ba32c6e260e0762bd554003ff8d7bcf1fc93d9d2e59c593a386583704c0422fb",
+      "enriched_hex": "31017c00192202590236450003820cf4417100000922031020000000000000000000000000000000000000000541004200440050005200ffffffff",
+      "fibre_id": "a875c8b6d3c72f2f06002d2e6f1b9b262e3c5e4eb2deffa893422e1698e87eb8",
+      "key": [
+        5,
+        8,
+        "b"
+      ],
+      "omissions": [
+        65,
+        66,
+        68,
+        80,
+        82
+      ],
+      "packed_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000",
+      "raw_template_index": 36,
+      "trailing_phase": 2,
+      "upstream_category_id": 86,
+      "upstream_record_index": 25920
+    },
+    {
+      "chain_sha256": "7590b4c4af2829691a74ab979b7184276abb34f3109f2e0dc989763a39da93ca",
+      "enriched_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000040000070009002701ffffffffffff",
+      "fibre_id": "a8790156ffadcf0bf594e07c70b04770f0a1bf5c108b8d9c65f00185a52b90d6",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        295
+      ],
+      "packed_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000",
+      "raw_template_index": 61,
+      "trailing_phase": 0,
+      "upstream_category_id": 65,
+      "upstream_record_index": 43920
+    },
+    {
+      "chain_sha256": "6c96749b3510a1ec2f2544753edc35185d3cdf9964b9548a298b66b9c3437fcf",
+      "enriched_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000040000060007000900ffffffffffff",
+      "fibre_id": "a8790156ffadcf0bf594e07c70b04770f0a1bf5c108b8d9c65f00185a52b90d6",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        0,
+        6,
+        7,
+        9
+      ],
+      "packed_hex": "3101fb00120004000b200038e113000401020100130004000000000800000000000000000000000000000000",
+      "raw_template_index": 64,
+      "trailing_phase": 1,
+      "upstream_category_id": 65,
+      "upstream_record_index": 46080
+    },
+    {
+      "chain_sha256": "03edb3c383269dcca961e019316770cf825c15a633efae0129ddf8473273dce0",
+      "enriched_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000042d002e0031004402ffffffffffff",
+      "fibre_id": "a8959f4dd475c87b868da245c29d3d6b4715f68c869edea7071f83bff69bfe32",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        45,
+        46,
+        49,
+        580
+      ],
+      "packed_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000",
+      "raw_template_index": 45,
+      "trailing_phase": 2,
+      "upstream_category_id": 67,
+      "upstream_record_index": 32400
+    },
+    {
+      "chain_sha256": "2b21660553857dffcef3c08cbff6e796f194a6e7f634040212c62a35f8e4da20",
+      "enriched_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000042d002e0030003100ffffffffffff",
+      "fibre_id": "a8959f4dd475c87b868da245c29d3d6b4715f68c869edea7071f83bff69bfe32",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        45,
+        46,
+        48,
+        49
+      ],
+      "packed_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000",
+      "raw_template_index": 48,
+      "trailing_phase": 3,
+      "upstream_category_id": 67,
+      "upstream_record_index": 34560
+    },
+    {
+      "chain_sha256": "7a355984f520a3a003bd6f2bbe6b80bfd5000154f80f10a6cbce513e92b3e6c6",
+      "enriched_hex": "31015802130004000200000001000004010000000100000000000000000000000000000100000000000000000200005c02ffffffffffffffffffff",
+      "fibre_id": "ac3d6c88d57e408afa31cbcb2343c2b587202a47a82f9a239e5c66bf316f568f",
+      "key": [
+        2,
+        2,
+        "i"
+      ],
+      "omissions": [
+        0,
+        604
+      ],
+      "packed_hex": "3101580213000400020000000100000401000000010000000000000000000000000000010000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 0,
+      "upstream_category_id": 31,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "172b0632bd6e737b5ae038cc650fe2e504155a1466860ed6a2924997c569d0aa",
+      "enriched_hex": "31015802130004000200000001000004010000000100000000000000000000000000000100000000000000000200000400ffffffffffffffffffff",
+      "fibre_id": "ac3d6c88d57e408afa31cbcb2343c2b587202a47a82f9a239e5c66bf316f568f",
+      "key": [
+        2,
+        2,
+        "i"
+      ],
+      "omissions": [
+        0,
+        4
+      ],
+      "packed_hex": "3101580213000400020000000100000401000000010000000000000000000000000000010000000000000000",
+      "raw_template_index": 8,
+      "trailing_phase": 1,
+      "upstream_category_id": 31,
+      "upstream_record_index": 5760
+    },
+    {
+      "chain_sha256": "750b4dfd1ff0ad203f43f8b5c6a7643e8b0728a1e702a04a11ed2b67bdf621ee",
+      "enriched_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000035a005d00a901ffffffffffffffff",
+      "fibre_id": "ac5ad749418d3802fb15f3360dedde88de7c2151ddfe2cd4a770eb9823aa3227",
+      "key": [
+        3,
+        6,
+        "b"
+      ],
+      "omissions": [
+        90,
+        93,
+        425
+      ],
+      "packed_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000",
+      "raw_template_index": 1,
+      "trailing_phase": 1,
+      "upstream_category_id": 58,
+      "upstream_record_index": 720
+    },
+    {
+      "chain_sha256": "72ceae3cfc97684bfd269931de4b07088f070a8aa5736cf0c543642c63f0f566",
+      "enriched_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000035a005c005d00ffffffffffffffff",
+      "fibre_id": "ac5ad749418d3802fb15f3360dedde88de7c2151ddfe2cd4a770eb9823aa3227",
+      "key": [
+        3,
+        6,
+        "b"
+      ],
+      "omissions": [
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000",
+      "raw_template_index": 4,
+      "trailing_phase": 2,
+      "upstream_category_id": 58,
+      "upstream_record_index": 2880
+    },
+    {
+      "chain_sha256": "4127f7e5025dc75f3169d57f4ce959c5475ff5854c69cac7dfc92c63b7ba126f",
+      "enriched_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000035a005d00a901ffffffffffffffff",
+      "fibre_id": "bb192efa1fe02de8a444a1f8b5bce20b4c591786df14e21498671d42dac63992",
+      "key": [
+        3,
+        5,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        425
+      ],
+      "packed_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000",
+      "raw_template_index": 2,
+      "trailing_phase": 0,
+      "upstream_category_id": 57,
+      "upstream_record_index": 1440
+    },
+    {
+      "chain_sha256": "942bc8290479bd54efe7bc520260ee9b3a1202f78c86d6d92fec9aaf86489f40",
+      "enriched_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000035a005c005d00ffffffffffffffff",
+      "fibre_id": "bb192efa1fe02de8a444a1f8b5bce20b4c591786df14e21498671d42dac63992",
+      "key": [
+        3,
+        5,
+        "t"
+      ],
+      "omissions": [
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 57,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "26b60ed44a91610ad69b73ff4a9ef97c207548c5aefb0b8c502e2de0249c6da6",
+      "enriched_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "c10a4e48406990675f87b7760ba9da148182364bda1f6652b2a4eb294d433a17",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 0,
+      "upstream_category_id": 65,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "364f948ade6acd2b3b22fde5c9d0ae92513e2dbc8de3ec0ef4cf2b6044a5fd38",
+      "enriched_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "c10a4e48406990675f87b7760ba9da148182364bda1f6652b2a4eb294d433a17",
+      "key": [
+        4,
+        5,
+        "b"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000",
+      "raw_template_index": 8,
+      "trailing_phase": 1,
+      "upstream_category_id": 65,
+      "upstream_record_index": 5760
+    },
+    {
+      "chain_sha256": "750b4dfd1ff0ad203f43f8b5c6a7643e8b0728a1e702a04a11ed2b67bdf621ee",
+      "enriched_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000035a005d00a901ffffffffffffffff",
+      "fibre_id": "c3416c9271369cfcd291398de2c4dd46ff559b572fee77d56fa0b8fbc685fb4e",
+      "key": [
+        3,
+        6,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        425
+      ],
+      "packed_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000",
+      "raw_template_index": 1,
+      "trailing_phase": 1,
+      "upstream_category_id": 59,
+      "upstream_record_index": 720
+    },
+    {
+      "chain_sha256": "72ceae3cfc97684bfd269931de4b07088f070a8aa5736cf0c543642c63f0f566",
+      "enriched_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000035a005c005d00ffffffffffffffff",
+      "fibre_id": "c3416c9271369cfcd291398de2c4dd46ff559b572fee77d56fa0b8fbc685fb4e",
+      "key": [
+        3,
+        6,
+        "i"
+      ],
+      "omissions": [
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "31016c0101061d41030018200338203441030000010205000000000000102000000000000000000000000000",
+      "raw_template_index": 4,
+      "trailing_phase": 2,
+      "upstream_category_id": 59,
+      "upstream_record_index": 2880
+    },
+    {
+      "chain_sha256": "26b60ed44a91610ad69b73ff4a9ef97c207548c5aefb0b8c502e2de0249c6da6",
+      "enriched_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "c6ba8df8b1a16674ecbfd7fc206582fbbcab97b11294b5ae1628ab41cc3c6075",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 0,
+      "upstream_category_id": 67,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "364f948ade6acd2b3b22fde5c9d0ae92513e2dbc8de3ec0ef4cf2b6044a5fd38",
+      "enriched_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "c6ba8df8b1a16674ecbfd7fc206582fbbcab97b11294b5ae1628ab41cc3c6075",
+      "key": [
+        4,
+        5,
+        "t"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101f80001020141030008710300003441030000010205000000000100000000000000000000000000000000",
+      "raw_template_index": 8,
+      "trailing_phase": 1,
+      "upstream_category_id": 67,
+      "upstream_record_index": 5760
+    },
+    {
+      "chain_sha256": "442b8b9e467f76c65d62ffb601f8339e9c6bb834bc2d1038cf1b4874817bcfc3",
+      "enriched_hex": "3101eb013922315123b2085103a208344183030011023500000000000000000002080000000000000000000006140015005a005c005d00e901ffff",
+      "fibre_id": "c8b35a74ba889f5a2c233520efbad8fc8a503336df913141a7353c7538ecc8ea",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        20,
+        21,
+        90,
+        92,
+        93,
+        489
+      ],
+      "packed_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000",
+      "raw_template_index": 53,
+      "trailing_phase": 1,
+      "upstream_category_id": 97,
+      "upstream_record_index": 38160
+    },
+    {
+      "chain_sha256": "8a31d41336046c39a8c73cde856de0e8e2b823b7fd496176ed52805b75b9a543",
+      "enriched_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000061400150017005a005c005d00ffff",
+      "fibre_id": "c8b35a74ba889f5a2c233520efbad8fc8a503336df913141a7353c7538ecc8ea",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        20,
+        21,
+        23,
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000",
+      "raw_template_index": 56,
+      "trailing_phase": 2,
+      "upstream_category_id": 97,
+      "upstream_record_index": 40320
+    },
+    {
+      "chain_sha256": "03edb3c383269dcca961e019316770cf825c15a633efae0129ddf8473273dce0",
+      "enriched_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000042d002e0031004402ffffffffffff",
+      "fibre_id": "c8e891001a38d517ceee031a05c3ba5be1f239b1632bd7491fd7b738bba0cebd",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        45,
+        46,
+        49,
+        580
+      ],
+      "packed_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000",
+      "raw_template_index": 45,
+      "trailing_phase": 2,
+      "upstream_category_id": 66,
+      "upstream_record_index": 32400
+    },
+    {
+      "chain_sha256": "2b21660553857dffcef3c08cbff6e796f194a6e7f634040212c62a35f8e4da20",
+      "enriched_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000042d002e0030003100ffffffffffff",
+      "fibre_id": "c8e891001a38d517ceee031a05c3ba5be1f239b1632bd7491fd7b738bba0cebd",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        45,
+        46,
+        48,
+        49
+      ],
+      "packed_hex": "3101e301018e00071200000003480014c1041000010200000000000000000000480010000000000000000000",
+      "raw_template_index": 48,
+      "trailing_phase": 3,
+      "upstream_category_id": 66,
+      "upstream_record_index": 34560
+    },
+    {
+      "chain_sha256": "442b8b9e467f76c65d62ffb601f8339e9c6bb834bc2d1038cf1b4874817bcfc3",
+      "enriched_hex": "3101eb013922315123b2085103a208344183030011023500000000000000000002080000000000000000000006140015005a005c005d00e901ffff",
+      "fibre_id": "ce0de0094d79a12ad0b0865d4ae0e5957304f707a5c106a90a672f5b1a18977f",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        20,
+        21,
+        90,
+        92,
+        93,
+        489
+      ],
+      "packed_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000",
+      "raw_template_index": 53,
+      "trailing_phase": 1,
+      "upstream_category_id": 95,
+      "upstream_record_index": 38160
+    },
+    {
+      "chain_sha256": "8a31d41336046c39a8c73cde856de0e8e2b823b7fd496176ed52805b75b9a543",
+      "enriched_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000061400150017005a005c005d00ffff",
+      "fibre_id": "ce0de0094d79a12ad0b0865d4ae0e5957304f707a5c106a90a672f5b1a18977f",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        20,
+        21,
+        23,
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "3101eb013922315123b2085103a2083441830300110235000000000000000000020800000000000000000000",
+      "raw_template_index": 56,
+      "trailing_phase": 2,
+      "upstream_category_id": 95,
+      "upstream_record_index": 40320
+    },
+    {
+      "chain_sha256": "4069cacba6334aefbe77c6a8c94bfa4b1f5082b7f0a3cddce9c6a1f54ef64a10",
+      "enriched_hex": "3101720109730249061e458403008ef44171000009220300000000000004840000000000000000000000000006410042004400500052007601ffff",
+      "fibre_id": "d2f89a7d3966c7f6d997adc5853673ce5b7b4d9e23e4b58f7b4cf106eab0b67b",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        65,
+        66,
+        68,
+        80,
+        82,
+        374
+      ],
+      "packed_hex": "3101720109730249061e458403008ef441710000092203000000000000048400000000000000000000000000",
+      "raw_template_index": 92,
+      "trailing_phase": 2,
+      "upstream_category_id": 95,
+      "upstream_record_index": 66240
+    },
+    {
+      "chain_sha256": "8549c6f7276f5c7c453cfb243e2341361975a29fe47ba7228dcb6789fa4e06fb",
+      "enriched_hex": "3101720109730249061e458403008ef44171000009220300000000000004840000000000000000000000000006410042004300440050005200ffff",
+      "fibre_id": "d2f89a7d3966c7f6d997adc5853673ce5b7b4d9e23e4b58f7b4cf106eab0b67b",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        65,
+        66,
+        67,
+        68,
+        80,
+        82
+      ],
+      "packed_hex": "3101720109730249061e458403008ef441710000092203000000000000048400000000000000000000000000",
+      "raw_template_index": 93,
+      "trailing_phase": 3,
+      "upstream_category_id": 95,
+      "upstream_record_index": 66960
+    },
+    {
+      "chain_sha256": "7a355984f520a3a003bd6f2bbe6b80bfd5000154f80f10a6cbce513e92b3e6c6",
+      "enriched_hex": "31015802130004000200000001000004010000000100000000000000000000000000000100000000000000000200005c02ffffffffffffffffffff",
+      "fibre_id": "d3ea50d9c924ffc8a15ab906a32665ad5f4d4fa0a324d503084b3d3fdd397720",
+      "key": [
+        2,
+        2,
+        "t"
+      ],
+      "omissions": [
+        0,
+        604
+      ],
+      "packed_hex": "3101580213000400020000000100000401000000010000000000000000000000000000010000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 0,
+      "upstream_category_id": 32,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "172b0632bd6e737b5ae038cc650fe2e504155a1466860ed6a2924997c569d0aa",
+      "enriched_hex": "31015802130004000200000001000004010000000100000000000000000000000000000100000000000000000200000400ffffffffffffffffffff",
+      "fibre_id": "d3ea50d9c924ffc8a15ab906a32665ad5f4d4fa0a324d503084b3d3fdd397720",
+      "key": [
+        2,
+        2,
+        "t"
+      ],
+      "omissions": [
+        0,
+        4
+      ],
+      "packed_hex": "3101580213000400020000000100000401000000010000000000000000000000000000010000000000000000",
+      "raw_template_index": 8,
+      "trailing_phase": 1,
+      "upstream_category_id": 32,
+      "upstream_record_index": 5760
+    },
+    {
+      "chain_sha256": "8dc2a8477c1d8e8b690b170241b0483becdc0224d3d3809ff547ab4211e2e0b5",
+      "enriched_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000032d002e007a02ffffffffffffffff",
+      "fibre_id": "d924b9799f0de3c54c83d916a8382c08cd5fde49f4c4315436cbd5edce598376",
+      "key": [
+        3,
+        4,
+        "i"
+      ],
+      "omissions": [
+        45,
+        46,
+        634
+      ],
+      "packed_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000",
+      "raw_template_index": 11,
+      "trailing_phase": 1,
+      "upstream_category_id": 53,
+      "upstream_record_index": 7920
+    },
+    {
+      "chain_sha256": "376794146932c1a52176bcb88c794cb4228285e1c69d37e041e3c158a720c64e",
+      "enriched_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000032d002e003100ffffffffffffffff",
+      "fibre_id": "d924b9799f0de3c54c83d916a8382c08cd5fde49f4c4315436cbd5edce598376",
+      "key": [
+        3,
+        4,
+        "i"
+      ],
+      "omissions": [
+        45,
+        46,
+        49
+      ],
+      "packed_hex": "31015b02010b2013020400000300001449000000010200000000000000000000000000480000000000000000",
+      "raw_template_index": 14,
+      "trailing_phase": 2,
+      "upstream_category_id": 53,
+      "upstream_record_index": 10080
+    },
+    {
+      "chain_sha256": "6f163d594caaea77c1504fea4732ae8d71d1d196874e4584b9868d78c64ab816",
+      "enriched_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000063200340035005a005d002c01ffff",
+      "fibre_id": "e06a9e6488657a2add73bec6bc0adc13cc1cffec7f09eaa2582da05aea502b35",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        50,
+        52,
+        53,
+        90,
+        93,
+        300
+      ],
+      "packed_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000",
+      "raw_template_index": 23,
+      "trailing_phase": 2,
+      "upstream_category_id": 97,
+      "upstream_record_index": 16560
+    },
+    {
+      "chain_sha256": "a1e61cf2386fc0322bdf2845e8259397a1fc567cd319e62af38636359614924b",
+      "enriched_hex": "3101fb00830e09435b001828e34d2034410f000001060d0000000218000000000000000000000000000000000632003300340035005a005d00ffff",
+      "fibre_id": "e06a9e6488657a2add73bec6bc0adc13cc1cffec7f09eaa2582da05aea502b35",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        50,
+        51,
+        52,
+        53,
+        90,
+        93
+      ],
+      "packed_hex": "3101fb00830e09435b001828e34d2034410f000001060d000000021800000000000000000000000000000000",
+      "raw_template_index": 25,
+      "trailing_phase": 3,
+      "upstream_category_id": 97,
+      "upstream_record_index": 18000
+    },
+    {
+      "chain_sha256": "51f4b784334533c46982876b29582582ef927bcb3598585233bceff3540514d3",
+      "enriched_hex": "31015e02920c04131b640038a1df041441061900930c040000000000000000000000004000100000000000000600000700090038003a00c002ffff",
+      "fibre_id": "e06f4116754e5222817a27de9f0c72cdf0d87043803036c1602464c0e6038b66",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        56,
+        58,
+        704
+      ],
+      "packed_hex": "31015e02920c04131b640038a1df041441061900930c04000000000000000000000000400010000000000000",
+      "raw_template_index": 143,
+      "trailing_phase": 1,
+      "upstream_category_id": 95,
+      "upstream_record_index": 102960
+    },
+    {
+      "chain_sha256": "6630cb25fa7088c055f272e76f51ebe3df75a4d9fe6237e557c480b9781466ef",
+      "enriched_hex": "31015e02920c04131b640038a1df041441061900930c040000000000000000000000004000100000000000000600000700090038003a003b00ffff",
+      "fibre_id": "e06f4116754e5222817a27de9f0c72cdf0d87043803036c1602464c0e6038b66",
+      "key": [
+        6,
+        9,
+        "b"
+      ],
+      "omissions": [
+        0,
+        7,
+        9,
+        56,
+        58,
+        59
+      ],
+      "packed_hex": "31015e02920c04131b640038a1df041441061900930c04000000000000000000000000400010000000000000",
+      "raw_template_index": 146,
+      "trailing_phase": 2,
+      "upstream_category_id": 95,
+      "upstream_record_index": 105120
+    },
+    {
+      "chain_sha256": "d9ea40308ffe1c974388d71787c6dcf637dc21457e42b46ca3b830076cb4c8a1",
+      "enriched_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000045000510052008402ffffffffffff",
+      "fibre_id": "e48dbfa27c1a3885741b9097f635720203097bed460e2fda2b36604b56f89c64",
+      "key": [
+        4,
+        6,
+        "i"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        644
+      ],
+      "packed_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000",
+      "raw_template_index": 27,
+      "trailing_phase": 2,
+      "upstream_category_id": 69,
+      "upstream_record_index": 19440
+    },
+    {
+      "chain_sha256": "16bb8ddb3096d264e8f1f595e0b08a6d18f992a2ca07105b0d3ac209bae7f05f",
+      "enriched_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000045000510052005400ffffffffffff",
+      "fibre_id": "e48dbfa27c1a3885741b9097f635720203097bed460e2fda2b36604b56f89c64",
+      "key": [
+        4,
+        6,
+        "i"
+      ],
+      "omissions": [
+        80,
+        81,
+        82,
+        84
+      ],
+      "packed_hex": "31015c02013241c106102c000b00003451210000010201000000000000000000000000102100000000000000",
+      "raw_template_index": 30,
+      "trailing_phase": 3,
+      "upstream_category_id": 69,
+      "upstream_record_index": 21600
+    },
+    {
+      "chain_sha256": "cdeb1d194bb2e123009b9b81d0c862025bd465f84ffbf4a418407f554bc36f96",
+      "enriched_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000054200440050005200b900ffffffff",
+      "fibre_id": "ea2f7581dc97a861a2db7fc8f9185e13bc1252f7ef53abc93915423dfcbbd36d",
+      "key": [
+        5,
+        8,
+        "i"
+      ],
+      "omissions": [
+        66,
+        68,
+        80,
+        82,
+        185
+      ],
+      "packed_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000",
+      "raw_template_index": 34,
+      "trailing_phase": 1,
+      "upstream_category_id": 87,
+      "upstream_record_index": 24480
+    },
+    {
+      "chain_sha256": "ba32c6e260e0762bd554003ff8d7bcf1fc93d9d2e59c593a386583704c0422fb",
+      "enriched_hex": "31017c00192202590236450003820cf4417100000922031020000000000000000000000000000000000000000541004200440050005200ffffffff",
+      "fibre_id": "ea2f7581dc97a861a2db7fc8f9185e13bc1252f7ef53abc93915423dfcbbd36d",
+      "key": [
+        5,
+        8,
+        "i"
+      ],
+      "omissions": [
+        65,
+        66,
+        68,
+        80,
+        82
+      ],
+      "packed_hex": "31017c00192202590236450003820cf441710000092203102000000000000000000000000000000000000000",
+      "raw_template_index": 36,
+      "trailing_phase": 2,
+      "upstream_category_id": 87,
+      "upstream_record_index": 25920
+    },
+    {
+      "chain_sha256": "8a3a885a41c2cce34c038ad463a47b44bfba1e16b5dd80eed8fe9ae8ac54a7f1",
+      "enriched_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000040000150018008c00ffffffffffff",
+      "fibre_id": "edcdc2ae8d36088034d29038b564969e15bd5aad50c9b61af0bbfadd937b8525",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        0,
+        21,
+        24,
+        140
+      ],
+      "packed_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000",
+      "raw_template_index": 66,
+      "trailing_phase": 1,
+      "upstream_category_id": 66,
+      "upstream_record_index": 47520
+    },
+    {
+      "chain_sha256": "387a6e4f7aefabd707a7b09185016a936453ef191fa948c93e096514ee1687e4",
+      "enriched_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000040000140015001800ffffffffffff",
+      "fibre_id": "edcdc2ae8d36088034d29038b564969e15bd5aad50c9b61af0bbfadd937b8525",
+      "key": [
+        4,
+        5,
+        "i"
+      ],
+      "omissions": [
+        0,
+        20,
+        21,
+        24
+      ],
+      "packed_hex": "31018d0010002410033400300112000409220300110004100020000000000000000000000000000000000000",
+      "raw_template_index": 68,
+      "trailing_phase": 2,
+      "upstream_category_id": 66,
+      "upstream_record_index": 48960
+    },
+    {
+      "chain_sha256": "4127f7e5025dc75f3169d57f4ce959c5475ff5854c69cac7dfc92c63b7ba126f",
+      "enriched_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000035a005d00a901ffffffffffffffff",
+      "fibre_id": "f207232ec5228b04a83701326968315ec43c69e710e762c2503d2830c1ae491a",
+      "key": [
+        3,
+        5,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        425
+      ],
+      "packed_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000",
+      "raw_template_index": 2,
+      "trailing_phase": 0,
+      "upstream_category_id": 56,
+      "upstream_record_index": 1440
+    },
+    {
+      "chain_sha256": "942bc8290479bd54efe7bc520260ee9b3a1202f78c86d6d92fec9aaf86489f40",
+      "enriched_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000035a005c005d00ffffffffffffffff",
+      "fibre_id": "f207232ec5228b04a83701326968315ec43c69e710e762c2503d2830c1ae491a",
+      "key": [
+        3,
+        5,
+        "i"
+      ],
+      "omissions": [
+        90,
+        92,
+        93
+      ],
+      "packed_hex": "3101750101020141030008200338203441030000010205000000000000002000000000000000000000000000",
+      "raw_template_index": 5,
+      "trailing_phase": 1,
+      "upstream_category_id": 56,
+      "upstream_record_index": 3600
+    },
+    {
+      "chain_sha256": "f01e41b2e799773a62761aaa78ea67f452f0cb5d8ada7e4aee8d04f23c0e847a",
+      "enriched_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000065a005d00640066006800fd01ffff",
+      "fibre_id": "f3c4998fa2c3212f0d69e5f44639f4ed7990da23af26aae6cd7a61d32ba034c1",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104,
+        509
+      ],
+      "packed_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000",
+      "raw_template_index": 15,
+      "trailing_phase": 1,
+      "upstream_category_id": 97,
+      "upstream_record_index": 10800
+    },
+    {
+      "chain_sha256": "65155317d72db4609171f995162ec070653ef398ec9827cc506fd53cc65a1021",
+      "enriched_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000065a005d006400660067006800ffff",
+      "fibre_id": "f3c4998fa2c3212f0d69e5f44639f4ed7990da23af26aae6cd7a61d32ba034c1",
+      "key": [
+        6,
+        9,
+        "t"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        103,
+        104
+      ],
+      "packed_hex": "3101f7010106bb4173001820232820b441cf820001061d000000000000000000200080000000000000000000",
+      "raw_template_index": 17,
+      "trailing_phase": 2,
+      "upstream_category_id": 97,
+      "upstream_record_index": 12240
+    },
+    {
+      "chain_sha256": "65e58fac38c7aee3b5b7c077758db98e047e482d33c06794301c7dbaf439bf89",
+      "enriched_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000045a005c005d001801ffffffffffff",
+      "fibre_id": "fe080bfed899b60c599c26418f42fd0f3fc5356737f1ed907824bd4d197d02e7",
+      "key": [
+        4,
+        7,
+        "b"
+      ],
+      "omissions": [
+        90,
+        92,
+        93,
+        280
+      ],
+      "packed_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000",
+      "raw_template_index": 6,
+      "trailing_phase": 2,
+      "upstream_category_id": 71,
+      "upstream_record_index": 4320
+    },
+    {
+      "chain_sha256": "b85d1826756161390cc0bd5749dabfe1be60bd69e14dc69715e0af44909923aa",
+      "enriched_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000045a005b005c005d00ffffffffffff",
+      "fibre_id": "fe080bfed899b60c599c26418f42fd0f3fc5356737f1ed907824bd4d197d02e7",
+      "key": [
+        4,
+        7,
+        "b"
+      ],
+      "omissions": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "packed_hex": "3101f400110235512300087103b2003441030000010205000000102100000000000000000000000000000000",
+      "raw_template_index": 7,
+      "trailing_phase": 3,
+      "upstream_category_id": 71,
+      "upstream_record_index": 5040
+    },
+    {
+      "chain_sha256": "d96ae61e67996abb33a459f5bde931dac3327dbb8113555e50c376d847e02e9d",
+      "enriched_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000055a005d0066006800dc00ffffffff",
+      "fibre_id": "ff94db4512b071762381c2b14b52bee2919a73ac2ffe21454a2011000ec13698",
+      "key": [
+        5,
+        9,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        102,
+        104,
+        220
+      ],
+      "packed_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000",
+      "raw_template_index": 1,
+      "trailing_phase": 1,
+      "upstream_category_id": 90,
+      "upstream_record_index": 720
+    },
+    {
+      "chain_sha256": "7555f9cc30ef39334c71155b5229d0614c5be4ac9a840518e93d737442b4392e",
+      "enriched_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000055a005d00640066006800ffffffff",
+      "fibre_id": "ff94db4512b071762381c2b14b52bee2919a73ac2ffe21454a2011000ec13698",
+      "key": [
+        5,
+        9,
+        "i"
+      ],
+      "omissions": [
+        90,
+        93,
+        100,
+        102,
+        104
+      ],
+      "packed_hex": "31017e0041061941730059232328203445df000001061d400010000000000000000000000000000000000000",
+      "raw_template_index": 3,
+      "trailing_phase": 2,
+      "upstream_category_id": 90,
+      "upstream_record_index": 2160
+    }
+  ],
+  "schema": "residual-phase-fibre-source-bound-projection-v1",
+  "scope": "Membership evidence for exactly the 72/2110 in-domain danger fibres. The 82,710,228-byte upstream table is hash-pinned but intentionally absent, so this is not an independent global-table check.",
+  "statistics": {
+    "in_domain_fibres": 72,
+    "in_domain_raw_members": 144,
+    "in_domain_seed_categories": 33,
+    "out_of_domain_fibres": 2038,
+    "projection_rows": 144,
+    "seed_fibres": 2110,
+    "unique_59_byte_rows_without_category": 48,
+    "unique_category_keyed_enriched_signatures": 144
+  },
+  "upstream": {
+    "cases_bytes": 4942048,
+    "cases_sha256": "1a3edbfd38613fa432582db02e6f76cdfff6d17e2032fe0de17622cd1a62be88",
+    "records_bytes": 82710228,
+    "records_sha256": "6ace7adf70cfe8afd6620108252174e6bca6eda56cd90ae8cf615c9f87260bb7"
+  }
+}

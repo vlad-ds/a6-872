@@ -14,15 +14,17 @@ displayed per cell class in `AUDIT.md` (own tier and effective tier both). For `
 effective tier is **`L`**: receipts from a single producing thread, with our own re-derivation of
 every scalar, but without an independent replay of every enumeration.
 
-**Twenty-two of the 115 `delta = 4` cells stand at effective `L`, in fifteen classes.** One class
-carries that tier in its own right — the `(2,2) j = 2 x = 0` column, `s = 3..8`, six cells, of
-which five were independently replayed individually and the sixth was not (§4). The other
-fourteen classes are pulled down by a single row: the open continuation-abstraction obligation of
-§2 (O5), wired fail-closed to every cell class whose kill consumes packed-catalogue records. An
-earlier revision displayed only ten cells at `L`; the larger number is not new evidence of a
-defect but the tier machinery being made to tell the truth about an obligation it previously
-could not see. Closing O5 moves fourteen classes at once, which is why it is the top-ranked
-remaining task.
+**Twenty-two of the 115 `delta = 4` cells stand at effective `L`, in twenty classes.** Exactly
+two cells carry that tier in their own right — the `s = 3` and `s = 4` members of the
+`(2,2) j = 2 x = 0` column, enumerated by one implementation and never independently replayed.
+Every other class at `L` is pulled down by one of the two explicitly open obligations of §2:
+continuation abstraction (O5) and production prune certificates (O6), both wired fail-closed
+into the ledger so the tier arithmetic cannot forget them. During the certification programme,
+the `s = 5` and `s = 6` members of the same column were **reopened** for omitted case universes
+and then re-closed at a strictly higher standard (§5); they now carry two-implementation
+full-universe replays at own tier `V-orch`, as do `s = 7` and `s = 8` via the prune-evidence
+bundle. Closing O5 and O6 moves eighteen classes at once, which is why they are the top-ranked
+remaining work.
 
 The remaining 93 cells stand at `receipts` or above. The `delta = 1..3` levels stand at `V-orch`
 or better throughout.
@@ -73,9 +75,12 @@ records with non-empty continuations; the production kernel generator's frozen-s
 concrete instance). A schema theorem with four program-point obligations (initialization,
 expansion closure, prune preservation, acceptance) and three per-site proof categories
 (subsumption, invariant, resource bound) is in the record; a first submitted version of its
-composition step was found unsound under adversarial audit and replaced. What remains open is the
-work: one completed certificate per production prune, against an independently specified
-universe. That programme is specified and underway; its per-prune verdicts land as ledger rows.
+composition step was found unsound under adversarial audit and replaced. The certification programme has run: 208
+certificate documents over every inventoried production prune site — 190 certified under the
+corrected schema, seven insufficient, and six failed, each failure resolved by an independent
+rescue or by the reopen-and-repair cycle of §5. The obligation row remains open until the
+insufficient sites complete and the site-to-cell inventory replaces the conservative direct
+edge; the per-site verdicts are ledger rows with hash-bound receipts.
 
 ## 3. The port theorem: finite premise closed, general form open
 
@@ -124,11 +129,14 @@ heterogeneous sharding). The cell's verdict rests on fresh computation instead: 
 all six archived zero branches from non-empty ranges and reproduced zero. What no computation can
 restore is the original merge's provenance, and the cell is recorded accordingly.
 
-**`(3,1) s = 2 j = 3` — one branch unsigned.** The `beta = 1` branch is signed by a fresh source
-replay: 140,480 completion identities, all 17,560 groups proved beta-homogeneous, 13,424 `beta = 1`
-identities all UNSAT under two agreeing closure engines. The `beta = 0`, `h = 3`, `J_good = 1`
-branch is a claimed sweep of 182,460 overlays with no archived source, receipt, or second replay.
-Closure path: recompute and archive the sweep.
+**`(3,1) s = 2 j = 3` — fully signed, at last.** The `beta = 1` branch is signed by a fresh
+source replay: 140,480 completion identities, all 17,560 groups proved beta-homogeneous, 13,424
+`beta = 1` identities all UNSAT under two agreeing closure engines. The `beta = 0`, `h = 3`,
+`J_good = 1` branch — for most of this project's life a claimed sweep of 182,460 overlays with no
+archived source — has been recomputed from the declarative definition by two independently
+written implementations (different search decompositions, literal agreement on all 182,460
+branch identities, zero terminal survivors) and is archived with receipts. The historical
+provenance gap is recorded; the verdict stands at `V-2impl`.
 
 ## 5. Two release archives are defective; their replacements pass
 
@@ -144,6 +152,16 @@ manifest included); the retired archives are preserved for the record.
 
 The pattern in both is the same — the archived implementation fails, a replacement computation
 passes — and the distinction must not be blurred in either direction. Cite the replacements.
+
+The same pattern recurred twice more, caught by the prune-certification programme **before**
+announcement: the frozen `S5` and `S6` full/full scans of the `(2,2) j = 2` column omitted
+empty-outer-region case families (896 rows / 645,120 configurations and 352 rows / 253,440
+pairs — at `S6`, 380 genuine scan survivors the frozen pipeline had never examined). Both cells
+were **reopened in the ledger**, the complete universes were regenerated from the declarative
+definitions and swept by two independent implementations (exact semantic survivor-set equality,
+zero completions), and the cells were re-closed at own tier `V-orch` — a strictly higher
+standard than before the reopening. The defect rows and the full reopen-repair history are
+retained.
 
 ## 6. Published counters that are wrong
 

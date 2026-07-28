@@ -166,12 +166,28 @@ def cmd_validate(rows: dict) -> int:
         for d in row.get("deps", []):
             if d not in rows:
                 bad.append(f"{rid}: dep '{d}' does not exist")
-        r = row.get("receipts")
-        if r and not (ROOT / r).exists():
-            if r in _bulk():
-                pass          # in the data bundle, hash-bound
-            else:
-                bad.append(f"{rid}: receipts path missing and NOT in archives/BULK_MANIFEST.json: {r}")
+        receipt_value = row.get("receipts")
+        if receipt_value is None:
+            receipt_paths = []
+        elif isinstance(receipt_value, str) and receipt_value:
+            receipt_paths = [receipt_value]
+        elif (isinstance(receipt_value, list)
+              and all(isinstance(p, str) and p
+                      for p in receipt_value)):
+            receipt_paths = receipt_value
+        else:
+            receipt_paths = []
+            bad.append(f"{rid}: receipts must be a non-empty path "
+                       f"or a list of non-empty paths, got "
+                       f"{receipt_value!r}")
+        for receipt_path in receipt_paths:
+            if (ROOT / receipt_path).exists():
+                continue
+            if receipt_path in _bulk():
+                continue      # in the data bundle, hash-bound
+            bad.append(f"{rid}: receipts path missing and NOT in "
+                       f"archives/BULK_MANIFEST.json: "
+                       f"{receipt_path}")
         # A claim at `receipts` or above must say how it can be re-checked.  A `rung` is
         # exempt: it asserts nothing beyond its dependency closure, so its
         # evidence IS its deps -- and a rung with no deps is itself an error.
@@ -186,6 +202,10 @@ def cmd_validate(rows: dict) -> int:
         if row.get("kind") == "rung":
             if not row.get("deps"):
                 bad.append(f"{rid}: a rung must have deps -- it is nothing but its deps")
+            status = row.get("status", "claimed")
+            if status not in ("claimed", "reopened"):
+                bad.append(f"{rid}: rung status must be 'claimed' or 'reopened', "
+                           f"got {status!r}")
             # A rung asserts a whole delta LEVEL is empty, so the cell classes in its
             # closure must account for every cell at that level.  This is the check that
             # would have caught rung:870 resting on cellclass:s0 without naming it --
@@ -216,9 +236,28 @@ def cmd_validate(rows: dict) -> int:
                     if rows[c].get("kind") == "cellclass"
                     and rows[c].get("by_delta", {}).get(str(d), 0) > 0
                     and not rows[c].get("dead"))
-                if still_open:
+                declared_open = sorted(row.get("open_cells", []))
+                if status == "claimed" and still_open:
                     bad.append(f"{rid}: closure contains OPEN cell classes at "
                                f"delta={d}: {still_open}")
+                if status == "reopened" and not still_open:
+                    bad.append(f"{rid}: status is reopened but its closure has no "
+                               f"open cell classes at delta={d}")
+                if status == "reopened" and declared_open != still_open:
+                    bad.append(f"{rid}: reopened rung declares open_cells "
+                               f"{declared_open}, but closure contains {still_open}")
+                if status == "reopened":
+                    non_sketch_open = [
+                        c for c in still_open if effective_tier(rows, c) != "sketch"
+                    ]
+                    if non_sketch_open:
+                        bad.append(f"{rid}: reopened cells must be fail-closed at "
+                                   f"effective tier sketch: {non_sketch_open}")
+                    if effective_tier(rows, rid) != "sketch":
+                        bad.append(f"{rid}: reopened rung must be effective sketch, "
+                                   f"got {effective_tier(rows, rid)}")
+                if status == "claimed" and declared_open:
+                    bad.append(f"{rid}: claimed rung must not declare open_cells")
                 # (b) Canonical-only kills give an all-object bound ONLY through
                 #     scope:canonical-suffices.  Deleting that edge used to validate.
                 canonical = sorted(

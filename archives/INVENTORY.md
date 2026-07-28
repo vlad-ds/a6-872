@@ -99,3 +99,22 @@ state databases, source tables absent), and `(1,3) s=1` and `(1,3) s=2` (archive
 downloaded, since obtained). Two of the four are closed. **`(2,2) s=3 j=2` is the one no
 download can fix.** Its full report is `replay_1/RESIDUAL_REPLAY_REPORT.md` in the bulk
 manifest.
+
+## In-package same-day audit inventory
+
+The release archives above are bulk artifacts. The following small adversarial
+audit trees ship directly in the package so a package-only reviewer can read
+the exact exchange and audit texts used by the 2026-07-28 F1/BP verdict.
+Their local `SHA256SUMS` files bind every non-AppleDouble file in each tree,
+and `BUNDLE_MANIFEST.json` independently binds the whole package.
+
+| audit tree | bytes | local manifest sha256 | contents |
+|---|---:|---|---|
+| `audits/fable_review_20260728/` | 80,106 | `688eb1026bf3b7e51d8d277cf9ddbe59f80695af607263ab5e561c02955051ba` | Round-one verdict, all probe scripts and output, plus the audited Pro response (`9315d103...`) and premise brief (`97e96d41...`) |
+| `audits/sol_verify_pro_20260728/` | 149,183 | `02e2fb2a8d522d3bf64f72570c6e499081803a55d7c55c8bb20522e669eb4cdf` | Sol-C report, independent port and proper-incidence checkers, expected JSON and run record; includes the exact canonical audit subtree, the exact canonical production source, five hash-pinned real-object fixtures, and a documented Python-3.9-compatible package execution layer |
+| `audits/continuation_phase_fibres_20260728/` | 4,077,129 | `99f588fed384ed5244278b04725cd90e49dfd08baa2806926741da7ce21b432f` | Risk D component-kernel, residual-forest, and case/layout fibre audits over all 2,110 phase-divergent packed fibres, with source-bound receipts, projection, frozen producer sources, and the exact seed archive |
+
+The package execution layer does not rewrite the canonical audit evidence:
+`audits/sol_verify_pro_20260728/canonical/SHA256SUMS` is itself
+`3f27e23a943f35c35a51c471d95cf3c81fe8600e111284153b2d2aadbfc63860`
+and verifies the original campaign bytes.

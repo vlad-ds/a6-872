@@ -1180,9 +1180,19 @@ beta = |E| - |V| + kappa = s - v + kappa,     e = beta + eta,   beta, eta >= 0.
 ```
 
 `beta` is a **cycle rank**, not a per-edge potential, so the saturation theorem of
-§8.9 does not apply to it — that is the point. `eta` decomposes exactly as
-`eta_conn` (connector overlength) + `eta_int` (internal overlength) +
-`eta_rev = sum_H (b_H - 1)` (component fragmentation), with no residual.
+§8.9 does not apply to it — that is the point. Let `t_H` count the maximal
+weight-2 blocks occupied by component `H`, let `r_H` count its chronological
+runs in the maximal-block word, and let `X` be the number of boundaries in
+that word at which the component changes. Write `w_b` for the metric weight of
+block boundary `b`. Then `eta` decomposes exactly, with no residual, as
+
+```
+eta_conn = sum (w_b - 3)       over component-changing block boundaries,
+eta_int  = sum (w_b - 2)       over same-component block boundaries,
+eta_rev  = sum_H (r_H - 1) = X - kappa + 1.
+```
+
+Separately, the internal-splice count is `J_int = sum_H (t_H - r_H)`.
 
 **General component count** (with the `+Delta` term, `Delta = 5l - s` at `n=6`):
 

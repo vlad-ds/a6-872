@@ -1,0 +1,21 @@
+{
+  "appledouble_files": 0,
+  "certificate_documents": 208,
+  "fragment_certificate_links": 208,
+  "index_child_links": 44,
+  "inventory_extra_certificates": 0,
+  "inventory_missing_certificates": 0,
+  "inventory_unique_certificate_links": 208,
+  "missing_fragment_links": 0,
+  "missing_index_children": 0,
+  "required_top_level_missing": 0,
+  "risk_d_owner_ids": 15,
+  "status": "PASS",
+  "task1_pending": true,
+  "verdict_counts": {
+    "CERTIFIED": 190,
+    "FAILED": 6,
+    "INDEX": 5,
+    "INSUFFICIENT": 7
+  }
+}

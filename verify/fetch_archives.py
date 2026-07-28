@@ -61,7 +61,8 @@ THE TREE HASH
 
     sha256( "\\n".join( f"{relpath} {sha256(file)}" for each file, sorted ) )
 
-over every file in the tree except anything under a `__pycache__` component.
+over every file in the tree except anything under a `__pycache__` component
+or an AppleDouble sidecar whose basename starts with `._`.
 `relpath` is POSIX-style and relative to the entry root; the sort is over path
 components, not over the joined string. That is reproducible without archiving,
 so you can confirm a directory you already have without downloading anything --
@@ -123,7 +124,11 @@ def sha256_tree(root: pathlib.Path) -> tuple[str, int, int]:
     """
     lines, nbytes, nfiles = [], 0, 0
     for p in sorted(root.rglob("*")):
-        if p.is_file() and "__pycache__" not in p.parts:
+        if (
+            p.is_file()
+            and "__pycache__" not in p.parts
+            and not p.name.startswith("._")
+        ):
             lines.append(f"{p.relative_to(root).as_posix()} {sha256_file(p)}")
             nbytes += p.stat().st_size
             nfiles += 1

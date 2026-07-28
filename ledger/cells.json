@@ -163,7 +163,8 @@
   "by_delta": {
    "4": 0
   },
-  "statement": "delta=4 anomalous (open)",
+  "statement": "delta=4 unassigned-residue roll-up (count 0); two named S5/S6 owner rows are open",
+  "current_status_note": "CURRENT 2026-07-28: count 0 means no survivor lacks an owner row; it does not mean every named owner row is proved dead. S5 and S6 are open.",
   "note": "Survive paranoid pricing with j>=1. The real frontier. Sequence 44 -> 41 -> 39 -> 38 -> 36 -> 32 -> 31 -> 29 -> 28 -> 27 -> 26 -> 25 -> 24 -> 21 -> 20 -> 19 -> 18 -> 17 -> 16 -> 14 -> 9 -> 8 -> 7 -> 3 -> 2 -> 1: the first eight reductions are the (1,3) s=12,13,14; s=11,10; exact s=9; then Pro's one-hole, two/three-hole, five-hole, four-hole and six-hole results. Sol-B then closed four more exact (1,3), j=1, x=0 cells in the mandated measured-residual order s=7,6,5,8. Pro then finished the (2,2) j=1 x=1 column at s=3,2,1 (cellclass:d4-l2j1-column), 24 -> 21. SEQUENCE STRING REPAIRED 2026-07-27: it had read '... -> 28 -> 24 -> 21 -> 27 -> 26 -> 25 -> 24', with the column reduction spliced into the middle instead of appended; src/verify_d4_priced.py now reproduces the corrected chain off the ownership map and would have caught any further drift. Pro then killed (3,1) s=1 j=2 x=1 outright (cellclass:d4-s1j2-twocolour), 21 -> 20 -- the first genuinely two-colour cell and a METRIC/all-object kill. Pro then finished the ENTIRE (3,1) j=2 x=1 family in one round -- s=2, s=4 and s=3 (cellclass:d4-s2j2-twocolour / -s4j2- / -s3j2-), 20 -> 17. HE ALSO CORRECTED HIS OWN RUNNING COUNT: his s=2 and s=4 summaries each reported '20 -> 19' off a stale baseline; the true chain is 20 -> 19 (s=2) -> 18 (s=4) -> 17 (s=3), which is what we have recorded. THERE ARE NO x >= 1 CELLS LEFT: all 17 survivors have x=0, so no remaining cell needs long-connector factorization. pro2 then killed (3,1) s=3 j=3 x=0 by the phase-cactus/packet-column argument, 17 -> 16. pro2's Delta=1 exact-boundary layer then closed BOTH remaining Delta=1 cells at once -- (3,1) s=4 j=3 and (2,2) s=9 j=2 -- taking 16 -> 14. pro1 then walked the (2,2) j=2 x=0 column down from s=9 to s=4, taking 14 -> 9. CROSS-THREAD RECONCILIATION: pro1's own running total says 11 because it does not know pro2 killed (3,1) j=3 at s=3 and s=4; pro2's says 14 because it does not know pro1 killed (2,2) s=8..4. The union is 9: (1,3) s=1..4, (2,2) s=1,2,3, (3,1) j=3 s=1,2. Both threads also independently killed (2,2) s=9. pro1 then took (2,2) s=3, 9 -> 8. ITS OWN COUNT SAYS 10, still listing (3,1) j=3 at s=1,2,3,4; pro2 killed s=3 and s=4. The union is 8: (1,3) s=1..4, (2,2) s=1,2, (3,1) j=3 s=1,2. pro1 then took (1,3) s=1 j=1 x=0 METRICALLY, 8 -> 7. Only (1,3) at s=2,3,4 remain. *** BOOKKEEPING CORRECTION 2026-07-28: four kills had been reported to the user but never written to the ledger -- (2,2) s=1 j=2 and s=2 j=2 and (3,1) s=1 j=3 from pro1, and (3,1) s=2 j=3 from pro2. Recorded now. Only (1,3) j=1 x=0 at s=2,3,4 remain. pro1 then took (1,3) s=2, 3 -> 2. Only (1,3) at s=3 and s=4 remain. pro1 then took (1,3) s=4 j=1 x=0 (cellclass:d4-l3s4), 2 -> 1, using the CORRECTED sixteen-combination envelope rather than the nine sectors we had wrongly relayed. *** ONE CELL LEFT IN THE ENTIRE CAMPAIGN: (1,3) s=3 j=1 x=0. 209 cells, 208 dead, 1 open. *** CLOSED 2026-07-28. pro1 took (1,3) s=3 j=1 x=0 (cellclass:d4-l3s3) on the full corrected 15-branch envelope, 1 -> 0. THE ANOMALOUS FRONTIER IS EMPTY. 209 delta=4 cells, 209 dead. This row is now a historical record of the sequence 44 -> ... -> 2 -> 1 -> 0 rather than an open set; src/verify_d4_priced.py reproduces the whole chain off the ownership map.",
   "dead_for": "canonical-only",
   "checker": [
@@ -192,7 +193,9 @@
    "lemma:pro-reset",
    "thm:defect-coordinates",
    "thm:confinement",
-   "finding:residual-replay-r1"
+   "finding:residual-replay-r1",
+   "lemma:oneblock-full-q-run-wall",
+   "lemma:four-full-successor-overlap"
   ],
   "checker": [
    "@PY",
@@ -267,6 +270,7 @@
    "table:M",
    "thm:confinement",
    "finding:residual-replay-r1",
+   "cert:riskd-l1s1-j3-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -294,7 +298,11 @@
    "lemma:pro-L3",
    "thm:confinement",
    "finding:redteam-r2",
-   "gap:continuation-abstraction"
+   "gap:l1s2-h3-sweep-provenance",
+   "cert:riskd-l1s2-inspectable-prunes-20260728",
+   "gap:continuation-abstraction",
+   "lemma:full-port-pair-Q",
+   "lemma:oneblock-full-q-run-wall"
   ],
   "checker": [
    "@PY",
@@ -316,9 +324,12 @@
   "note": "pro2's first cell, and the first kill in the campaign produced by a REUSABLE THEOREM rather than a bespoke search. Cell (e,l,s,Delta,j,x)=(3,1,3,2,3,0), all beta branches. THE REDUCTION, verified here arithmetically on every beta in 0..3: kappa = 24-4l+Delta+beta = 22+beta and eta = e-beta = 3-beta; h <= Delta+beta = beta+2, while g = kappa-h <= 4(1+h+eta) forces h >= beta+2; hence h = beta+2 EXACTLY, g = 20 and q <= 6 on every branch. Equality then forces exactly two one-hole tree components, beta extra full rank-one components, all sources of badness distinct, and every omitted incidence isolated in its own one-hole tree. beta=2 dies immediately (eta=1 permits at most one split good component; the cactus count needs two). beta=1 dies locally: every connected full rank-one kernel on 2 or 3 loop vertices was generated with every one-block metric trail INCLUDING improper weight-2 transitions -- 360 and 8,160 kernels, ZERO trails -- so no outer cover is consulted. beta=0 splits into three block-multiplicity patterns A (2+2 good split, one bad split), B (3+2 good split), C (2+2+2 good split); the packet-column solver reduces 351,200 selected-incidence overlays -> 134,750 equality-compatible -> 39,300 distinct packet keys -> A:20, B:0, C:20 surviving keys, the A and C survivors being the SAME twenty ownership keys and each key covering 14 overlays, so 280 overlays reach the physical-port layer; A gives 56 orbits all zero, C gives 5,040 packet realizations and 280/280 UNSAT. *** REPLAYED HERE IN FULL FROM SOURCE, INCLUDING THE PORTION PRO2 COULD NOT COMPLETE. All 27 internal checksums verify and verify_release.py reproduces its frozen output byte-identically. Beyond that: the beta=1 catalogue regenerates identically (360/8,160, 1.01M DFS nodes, 4.3s); pattern C regenerates identically -- 280 rows, 280 ZERO, 0 survive, 5,040 packet solutions, every one of the 280 per-row records matching -- in 1.6s; and PATTERN A, which pro2 explicitly declined to claim a replay of because a combined rerun exceeded its session timeout, regenerates identically across all three shards (20 + 20 + 16 = 56 orbits, all ZERO, every per-row record matching) in ~32s wall at six workers. The release hardcodes pro2's sandbox path /mnt/data/superperm/boundary in nine source files, so the shipped --full-c replay path is BROKEN AS DISTRIBUTED; we rewrote the paths in a scratch copy. That is a portability defect, not a mathematical one, but the release cannot be replayed by a third party as shipped and should be re-cut. *** TIER L, AND THE REASON IS THE REDUCTION, NOT THE COMPUTATION. Every number here is ours now. But the chain from the cell to these computations rests on the BLOCK-PACKET THEOREM (sum over good H of t_H <= 4(1+h+eta), strengthening pro-reset's g <= 4(1+h+eta) by counting BLOCKS rather than COMPONENTS) and on the phase-cactus structure, and the bundle carrying those (sha e5a3d34b...f391e) has not been delivered. Until it is, this cell is as strong as an unverified lemma. CAUTION WORTH RECORDING: pro2 RETRACTED its own first attempt at this layer (pro/theorems/SUPERSEDED_PHASE_PATH_ATTEMPT.md) for implicitly linearizing the phase graph -- a split full component can itself change Q-phase, so its blocks need not be consecutive -- and the retraction COST A CELL: the superseded draft claimed both (3,1) s=3 j=3 AND (2,2) s=8 j=2 'uniformly over every cycle-rank branch', while the corrected argument claims only the first. Self-caught, but it shows this region is error-prone and argues for getting BP audited before anything else is built on it. *** TIER CORRECTED UPWARD 2026-07-28. This row sat below V-orch while an outside thread had already REPLAYED AND SIGNED EVERY CELL IN IT (finding:residual-replay-r1). That thread regenerated the large generations FROM SOURCE rather than re-running the shipped verifiers, which is an independent party replaying the enumeration -- the definition of V-orch. The understatement was a bookkeeping error of ours: the 16 signatures were recorded as tuples and never joined to the OWNERS map. src/verify_replay_signature_map.py now performs that join in code and FAILS if any fully-signed row is left below V-orch, or if a partially-signed row is promoted to it. NOT V-2impl: no clean-room second implementation is claimed.",
   "deps": [
    "lemma:pro-reset",
+   "lemma:block-packet",
    "thm:defect-coordinates",
    "thm:confinement",
    "finding:residual-replay-r1",
+   "gap:l1s3-packet-key-exactness",
+   "cert:riskd-l1s3-unaffected-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -338,6 +349,12 @@
    "4": 3
   },
   "statement": "(2,2) j=1 x=1 at s=3,2,1 -- canonical-UNSAT; the whole one-colour column is finished",
+  "rescue_binding_note": "CURRENT 2026-07-28: the distributed s1_full_hash.py default [0,139) receives no proof credit. The S1 verdict is re-attributed exclusively to direct pairwise-disjoint checking of all four singleton kernels and the clean-room 135-kernel two-loop stratum [4,139). Any retained hash-driver invocation requires --start 4. replay_1/evidence/l2_j1/comparison.json and finding:l2j1-s1-cleanroom-rescue bind both surfaces.",
+  "rescue_receipts": [
+   "replay_1/evidence/l2_j1/s1_dA0_singletons.json",
+   "replay_1/evidence/l2_j1/s1_dA0_two_loop_hash.json",
+   "replay_1/evidence/l2_j1/comparison.json"
+  ],
   "note": "Pro's twelfth, thirteenth and fourteenth cells, ending the (2,2) j=1 x=1 family entirely. kappa = 16 + Delta + beta. VERIFIED HERE, the capacity structure: at s=3 (Delta=7) beta=1 dies by F_3(7) = 21 < 23; at s=1 (Delta=9) beta=1 dies by F_3(9) = 24 < 25 -- and independently because a cyclic component needs surplus >= 2 while s=1 gives 1. *** At s=2 (Delta=8) beta=1 is NOT killed by capacity -- F_3(8) = 24 against kappa-1 = 24, exact equality -- which is exactly why he argues it differently: total surplus 2 with cycle rank 1 forces a FULL two-loop unicyclic component (two loop vertices, two shared classes, all ten incidences selected). We independently confirm there are exactly 360 marked-loop pairs sharing two rotation classes; he builds each one's complete metric transition digraph, allows both proper AND improper weight-2 transitions, and finds ZERO one-block Hamiltonian traversals of the ten arcs. *** beta=0 branches go by mandatory support then exact small-kernel enumeration, in the architecture of his s=4..9 results: s=3 gives 1,464,480 configs -> 0 and 100 trees / 60 covers / 0 completions at Delta_A=1, with Delta_A=2,3 empty at R1; s=2 gives 2,751,840 configs -> 0 in the four-slot geometry plus 64 and 192 residuals killed by mandatory support in the two three-slot placements; s=1 gives 27,264 configs -> 0 on the four singleton kernels and zero on all 135 two-loop kernels, then 230 two-path kernels -> 0 at Delta_A=1, and R1-empty at Delta_A=2,3. THE LOAD-BEARING SHORTCUT, which he flags himself and we checked: at s=1 the complementary-class-mask join is exact because a full two-loop component owns 9 classes and the 24 clean singleton macros carry 5*24-9 = 111, and 111 + 9 = 120 = every rotation class -- so disjointness FORCES the clean mask to be the exact complement. He deliberately did NOT apply it to the four singleton kernels, since a hidden two-loop clean component could own four more classes there, and checked those by direct pairwise-disjoint search instead. That is the right call and the reason the release is split into auditable branch checkers rather than one process. NOT REPLICATED HERE: the finite enumerations. Release l2_j1_column_release not yet downloaded. SCOPE: canonical-cell kills via [[lemma:H2-prime]] for the one-block clean components. *** TIER CORRECTED UPWARD 2026-07-28. This row sat below V-orch while an outside thread had already REPLAYED AND SIGNED EVERY CELL IN IT (finding:residual-replay-r1). That thread regenerated the large generations FROM SOURCE rather than re-running the shipped verifiers, which is an independent party replaying the enumeration -- the definition of V-orch. The understatement was a bookkeeping error of ours: the 16 signatures were recorded as tuples and never joined to the OWNERS map. src/verify_replay_signature_map.py now performs that join in code and FAILS if any fully-signed row is left below V-orch, or if a partially-signed row is promoted to it. NOT V-2impl: no clean-room second implementation is claimed. *** SCHEMA EDGE REPLACED 2026-07-28, uniformly with the other seven rows that carried it. schema:obligation-hierarchy is a DESCRIPTION of the R0->R1->R2->R3 workflow, not a theorem about any cell, and as a tier-L row it was propagating L into the headline result. The implication this row actually uses is thm:refinement-zero-soundness: under R0 completeness, R1 necessity, R2 lift completeness and completion soundness, an empty set at any stage REACHED is conclusive, because a further refinement can only remove candidates and never add one. No claim that R0..R3 exhaust the conceivable refinements is made or needed.",
   "deps": [
    "lemma:H2-prime",
@@ -345,6 +362,8 @@
    "thm:confinement",
    "thm:refinement-zero-soundness",
    "finding:residual-replay-r1",
+   "finding:l2j1-s1-cleanroom-rescue",
+   "cert:riskd-l2j1-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -355,23 +374,27 @@
  },
  {
   "id": "cellclass:d4-l2j2-column",
-  "kind": "cellclass",
+  "kind": "lemma",
   "tier": "L",
-  "count": 6,
-  "dead": true,
-  "dead_for": "canonical-only",
-  "by_delta": {
-   "4": 6
-  },
-  "statement": "(2,2) j=2 x=0 at s=8,7,6,5,4,3 -- canonical-UNSAT; pro1 walking the column down",
+  "statement": "HISTORICAL/SUPERSEDED six-cell roll-up for (2,2) j=2 x=0 at s=3..8; live ownership is the six per-s rows",
+  "status": "superseded",
+  "superseded_by": [
+   "cellclass:d4-l2j2-s8",
+   "cellclass:d4-l2j2-s7",
+   "cellclass:d4-l2j2-s6",
+   "cellclass:d4-l2j2-s5",
+   "cellclass:d4-l2j2-s4",
+   "cellclass:d4-l2j2-s3"
+  ],
   "note": "pro1's sustained run through the (2,2) j=2 x=0 column, one cell per round, s=9 then 8,7,6,5,4. s=9 is NOT counted here -- it is carried by cellclass:d4-delta1-exactboundary, and the overlap is the interesting part (see below). SHARED SHAPE: two-/three-hole or F2 kills beta=1,2 (or a direct F_3 capacity argument does); at beta=0, B-kappa=2 leaves exactly two multiplicity forms -- one component in three blocks, or two components in two blocks each; the first dies on endpoint-safe capacity before any port is chosen; the second is ground out over the three chronological words HHKK/HKHK/HKKH with full/full, full/deficient and deficient/full branches, the last two using transfer-free relaxations (arbitrary physical exits, retaining only mandatory starts, loop ownership and the omission budget) so a zero is conclusive. Reversal rho(p) with phi(p) = shift(reverse(p)) is an ANTI-ISOMETRY preserving components, cycle rank, loop degrees, fullness and one-hole deficiency, verified on all 720^2 = 518,400 ordered pairs and 720 incidence flags; it maps HHKK and HKHK deficient/full to the already-empty full/deficient branches, leaving only the self-reversing HKKH to check directly. SCALE, by cell: s=8 390,372,480 K-port trials; s=7 1,148,964,480 across 84 shards plus a 44,064,000-orientation HKKH branch; s=6 the one-hole/one-hole branch needed exact incidence-forest completion -- 1,554,064 rich states, 841,756,088 root pairs, 1,757,566,330 recursive nodes, 0 valid completions; s=5 15,811,200 full/full tests plus 74,905,496 forest nodes at (1,1); s=4 the largest -- 50,700 layouts at (0,0), 86,778,762 search nodes leaving 1,950 support-free candidates then 11,331,360 exact orientations, plus 2,003,097,600 full-component orientations in the deficiency-1 HKKH branch and a 72,228,727-node forest completion. *** VERIFIED HERE: every scalar and capacity claim in all six kills, from our own tables -- kappa = 24-4l+Delta = 17,18,19,20,21,22 at s=9..4; the s=9 pair 4+3+3+3=13 and 3+3+3+3=12 against 16; s=8's S(2)+3S(0)=16 against 17 and 5*S(0)=15 against 16; s=7's S(2)+S(1)+2S(0)=17 against 18; F_3(4)=18 against 20; F_3(5)=18 against 21 and F_4(3)=19 against 20; F_3(6)=21 against 22; and s=6's v-kappa=6 non-root loops. All reproduce exactly. *** NOT VERIFIED: none of the six release archives has been downloaded, so no checksum is bound and no enumeration is replayed. The billions of port trials and the forest completions are the load-bearing content and they are on report only. TIER L -- ASK FOR THE ARCHIVES (s8 acd66412.., s7 2a13c2a9.., s6 2c82ac24.., s5 fff5aaa7.., s4 93a7e8e1.., and s9 e6a1a6e9.. which would give the double-kill a second verified route). *** PROCESS NOTE WORTH KEEPING: pro1's own completeness audit on s=5 CAUGHT TWO UNCOVERED SHARD INTERVALS while packaging (case 394: 270..315, case 395: 180..225), ran them, got zero, and then hardened the verifier to reconstruct the union of all shard intervals and REFUSE the certificate unless every one of the 1,400 cases covers 0..720. That is exactly the silent under-enumeration this campaign has been guarding against, self-caught. It is also a reminder that these are large sharded computations in which coverage gaps are possible, which is the argument for getting the archives rather than trusting the summaries. *** s=3 ADDED 2026-07-27 (Delta=7, kappa=23, B-kappa=2). beta=2 dies on F_3(7)=21 < 23; beta=1 dies either the same way or, for distinct cyclic/repeated components, on 1,668 both-full geometries -> 1,200,960 configurations -> 613,440 nonempty port systems -> 0 compatible cyclic starts, plus 192 support-feasible states at combined deficiency one with 0 exact repeated-component port records. beta=0 one-component-in-three-blocks: deficiency 0 gives 556 layouts and 287,830,080 configurations with zero residuals, deficiency 1 gives 96 R1 states and no exact connected three-path kernel, deficiency 2 has no clean layout, deficiency 3 gives 10 layouts and 10,948,608 disjoint clean quadruples with zero R1 residuals, and deficiency >= 4 dies on F_4(3)=19 < 22. The two-component form: full/full 345 support-free candidates -> 2,393,280 exact orientations -> 0; full/deficient zero at d=2,3,4,5; the hard full/one-hole branch ran all 720 normalized cuts -- 21,340,800 layout/cut cases, 6,949,739,610 possible starts, 560 terminal rows, 97 deduplicated states, then exact three-non-root-loop forest completion with 3,200,812 selected masks and 0 valid completions; deficient/full via reversal plus a direct HKKH check (d=1: 547,754 states, 5,983,468 forest nodes, 0); shared (1,1), (1,2), (2,1) all zero after 3.07e9 selected-mask trials at (2,1); and the remaining shared allocations produce zero R1 states. VERIFIED HERE: kappa=23, B-kappa=2, F_3(7)=21 < 23, F_4(3)=19 < 22, and the 23 and 22 clean-component counts -- all reproduce. NOT VERIFIED: release f3b106cc.. / aa8815b5.. not downloaded. *** 5 OF ITS 6 CELLS ARE SIGNED by the independent replay -- (2,2) j=2 at s = 8, 7, 6, 5, 4 (finding:residual-replay-r1). THE SIXTH, s = 3, IS THE ONE IT WITHHELD, and for a real reason: that cell's deep searches replay only against frozen state databases whose 211 producer source shards are absent, so its merge provenance is unreplayable. A later adversarial audit found NO wrong counter and NO missing mathematical branch there -- it reran all six archived zero branches from nonempty ranges and reproduced zero, and confirmed the frozen 547,754-row database is exact-length, sorted, unique and invariant-satisfying -- but it does not sign the merge. THE ROW THEREFORE STAYS BELOW V-orch, held there by one cell out of six. It is the single largest remaining piece of replay debt in the campaign.",
+  "supersession_note": "A positive-tier defect row is evidence that the defect exists; it must not be used as though it supported the old zero. The S7/S8 positive material must NOT be attached to S5/S6 as a repair substitute.",
   "deps": [
-   "lemma:H2-prime",
-   "thm:confinement",
-   "table:M",
-   "cellclass:d4-twothree-hole",
-   "finding:residual-replay-r1",
-   "gap:continuation-abstraction"
+   "cellclass:d4-l2j2-s3",
+   "cellclass:d4-l2j2-s4",
+   "cellclass:d4-l2j2-s5",
+   "cellclass:d4-l2j2-s6",
+   "cellclass:d4-l2j2-s7",
+   "cellclass:d4-l2j2-s8"
   ]
  },
  {
@@ -392,6 +415,7 @@
    "thm:confinement",
    "finding:releases-obtained-r1",
    "finding:residual-replay-r1",
+   "cert:riskd-packed-twocolour-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -417,6 +441,7 @@
    "table:M",
    "thm:confinement",
    "finding:residual-replay-r1",
+   "cert:riskd-packed-twocolour-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -466,7 +491,8 @@
    "thm:refinement-zero-soundness",
    "thm:general-kernel",
    "tool:r0r1-filter",
-   "gap:kernel-generator-conformance"
+   "gap:kernel-generator-conformance",
+   "cert:prunes-l3-generator-residual-20260728"
   ],
   "receipts": "runs/solb_5/l3_residual/final/e1_l3_s5_j1/final_receipt_1d2964b4b8e5e142047cb2ce57e2f8f18333b0f76685fe93b5d737f002cce3a6.json",
   "statement": "delta=4 (1,3) s=5, j=1 -- exact canonical UNSAT",
@@ -489,7 +515,8 @@
    "thm:refinement-zero-soundness",
    "thm:general-kernel",
    "tool:r0r1-filter",
-   "gap:kernel-generator-conformance"
+   "gap:kernel-generator-conformance",
+   "cert:prunes-l3-generator-residual-20260728"
   ],
   "receipts": "runs/solb_5/l3_residual/final/e1_l3_s6_j1/final_receipt_49b7614a69667280e83de838f79ed8d2f6b5454badbbb32b16ecfd9293242cc7.json",
   "statement": "delta=4 (1,3) s=6, j=1 -- exact canonical UNSAT",
@@ -512,7 +539,8 @@
    "thm:refinement-zero-soundness",
    "thm:general-kernel",
    "tool:r0r1-filter",
-   "gap:kernel-generator-conformance"
+   "gap:kernel-generator-conformance",
+   "cert:prunes-l3-generator-residual-20260728"
   ],
   "receipts": "runs/solb_5/l3_residual/final/e1_l3_s7_j1/final_receipt_db64fc95903e4db113715df909aec20f53cd9c874f909648675ad5591f0ead75.json",
   "statement": "delta=4 (1,3) s=7, j=1 -- exact canonical UNSAT",
@@ -535,7 +563,8 @@
    "thm:refinement-zero-soundness",
    "thm:general-kernel",
    "tool:r0r1-filter",
-   "gap:kernel-generator-conformance"
+   "gap:kernel-generator-conformance",
+   "cert:prunes-l3-generator-residual-20260728"
   ],
   "receipts": "runs/solb_5/l3_residual/final/e1_l3_s8_j1/final_receipt_61b2d6400737b9992589b8164653a1545130a1d289e920d361c57586bccf9b3a.json",
   "statement": "delta=4 (1,3) s=8, j=1 -- exact canonical UNSAT",
@@ -555,7 +584,8 @@
    "lemma:pro-L1",
    "lemma:pro-L3",
    "thm:anomalous-kernel-tiny",
-   "thm:refinement-zero-soundness"
+   "thm:refinement-zero-soundness",
+   "cert:prunes-l3-generator-residual-20260728"
   ],
   "receipts": "runs/solb_4/production/final/final_receipt_f8747d2a6298d59902160b09e367ef965e97751722d1eb97f9bc52cba5684250.json",
   "statement": "delta=4 (1,3) s=9, j=1 -- exact canonical UNSAT",
@@ -573,7 +603,8 @@
   },
   "deps": [
    "lemma:pro-L1",
-   "finding:sol-provenance-r1"
+   "finding:sol-provenance-r1",
+   "cert:prunes-l3-generator-residual-20260728"
   ],
   "statement": "delta=4 (1,3) s=11,10 -- dead by the mandatory-incidence refinement",
   "note": "Pro moved the support boundary from s=11 to s=9. s=11: capacity leaves Delta_A in {0,1,2}; at Delta_A=0 there are 69 layouts, 49,680 abstract port configurations and 1,576 support-free residuals, and ALL 1,576 conflict with a mandatory class or boundary-loop vertex of the (full) repeated component -- 1,576 -> 0 with no kernel enumeration at all. Delta_A=1 and 2 die under an arbitrary-transport relaxation. s=10: 2,448 residuals -> 0 in the full branch; the one-hole branch needed the exact kernel -- 5,508,000 clean-side triples gave 5,300 boundary-feasible residuals, then 1,279,816 complete rooted trees and 43,268 fixed-start two-path covers gave ZERO four-port completions. The s=10 run includes every METRIC two-path cover with improper transitions, so it does not assume a P^q transfer. VERIFIED HERE: the famous s=10 completing configuration dies at the mandatory-incidence level -- its two full boundary loops 1:[23564] and 6:[12345] need all five class incidences each, and all TEN are already claimed by the clean chains. *** INDEPENDENTLY REPLAYED 2026-07-28, L -> V-orch. A separate thread reconstructed the definitions WITHOUT importing project modules and WITHOUT using frozen caches as inputs, and reproduced every number in this row. s=11: capacity-layout counts 69/9/3/0/0 for d_A=0..4; at d_A=0, 69 layouts, 49,680 configurations, 1,576 residuals and ZERO mandatory-support survivors; d_A=1 gave 460 disjoint pairs and 2,760 second-start trials with zero survivors; d_A=2 zero. s=10: full case 108 layouts and 2,448 residuals with zero survivors; one-hole case 5,508,000 triples, 5,300 boundary-feasible candidates, 1,279,816 rooted trees, 43,268 fixed-start two-path covers, zero completions, over the exact 265-chunk scan with all chunks completed. Every one of those figures matches what this row already recorded. Receipts: docs/REPORT_SOL_PROVENANCE.md, sha256 484492d6dff5944ec66f39892830c51f73a7d8c4bd76f5188a3a01018107cfbd.",
@@ -597,6 +628,7 @@
    "gap:beta-le-s-minus-1",
    "finding:releases-obtained-r1",
    "finding:redteam-r2",
+   "cert:riskd-l3-low-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -623,6 +655,7 @@
    "thm:confinement",
    "finding:l3-beta1-closed",
    "finding:releases-obtained-r1",
+   "cert:riskd-l3-low-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -654,6 +687,7 @@
    "finding:s4-nine-sector-refuted",
    "gap:beta-le-s-minus-1",
    "finding:releases-obtained-r1",
+   "cert:riskd-l3-low-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker_needs": "bulk"
@@ -715,6 +749,7 @@
   "deps": [
    "thm:s1-proper",
    "thm:confinement",
+   "cert:riskd-packed-twocolour-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -744,6 +779,7 @@
    "lemma:H2-prime",
    "thm:confinement",
    "cellclass:d4-twothree-hole",
+   "cert:riskd-packed-twocolour-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -769,6 +805,7 @@
    "lemma:H2-prime",
    "thm:confinement",
    "cellclass:d4-twothree-hole",
+   "cert:riskd-packed-twocolour-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -795,6 +832,7 @@
    "thm:confinement",
    "cellclass:d4-onehole-maxsplit",
    "table:M",
+   "cert:riskd-packed-twocolour-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker": [
@@ -1059,8 +1097,169 @@
    "gap:beta-le-s-minus-1",
    "wip:l3-s3-reduction",
    "finding:redteam-r2",
+   "cert:riskd-l3-low-prunes-20260728",
    "gap:continuation-abstraction"
   ],
   "checker_needs": "core"
+ },
+ {
+  "id": "cellclass:d4-l2j2-s8",
+  "kind": "cellclass",
+  "tier": "V-orch",
+  "count": 1,
+  "dead": true,
+  "dead_for": "canonical-only",
+  "by_delta": {
+   "4": 1
+  },
+  "statement": "(2,2) s=8 j=2 x=0 -- canonical-UNSAT on the S8 source-bound prune certificate",
+  "note": "Split from cellclass:d4-l2j2-column on 2026-07-28. The independent S7/S8 bundle certifies only the active S8 production prune, cache, early-stop, and O7 quotient sites named in COLUMN_INVENTORY_FRAGMENT.md. It is not evidence for S5/S6 and it does not discharge raw-to-packed continuation O5.",
+  "deps": [
+   "lemma:H2-prime",
+   "thm:confinement",
+   "table:M",
+   "cellclass:d4-twothree-hole",
+   "finding:residual-replay-r1",
+   "cert:prunes-l2j2-s7s8-20260728",
+   "gap:continuation-abstraction"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_replay_signature_map.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "cellclass:d4-l2j2-s7",
+  "kind": "cellclass",
+  "tier": "V-orch",
+  "count": 1,
+  "dead": true,
+  "dead_for": "canonical-only",
+  "by_delta": {
+   "4": 1
+  },
+  "statement": "(2,2) s=7 j=2 x=0 -- canonical-UNSAT on the S7 source-bound prune certificate",
+  "note": "Split from cellclass:d4-l2j2-column on 2026-07-28. The independent S7/S8 bundle certifies only the active S7 production prune, cache, early-stop, and O7 quotient sites named in COLUMN_INVENTORY_FRAGMENT.md. It is not evidence for S5/S6 and it does not discharge raw-to-packed continuation O5.",
+  "deps": [
+   "lemma:H2-prime",
+   "thm:confinement",
+   "table:M",
+   "cellclass:d4-twothree-hole",
+   "finding:residual-replay-r1",
+   "cert:prunes-l2j2-s7s8-20260728",
+   "gap:continuation-abstraction"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_replay_signature_map.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "cellclass:d4-l2j2-s6",
+  "kind": "cellclass",
+  "tier": "V-orch",
+  "count": 1,
+  "dead": true,
+  "dead_for": "canonical-only",
+  "by_delta": {
+   "4": 1
+  },
+  "statement": "(2,2) s=6 j=2 x=0 -- canonical-UNSAT via the source-regenerated empty-aware two-implementation repair replay with complete scan-to-exact handoff",
+  "note": "HISTORY -- REOPENED 2026-07-28. The sealed prune audit proved that the frozen candidate scan omitted 352 valid case rows, or 253,440 normalized (hi,ci) pairs, and that the exact stage could not restore candidates it never received. The defect row and all reopening archaeology remain registered; the defective frozen zero is not rehabilitated. CLOSED-ZERO 2026-07-28 through the source-regenerated repair: 8,445 declarative rows and 6,080,400 case/cut pairs were searched; the two implementations produced the identical 1,223-member semantic survivor set, strictly handed all 1,223 survivors to the exact stage, and both checked 5,715,360 exact K orientations with zero completions. Independence is code-level, not tree-level. NON-SCOPE: This repair closes only the outer-empty full/full defects in the S5 and S6 members of the (2,2), j=2, x=0 column. It does not replay or upgrade s=3, s=7, or s=8; it does not replace the registered s=3/s=4 recuts or the separate S7/S8 prune bundle; and it does not discharge gap:continuation-abstraction (raw-to-packed forward simulation O5). That gap remains a direct dependency of both per-s cell rows and of the load-bearing proof closure. No repaired receipt may be attached to another s-row by inheritance through the superseded column roll-up.",
+  "receipts": [
+   "audits/sol_s5s6_repair_20260728/REPORT.md",
+   "audits/sol_s5s6_repair_20260728/receipts/repair_bundle.expected.json"
+  ],
+  "deps": [
+   "lemma:H2-prime",
+   "thm:confinement",
+   "table:M",
+   "cellclass:d4-twothree-hole",
+   "gap:s6-fullfull-outer-empty-repair",
+   "gap:continuation-abstraction"
+  ]
+ },
+ {
+  "id": "cellclass:d4-l2j2-s5",
+  "kind": "cellclass",
+  "tier": "V-orch",
+  "count": 1,
+  "dead": true,
+  "dead_for": "canonical-only",
+  "by_delta": {
+   "4": 1
+  },
+  "statement": "(2,2) s=5 j=2 x=0 -- canonical-UNSAT via the source-regenerated empty-aware two-implementation repair replay",
+  "note": "HISTORY -- REOPENED 2026-07-28. The sealed prune audit proved that the frozen relaxation mapped 896 valid empty-outer-region case rows, or 645,120 normalized (hi,ci) configurations, to no carrier. The defect row and all reopening archaeology remain registered; the defective frozen zero is not rehabilitated. CLOSED-ZERO 2026-07-28 through the source-regenerated repair: 21,960 declarative rows and 15,811,200 case/cut pairs were searched; the two implementations produced the identical empty semantic survivor set, and the complete empty handoff reached the fresh exact stage with zero completions. Independence is code-level, not tree-level. NON-SCOPE: This repair closes only the outer-empty full/full defects in the S5 and S6 members of the (2,2), j=2, x=0 column. It does not replay or upgrade s=3, s=7, or s=8; it does not replace the registered s=3/s=4 recuts or the separate S7/S8 prune bundle; and it does not discharge gap:continuation-abstraction (raw-to-packed forward simulation O5). That gap remains a direct dependency of both per-s cell rows and of the load-bearing proof closure. No repaired receipt may be attached to another s-row by inheritance through the superseded column roll-up.",
+  "receipts": [
+   "audits/sol_s5s6_repair_20260728/REPORT.md",
+   "audits/sol_s5s6_repair_20260728/receipts/repair_bundle.expected.json"
+  ],
+  "deps": [
+   "lemma:H2-prime",
+   "thm:confinement",
+   "table:M",
+   "cellclass:d4-twothree-hole",
+   "gap:s5-fullfull-outer-empty-repair",
+   "gap:continuation-abstraction"
+  ]
+ },
+ {
+  "id": "cellclass:d4-l2j2-s4",
+  "kind": "cellclass",
+  "tier": "L",
+  "count": 1,
+  "dead": true,
+  "dead_for": "canonical-only",
+  "by_delta": {
+   "4": 1
+  },
+  "statement": "(2,2) s=4 j=2 x=0 -- canonical-UNSAT via the positional replacement recut",
+  "recut_binding_note": "The sole direct release-evidence dependency is finding:sol-recut-r1. The corrected positional release archive sha256 is 5c0d6fe3a133257eba268582980330c61ce09000795daa1af08e69a367bb419e; its replay receipt records 260 cases, 134,222,920 configurations, 9,292,356 port systems, 438,564 partial pairs, and zero complete quads. The frozen artifact and defect:s4-positional-loader are historical findings, never closure premises.",
+  "replacement_receipts": [
+   "ship/sol_recut_20260728/s4_positional_release/results/replay_receipt.json",
+   "ship/sol_recut_20260728/s4_positional_release/results/shard_manifest.json",
+   "ship/sol_recut_20260728/s4_positional_release/verify_release.py"
+  ],
+  "note": "Split from cellclass:d4-l2j2-column on 2026-07-28. This verdict consumes the registered positional S4 replacement recut, never the frozen artifact with the positional-loader defect. The replacement path is the mathematical zero; the defect row is historical evidence only.",
+  "deps": [
+   "lemma:H2-prime",
+   "thm:confinement",
+   "table:M",
+   "cellclass:d4-twothree-hole",
+   "finding:sol-recut-r1",
+   "gap:continuation-abstraction"
+  ]
+ },
+ {
+  "id": "cellclass:d4-l2j2-s3",
+  "kind": "cellclass",
+  "tier": "L",
+  "count": 1,
+  "dead": true,
+  "dead_for": "canonical-only",
+  "by_delta": {
+   "4": 1
+  },
+  "statement": "(2,2) s=3 j=2 x=0 -- canonical-UNSAT via the empty-aware replacement recut",
+  "recut_binding_note": "The sole direct release-evidence dependency is finding:sol-recut-r1. The focused empty-aware archive sha256 is 8daae4f31cb20e70336ea21d0e6ccb77302bc6696c1584cfeeedfa9007a0e792 and records 77,632 states with zero completions. The whole-cell complete recut archive sha256 is 5722bbe616a64a7dba207e9427b1098e69761fb6554a42141727a1fa396cb799; expected_output.json records whole_cell_empty=true and verify_release.py --deep replays the exact receipt chain. The frozen artifact and defect:s3-empty-region-drop are historical findings, never closure premises.",
+  "replacement_receipts": [
+   "ship/sol_recut_20260728/s3_empty_aware_release/release_manifest.json",
+   "ship/sol_recut_20260728/s3_empty_aware_release/forest/forest_receipt.json",
+   "ship/sol_recut_20260728/s3_j2_x0_complete_recut_release/BRANCH_INVENTORY.json",
+   "ship/sol_recut_20260728/s3_j2_x0_complete_recut_release/expected_output.json",
+   "ship/sol_recut_20260728/s3_j2_x0_complete_recut_release/verify_release.py"
+  ],
+  "note": "Split from cellclass:d4-l2j2-column on 2026-07-28. This verdict consumes the registered empty-aware S3 replacement recut, never the frozen artifact that dropped empty regions. The replacement path is the mathematical zero; the defect row is historical evidence only.",
+  "deps": [
+   "lemma:H2-prime",
+   "thm:confinement",
+   "table:M",
+   "cellclass:d4-twothree-hole",
+   "finding:sol-recut-r1",
+   "gap:continuation-abstraction"
+  ]
  }
 ]

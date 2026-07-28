@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Minimal reproducer for components.Path's maximal-block grouping defect.
+"""Regression for the repaired components.Path maximal-block grouping defect.
 
 The literal word below is a simple, first-occurrence-normal permutation-path
 fragment.  It consists of two maximal weight-2 blocks in one incidence
 component, joined by an exact weight-3 internal splice.
 
 The independent calculation in this file groups arcs into blocks by transition
-weight.  It then compares those values with ``src/components.py``.  No proof or
-release implementation is imported.
+weight.  It then requires ``src/components.py`` to agree while preserving the
+documented compatibility alias ``Path.blocks == Path.component_runs``.  No proof
+or release implementation is imported.
 """
 
 from __future__ import annotations
@@ -113,7 +114,10 @@ def main() -> None:
     true_x = sum(weight - 3 for weight in boundaries)
 
     parser = {
-        "B": len(route.blocks),
+        "B": len(route.weight2_blocks),
+        "component_runs": len(route.component_runs),
+        "blocks_aliases_component_runs": route.blocks is route.component_runs,
+        "t_H": route.t_H,
         "b_H": route.b_H,
         "r_H": route.r_H,
         "J_int": route.J_int,
@@ -145,23 +149,26 @@ def main() -> None:
         "x": 0,
     }
     expected_parser = {
-        "B": 1,
-        "b_H": {0: 1},
+        "B": 2,
+        "component_runs": 1,
+        "blocks_aliases_component_runs": True,
+        "t_H": {0: 2},
+        "b_H": {0: 2},
         "r_H": {0: 1},
-        "J_int": 0,
+        "J_int": 1,
         "eta_rev": 0,
-        "j": 0,
-        "x_via_e_minus_j": 1,
+        "j": 1,
+        "x_via_e_minus_j": 0,
     }
     assert truth == expected_truth
     assert parser == expected_parser
     assert true_j == route.beta + true_B - route.kappa
-    assert parser["x_via_e_minus_j"] != true_x
+    assert parser["x_via_e_minus_j"] == true_x
 
     print(
         json.dumps(
             {
-                "status": "BUG_REPRODUCED",
+                "status": "FIX_CONFIRMED",
                 "word": WORD,
                 "vertices": len(vertices),
                 "distinct_vertices": len(set(vertices)),

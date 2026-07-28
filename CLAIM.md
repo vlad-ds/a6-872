@@ -181,7 +181,9 @@ the finite premise inventory is part of the same pending round as §7.1.
 necessity, R2 lift completeness, completion soundness, the path-cover enumerator, port extraction,
 chronological skip obligations, symmetry quotienting, and every implementation prune are separate
 obligations the theorem does not discharge. `GAPS.md` states which are discharged and which are
-open. Pruning correctness is deliberately not absorbed into the completeness theorem.
+open. Pruning correctness is deliberately not absorbed into the completeness theorem; it now has
+its own program-point simulation theorem and a per-site certification programme whose verdicts
+are ledger rows, with the obligation row open until every site completes.
 
 ### 7.5 The `A3` anomaly branch of `F2`
 

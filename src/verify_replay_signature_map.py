@@ -31,6 +31,13 @@ sys.path.insert(0, str(ROOT))
 from verify_d4_priced import OWNERS                               # noqa: E402
 
 FAIL: list[str] = []
+REPLACED_BY_REPAIR = {
+    "cellclass:d4-l2j2-s5": "gap:s5-fullfull-outer-empty-repair",
+    "cellclass:d4-l2j2-s6": "gap:s6-fullfull-outer-empty-repair",
+}
+SUPERSEDED_BY_RECUT = {
+    "cellclass:d4-l2j2-s4": "finding:sol-recut-r1",
+}
 
 
 def check(cond, msg):
@@ -91,7 +98,8 @@ def main() -> int:
           f"{len(full)} full and {len(partial)} partial rows")
 
     print("\nrows a signature entitles to V-orch")
-    promotable = [rid for rid, _ in full]
+    superseded = set(REPLACED_BY_REPAIR) | set(SUPERSEDED_BY_RECUT)
+    promotable = [rid for rid, _ in full if rid not in superseded]
     for rid in promotable:
         row = cells[rid]
         n = (row.get("by_delta") or {}).get("4", 0)
@@ -99,6 +107,31 @@ def main() -> int:
               f"{rid} ({n} cells): every cell signed -> tier is "
               f"{row['tier']}" + ("" if row["tier"] in ("V-orch", "V-2impl")
                                   else "  <-- STILL UNDERSTATED"))
+
+    print("\nhistorical signatures superseded by proved universe defects and replaced "
+          "by source-regenerated repairs")
+    for rid, gap in sorted(REPLACED_BY_REPAIR.items()):
+        row = cells[rid]
+        repair = lem[gap]
+        check(row.get("dead") and row.get("dead_for") == "canonical-only"
+              and row.get("tier") == "V-orch" and gap in row.get("deps", []),
+              f"{rid}: closed at own tier V-orch through {gap}, with the old "
+              "signature retained only as history")
+        check(repair.get("status") == "resolved"
+              and repair.get("tier") == "V-orch"
+              and repair.get("checker")
+              and repair.get("receipts"),
+              f"{gap}: resolved V-orch repair carries receipts and a checker")
+        check("finding:residual-replay-r1" not in row.get("deps", []),
+              f"{rid}: the historical signature is not a closure dependency")
+
+    print("\nhistorical signatures replaced by registered recuts")
+    for rid, recut in sorted(SUPERSEDED_BY_RECUT.items()):
+        row = cells[rid]
+        check(row.get("dead") and recut in row.get("deps", [])
+              and "finding:residual-replay-r1" not in row.get("deps", []),
+              f"{rid}: the cell is closed through {recut}, never through the "
+              "defective frozen artifact or its old signature")
 
     print("\nrows a signature does NOT entitle to promotion")
     for rid, h, n in partial:

@@ -1,0 +1,8 @@
+{
+  "boolean_false_input_complete": false,
+  "boolean_false_verdict": "UNKNOWN",
+  "defect": "string complete='false' is coerced with bool(value) and authorizes UNSAT",
+  "status": "DEFECT_CONFIRMED",
+  "string_false_input_complete": true,
+  "string_false_verdict": "UNSAT"
+}

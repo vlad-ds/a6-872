@@ -1,0 +1,108 @@
+{
+  "containment": {
+    "fibre_kernel_contexts": 2287240,
+    "observation_sha256": "3c727b234ac72440030a6dfa658b5537cb726dba5b712b2293172651aa94639d",
+    "raw_member_kernel_contexts": 5722436,
+    "within_fibre_observation_splits": 0
+  },
+  "kernel_files": {
+    "counts": {
+      "S2_d0.bin": 4,
+      "S2_d1.bin": 6,
+      "S2_d2.bin": 6,
+      "S2_d3.bin": 4,
+      "T2_d0.bin": 135,
+      "T2_d1.bin": 224,
+      "T2_d2.bin": 242,
+      "T2_d3.bin": 212,
+      "T2_d4.bin": 155,
+      "T2_d5.bin": 96
+    },
+    "files": 10,
+    "records": 1084
+  },
+  "mechanical_dead_field_check": {
+    "builder_history_not_serialized": [
+      "selected incidence edges",
+      "path-cover successor links",
+      "construction traversal history"
+    ],
+    "consumer_record_fields": [
+      "start",
+      "exit",
+      "class_mask",
+      "loop_mask"
+    ],
+    "kernel_fields": [
+      "ordered_path_endpoints",
+      "class_mask",
+      "loop_mask"
+    ],
+    "lost_identifiers_checked_absent": {
+      "macro_id": false,
+      "path_cover": false,
+      "q_sequence": false,
+      "raw_chain": false,
+      "selected_edge": false,
+      "trailing_phase": false
+    },
+    "source_hashes_pinned": true
+  },
+  "production_sources": {
+    "archive_member:build_component_kernels.cpp": {
+      "citations": [
+        "lines 2",
+        "6",
+        "8"
+      ],
+      "sha256": "292a158012602e71e50578963efc050eb441242f3025a365294e80d49005c212"
+    },
+    "archive_member:compact_two_all.cpp": {
+      "citations": [
+        "lines 7-10",
+        "18-20",
+        "23-26",
+        "30-58"
+      ],
+      "sha256": "00dd578bd14f3d6181cf1f78299565b1dce197af405a8e2ff928aca3faae6256"
+    }
+  },
+  "result": "No in-scope lost-field read and no behaviour split. This does not establish global forward simulation.",
+  "schema": "continuation-phase-component-kernel-v1",
+  "scope": "finite containment for the shipped s1_j2 compact_two_all two-path S2/T2 component-kernel interface only",
+  "seed": {
+    "budgets": {
+      "2": 4,
+      "3": 27,
+      "4": 70,
+      "5": 178,
+      "6": 322,
+      "7": 660,
+      "8": 333,
+      "9": 516
+    },
+    "canonical_seed_sha256": "dccfd9dc3e9bc0b0e06176f7cfd0a38f02ea91fb62c2a7da862e0077974d027c",
+    "categories": 112,
+    "distinct_q_sequences": {
+      "2": 1603,
+      "3": 27,
+      "4": 468,
+      "8": 12
+    },
+    "fibre_sizes": {
+      "10": 12,
+      "2": 1603,
+      "3": 27,
+      "4": 468
+    },
+    "fibres": 2110,
+    "modes": {
+      "b": 700,
+      "i": 700,
+      "t": 700,
+      "u": 10
+    },
+    "raw_members": 5279
+  },
+  "status": "PASS"
+}

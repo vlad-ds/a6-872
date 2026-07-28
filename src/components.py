@@ -1,10 +1,11 @@
 """Per-component instrumentation of a covering path — the report GPT-Pro asked for.
 
 Pro's 2026-07-25 answer (docs/FOLLOWUP3_FOR_GPT.md) needs, per chronological
-component block:
+component run:
 
     Delta_H  component deficiency          beta_H   component cycle rank
-    b_H      number of chronological blocks T_H     transfer permutation
+    t_H      maximal weight-2 block count   r_H      component-run count
+    T_H      transfer permutation
     input / output break state             phase-cell ids in and out
     number of improper skips               fresh-reset flag per crossing jump
     eta_conn, eta_int, eta_rev  separately
@@ -21,9 +22,15 @@ DEFINITIONS USED HERE, all from the campaign's own conventions:
   D              bipartite incidence graph, left = rotation classes,
                  right = entered marked loops, one edge per used incidence
   beta_H         |E_H| - |V_H| + 1
+  block          maximal run of arcs joined by weight-2 edges
+  component run  maximal consecutive run of blocks of one D-component
   per-edge defect  w - (dp + dc + dv), with c under the dropLast convention.
                  These sum to e exactly (MATH.md 8.9), so attributing them to
                  crossing vs internal edges is a genuine decomposition of e.
+
+``Path.blocks`` is retained as a compatibility alias for ``component_runs``.
+It is not the paper's maximal-weight-2 block list; use ``weight2_blocks`` and
+``t_H`` for that accounting.
 
 The transfer convention is not guessed: `calibrate()` tests candidate relations
 against Houston's 872, whose four components are all full with e = 0 and are
@@ -255,62 +262,114 @@ class Path:
             nv = len(d["loops"]) + len(d["classes"])
             d["beta"] = d["edges"] - nv + 1
 
-    # ---- chronological blocks -------------------------------------------- #
+    # ---- maximal weight-2 blocks and chronological component runs -------- #
     def _blocks(self):
         comp_of_arc = [self.cid[self.comp[("L", genloop(a[0]))]] for a in self.arcs]
         self.comp_of_arc = comp_of_arc
-        blocks = []
+
+        # Locate the metric edge between each consecutive pair of arcs.
+        # Arc j starts immediately after exactly one non-weight-1 edge.
+        boundary_by_right_arc = {}
+        for i, (w, _dp, _dc, _dv) in enumerate(self.dpcv):
+            left = self.arc_of_vertex[i]
+            right = self.arc_of_vertex[i + 1]
+            if left == right:
+                continue
+            if right != left + 1:
+                raise AssertionError(("nonconsecutive arc boundary", i, left, right))
+            boundary_by_right_arc[right] = (i, w)
+        if len(boundary_by_right_arc) != len(self.arcs) - 1:
+            raise AssertionError("failed to recover every inter-arc boundary")
+
+        # These are the paper's blocks: maximal runs of arcs joined by weight 2.
+        weight2_blocks = []
         for j, c in enumerate(comp_of_arc):
-            if blocks and blocks[-1]["comp"] == c:
-                blocks[-1]["arcs"].append(j)
+            if j and boundary_by_right_arc[j][1] == 2:
+                if weight2_blocks[-1]["comp"] != c:
+                    raise AssertionError(
+                        ("weight-2 block crosses D(P) components",
+                         weight2_blocks[-1]["comp"], c)
+                    )
+                weight2_blocks[-1]["arcs"].append(j)
             else:
-                blocks.append(dict(comp=c, arcs=[j]))
-        for b in blocks:
+                weight2_blocks.append(dict(comp=c, arcs=[j]))
+        for b in weight2_blocks:
             first, last = self.arcs[b["arcs"][0]], self.arcs[b["arcs"][-1]]
             b["entry"] = first[0]
             b["exit"] = last[-1]
-        self.blocks = blocks
-        # t_H = blocks of component H;  r_H = *chronological runs* of H, i.e. maximal
-        # consecutive stretches of blocks with the same component id.  These differ, and
-        # conflating them was a real bug here: `eta_rev` counted `t_H - 1`, which charges
-        # an internal splice as if it were a revisit and then charges its defect again in
-        # `eta_conn`.  It never fired on our corpus because every witness we hold has
-        # eta_rev = 0 -- the same "invisible because the corpus lacks the feature" shape as
-        # the seen_p and load_cases bugs.  Found by an outside thread on n=5 delta=3 data.
-        self.b_H, self.r_H = {}, {}
-        for b in blocks:
-            self.b_H[b["comp"]] = self.b_H.get(b["comp"], 0) + 1
-        for i, b in enumerate(blocks):
-            if i == 0 or blocks[i - 1]["comp"] != b["comp"]:
-                self.r_H[b["comp"]] = self.r_H.get(b["comp"], 0) + 1
+        self.weight2_blocks = weight2_blocks
 
-        # crossing vs internal inter-arc edges, and where the defect sits
+        # Historical ``Path.blocks`` grouped consecutive arcs by component
+        # colour. Name that object accurately, while retaining the alias for
+        # callers that rely on its entry/exit and indexing semantics.
+        component_runs = []
+        for b in weight2_blocks:
+            if component_runs and component_runs[-1]["comp"] == b["comp"]:
+                component_runs[-1]["arcs"].extend(b["arcs"])
+            else:
+                component_runs.append(
+                    dict(comp=b["comp"], arcs=list(b["arcs"]))
+                )
+        for run in component_runs:
+            first, last = self.arcs[run["arcs"][0]], self.arcs[run["arcs"][-1]]
+            run["entry"] = first[0]
+            run["exit"] = last[-1]
+        self.component_runs = component_runs
+        self.blocks = self.component_runs
+
+        # t_H counts maximal weight-2 blocks; r_H counts chronological
+        # component runs. ``b_H`` remains a compatibility spelling of t_H.
+        self.t_H, self.r_H = {}, {}
+        for b in weight2_blocks:
+            self.t_H[b["comp"]] = self.t_H.get(b["comp"], 0) + 1
+        for run in component_runs:
+            self.r_H[run["comp"]] = self.r_H.get(run["comp"], 0) + 1
+        self.b_H = self.t_H
+
+        # Exact P6 weights live on boundaries of maximal weight-2 blocks.
         self.eta_conn = self.eta_int = 0
         self.crossings, self.internals = [], []
-        self.skips = 0
-        for i, (w, dp, dc, dv) in enumerate(self.dpcv):
-            if w == 1:
-                continue
-            ca = self.comp_of_arc[self.arc_of_vertex[i]]
-            cb = self.comp_of_arc[self.arc_of_vertex[i + 1]]
-            rec = dict(i=i, w=w, defect=self.defect[i], frm=ca, to=cb,
+        for b1, b2 in zip(weight2_blocks, weight2_blocks[1:]):
+            right_arc = b2["arcs"][0]
+            i, w = boundary_by_right_arc[right_arc]
+            if w < 3:
+                raise AssertionError(("nonmaximal weight-2 block boundary", i, w))
+            ca, cb = b1["comp"], b2["comp"]
+            charge = w - 3 if ca != cb else w - 2
+            rec = dict(i=i, w=w, defect=self.defect[i], charge=charge, frm=ca, to=cb,
                        a=self.verts[i], b=self.verts[i + 1])
             if ca != cb:
                 self.crossings.append(rec)
-                self.eta_conn += self.defect[i]
+                self.eta_conn += charge
             else:
                 self.internals.append(rec)
-                self.eta_int += self.defect[i]
+                self.eta_int += charge
+
+            if self.simple and self.defect[i] != charge:
+                raise AssertionError(
+                    ("P6 boundary charge disagrees with edge defect",
+                     i, w, ca, cb, self.defect[i], charge)
+                )
+
+        self.skips = 0
+        for i, (w, _dp, _dc, _dv) in enumerate(self.dpcv):
             # improper skip: stays in the same rotation class, jumping shift(y)
-            if self.verts[i + 1] == shift(shift(self.verts[i])):
+            if w != 1 and self.verts[i + 1] == shift(shift(self.verts[i])):
                 self.skips += 1
-        # eta_rev counts REVISITS (extra runs); J_int counts internal splices (extra blocks
-        # inside one run).  j - beta = J_int + eta_rev is Pro's identity and is asserted
-        # below, so a future regression in this accounting is self-detecting rather than
-        # silently wrong on the first revisit-carrying object we analyse.
+
+        # eta_rev counts revisits (extra runs); J_int counts internal splices
+        # (extra maximal blocks inside one component run).
+        self.X = sum(
+            b1["comp"] != b2["comp"]
+            for b1, b2 in zip(weight2_blocks, weight2_blocks[1:])
+        )
         self.eta_rev = sum(v - 1 for v in self.r_H.values())
-        self.J_int = sum(self.b_H[c] - self.r_H[c] for c in self.b_H)
+        self.J_int = sum(self.t_H[c] - self.r_H[c] for c in self.t_H)
         self.j = self.beta + self.eta_rev + self.J_int
+        if self.eta_rev != self.X - self.kappa + 1:
+            raise AssertionError("eta_rev != X - kappa + 1")
+        if self.simple and self.eta_conn + self.eta_int + self.eta_rev != self.eta:
+            raise AssertionError("P6 eta decomposition has a residual")
 
     # ---- phase cells ----------------------------------------------------- #
     def phase_cell(self, z):
@@ -331,9 +390,9 @@ class Path:
     #     between blocks   exit_{i+1} = Q(exit_i)        i.e. T = I when full
     # Pro's general relation is z_{i+1} = Q(T_i z_i), so T_i z_i = Qinv(z_{i+1}).
     def transfers(self):
-        """Per transition: the d with T = P^d, or None if no power of P fits."""
+        """Per component-run transition: d with T=P^d, or None if no power fits."""
         out = []
-        B = self.blocks
+        B = self.component_runs
         for i, (b1, b2) in enumerate(zip(B, B[1:])):
             target = Qinv(b2["exit"])
             d, x, found = 0, b1["exit"], None
@@ -349,8 +408,12 @@ class Path:
         return out
 
     def one_face(self):
-        """entry = tau2(exit) per block -- the 'single canonical circuit' test."""
-        return [b["comp"] for b in self.blocks if tau2(b["exit"]) != b["entry"]]
+        """entry = tau2(exit) per component run -- the one-face test."""
+        return [
+            run["comp"]
+            for run in self.component_runs
+            if tau2(run["exit"]) != run["entry"]
+        ]
 
     # ---- report ---------------------------------------------------------- #
     def report(self, name: str) -> None:
@@ -369,7 +432,8 @@ class Path:
               f"eta_rev={self.eta_rev}  -> total {self.eta_conn+self.eta_int+self.eta_rev}"
               f"   (eta = {self.eta})")
         print(f"  improper skips (shift^2): {self.skips};  "
-              f"blocks={len(self.blocks)} over {self.kappa} components")
+              f"weight-2 blocks={len(self.weight2_blocks)}, "
+              f"component runs={len(self.component_runs)} over {self.kappa} components")
         nz = [r for r in self.crossings if r["defect"]] + \
              [r for r in self.internals if r["defect"]]
         if nz:
@@ -381,8 +445,8 @@ class Path:
         # transfers, in the calibrated convention
         tr = self.transfers()
         bad = self.one_face()
-        print(f"  one-face test (entry = tau2(exit)): "
-              f"{len(self.blocks) - len(bad)}/{len(self.blocks)} blocks pass"
+        print(f"  component-run one-face test (entry = tau2(exit)): "
+              f"{len(self.component_runs) - len(bad)}/{len(self.component_runs)} runs pass"
               + (f"  failures in components {sorted(set(bad))}" if bad else ""))
         dcount: dict = {}
         for t in tr:
@@ -396,10 +460,11 @@ class Path:
               f"   ({len(mismatch)} disagree, {len(nofit)} fit no power of P)")
         print(f"    FRESH RESETS (no power of P fits) = {len(nofit)}")
 
-        # phase cells, in chronological order of blocks
+        # Phase cells in chronological component-run order. This is the legacy
+        # diagnostic, not a count of the paper's maximal weight-2 blocks.
         seen_cells = set()
-        for b in self.blocks:
-            seen_cells.add(self.phase_cell(b["exit"]))
+        for run in self.component_runs:
+            seen_cells.add(self.phase_cell(run["exit"]))
         print(f"  distinct phase cells encountered: {len(seen_cells)}   "
               f"(Pro's bound: <= 1 + eta = {1 + self.eta})   "
               f"{'OK' if len(seen_cells) <= 1 + self.eta else '*** VIOLATED ***'}")
@@ -417,9 +482,9 @@ class Path:
               f"kappa = {self.kappa}  {_verdict}")
         prof = {}
         for i, d in self.cinfo.items():
-            key = (d["Delta"], d["beta"], self.b_H.get(i, 0), len(d["loops"]))
+            key = (d["Delta"], d["beta"], self.t_H.get(i, 0), len(d["loops"]))
             prof[key] = prof.get(key, 0) + 1
-        print("  component profile (Delta_H, beta_H, b_H, #loops) -> count:")
+        print("  component profile (Delta_H, beta_H, t_H, #loops) -> count:")
         for k in sorted(prof):
             print(f"     {k} -> {prof[k]}")
         print()
@@ -436,7 +501,8 @@ def calibrate(pth: Path, name: str) -> None:
     convention Pro's `z_{i+1} = Q(T_i z_i)` uses (with T_i = I when full).
     """
     print(f"--- transfer calibration on {name} "
-          f"(e={pth.e}, beta={pth.beta}, eta={pth.eta}, blocks={len(pth.blocks)})")
+          f"(e={pth.e}, beta={pth.beta}, eta={pth.eta}, "
+          f"component runs={len(pth.component_runs)})")
     cands = {
         "unshift(exit) -> Q":            lambda x: Q(unshift(x)),
         "exit -> Q":                     lambda x: Q(x),
@@ -452,10 +518,10 @@ def calibrate(pth: Path, name: str) -> None:
     for cname, f in cands.items():
         for rname, g in reads.items():
             hits = 0
-            for b1, b2 in zip(pth.blocks, pth.blocks[1:]):
+            for b1, b2 in zip(pth.component_runs, pth.component_runs[1:]):
                 if f(b1["exit"]) == g(b2["entry"]):
                     hits += 1
-            n_pairs = len(pth.blocks) - 1
+            n_pairs = len(pth.component_runs) - 1
             if hits:
                 print(f"    {cname:<28} == {rname:<16} : {hits}/{n_pairs}"
                       + ("   <-- HOLDS THROUGHOUT" if hits == n_pairs else ""))

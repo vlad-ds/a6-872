@@ -23,8 +23,8 @@
   "id": "defect:components-block-parser",
   "kind": "lemma",
   "tier": "receipts",
-  "statement": "CONFIRMED DEFECT: components.Path merges same-component blocks across weight-3 junctions",
-  "note": "Found by the adversarial audit. src/components.py's block parser merges two blocks of the SAME component across a weight-3 junction instead of keeping them separate, corrupting B, J_int, j and x on any object where a component is split. A minimal reproduction is at audits/redteam_1/reproduce_components_internal_splice.py. *** WHY NO CELL MOVES: the dependent cell releases do not use this parser -- they carry their own block logic -- and all of them replay successfully. But this parser IS what we use for ad-hoc structural reads of witnesses, and B/j/x are exactly the coordinates the campaign reasons in. Treat any number this parser produced for a SPLIT-component object as suspect until re-derived. The audit explicitly declined to sign 'the claimed parser fix'. *** Note the counterexample to thm:872-saturated was read with this parser, but its profile (0,5,23) Delta=2 has beta=0 and the refutation turns on Delta and kappa, which the audit cross-checked independently.",
+  "statement": "REPAIRED DEFECT: components.Path now separates maximal weight-2 blocks from chronological component runs",
+  "note": "Found by the adversarial audit: the historical parser merged two blocks of the same component across a weight-3 junction, corrupting B, J_int, j, and x on split-component objects. *** REPAIRED 2026-07-28. Path.weight2_blocks is now the paper's maximal-weight-2 block list; Path.component_runs is the chronological same-component grouping; Path.blocks is retained only as a documented compatibility alias for component_runs; and t_H (with b_H as a compatibility spelling), r_H, J_int, eta_rev, j, and x are reconstructed from the correct objects. The independent literal-word regression at audits/redteam_1/reproduce_components_internal_splice.py now requires B=2, component_runs=1, t_H=2, r_H=1, J_int=1, eta_rev=0, j=1, and x=0, and fails if the old merge returns. *** WHY NO CELL MOVES: dependent release engines carry their own block logic. The tier remains receipts rather than being promoted by this same-tree regression.",
   "deps": [],
   "checker": [
    "@PY",
@@ -65,6 +65,51 @@
    "thm:defect-coordinates"
   ],
   "receipts": "audits/redteam_2/s3_kernel_join_scope_defect.md"
+ },
+ {
+  "id": "finding:continuation-case-layout-containment",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Scoped Risk D PASS for the s1_j2 HHKK/HKHK/HKKH case/layout interface: all 2,110 danger fibres occur in 866,997 case-slot/fibre contexts with zero consumer-visible split.",
+  "note": "Phase 2 finite containment audit, 2026-07-28. The checker regenerates the shared hash-pinned danger set, parses all 749,745 production two-colour cases, all 209 categories, the fixed five-slot chronological layout, and compact_records.bin. Every one of the 2,110 danger fibres and all 5,279 raw members is represented; every packed danger row has exactly its raw-fibre multiplicity, with zero missing or mismatched rows. The 866,997 case-slot/fibre observations include both endpoints, all masks, the chronological role and its anchor, and have zero within-fibre splits. Of the production cases, 101,358 retain an explicit empty slot, distributed across positions 0..4 as 20,670, 20,724, 20,730, 20,724, and 20,670 occurrences. The checker source-binds build_cases.py and compact_two_all.cpp and verifies that the consumer selects before, between, and after seam predicates from the retained five-slot layout and packed record fields. This is scoped to the named S1 two-colour HHKK/HKHK/HKKH interface; it does not prove other chronological words, arities, component multiplicities, deficiency sectors, releases, or global case completeness. The frozen S4 positional-loss defect is real but intersects zero of the 2,110 seed fibres and remains an explicit historical scope. Per-family receipt: audits/continuation_phase_fibres_20260728/case_layout_receipt.json, hash-bound by SHA256SUMS.",
+  "deps": [],
+  "checker": [
+   "@PY",
+   "-B",
+   "audits/continuation_phase_fibres_20260728/check_case_layout.py"
+  ],
+  "checker_needs": "core",
+  "receipts": "audits/continuation_phase_fibres_20260728/SHA256SUMS"
+ },
+ {
+  "id": "finding:continuation-component-kernel-containment",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Scoped Risk D PASS for the s1_j2 component-kernel interface: all 2,110 differing-phase packed fibres have identical consumer-visible transition and acceptance observations against all 1,084 shipped two-path component kernels.",
+  "note": "Phase 2 finite containment audit, 2026-07-28. The checker deterministically regenerates the 2,110 danger fibres (5,279 raw members in 112 categories) through shared hash-pinned audit machinery and checks all 2,287,240 fibre/kernel contexts and all 5,722,436 raw-member/kernel contexts against the 1,084 S2/T2 component-kernel records, with zero within-fibre observation splits. It source-binds compact_two_all.cpp and build_component_kernels.cpp and mechanically checks that the production consumer reads only ordered path endpoints and class/loop masks, not selected-edge or path-cover construction history. This is scoped to the named S1 two-component consumer and kernel files; it does not establish other releases, kernel annotations, chronological words, arities, deficiency sectors, symmetry actions, or global forward simulation. Per-family receipt: audits/continuation_phase_fibres_20260728/component_kernel_receipt.json, hash-bound by SHA256SUMS.",
+  "deps": [],
+  "checker": [
+   "@PY",
+   "-B",
+   "audits/continuation_phase_fibres_20260728/check_component_kernel.py"
+  ],
+  "checker_needs": "core",
+  "receipts": "audits/continuation_phase_fibres_20260728/SHA256SUMS"
+ },
+ {
+  "id": "finding:continuation-residual-forest-containment",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Scoped Risk D PASS for the current S3-recut residual-forest interface: all 72 danger fibres in its exact domain are separated by omission enrichment, yielding 144 expected category-keyed signatures (48 unique 59-byte rows across categories); the other 2,038 seed fibres are classified out of domain.",
+  "note": "Phase 2 finite containment audit, 2026-07-28. The checker regenerates the shared hash-pinned 2,110-fibre danger set and classifies its intersection with the current S3-recut residual-record domain. Exactly 72 base fibres (144 raw members in 33 seed categories) are in domain; each fibre's two members map to different omission-enriched records. All 144 expected category-keyed signatures are present, representing 48 globally unique 59-byte rows because identical bytes may occur under different category keys; there are zero missing rows, mismatches, or remaining within-fibre enriched collisions. The selected production (dh,dk,pattern)=(1,0,HKKH) projection has 9,880 cases and 2,215 case-slot/fibre occurrences. The checker source-binds build_s3_catalogues.py, reverse_10_hkkh_emit.cpp, and exact_forest_generic.cpp: raw-chain omission incidence is retained in the serialized signature and the forest consumer reads only the resulting 65-byte input state and immutable tables. The 82,710,228-byte upstream table is not vendored; the 144-row membership projection is hash- and source-bound, not an independent global-table verification. This does not cover the 2,038 out-of-domain seed fibres, the 3,280 retained historical old-only rows, other S3 branches, or global forward simulation. Per-family receipt: audits/continuation_phase_fibres_20260728/residual_forest_receipt.json, hash-bound by SHA256SUMS.",
+  "deps": [],
+  "checker": [
+   "@PY",
+   "-B",
+   "audits/continuation_phase_fibres_20260728/check_residual_forest.py"
+  ],
+  "checker_needs": "core",
+  "receipts": "audits/continuation_phase_fibres_20260728/SHA256SUMS"
  },
  {
   "id": "finding:full-tree-transfer",
@@ -380,9 +425,36 @@
   "id": "gap:continuation-abstraction",
   "kind": "lemma",
   "tier": "L",
-  "statement": "OPEN soundness obligation: continuation abstraction must be a forward simulation -- an abstract record may over-generate, but must not omit any continuation of any raw member. Evidence: 14,464 collided packed fibres, including 2,110 with different trailing phase histories; deficiency, budget, chain count, ports, and phases are uncheckable without fibres; the replacement audit verdict is PARTIAL_SCOPE_EXTENSION_ONLY__GLOBAL_FORWARD_SIMULATION_UNPROVED with 14 explicitly unexamined scopes.",
-  "note": "Added 2026-07-28 to make Risk D visible to weakest-link propagation. Primary evidence: superperm_n6/audits/continuation_congruence/REPORT.md and its provenance receipt; superperm_n6/audits/sol_gaps_task_b_20260728/REPORT.md and task_b_dependency_manifest.json; superperm_n6/docs/REPORT_SOL_RECUT.md and ship/sol_recut_20260728/audits/CONTINUATION_SCOPE_EXTENSION.md. The direct consumer set is the clean-chain, component/metric-kernel, residual-incidence-forest, and case/layout families. Conservatively wired rows: cellclass:d4-l1s1j3-metric, d4-l1s3j3-delta2, d4-l2j1-column, d4-l2j2-column, d4-l2s1j2-metric, d4-l2s2j2-column-end, d4-l3s1-metric, d4-l3s2, d4-l3s3, d4-l3s4, d4-s1j2-twocolour, d4-s2j2-twocolour, d4-s3j2-twocolour, and d4-s4j2-twocolour. cellclass:d4-l1s2j3-f1pp is also wired fail-closed because its beta-zero overlay-to-packet-key branch consumes a packed interface and the alternative beta-one evidence does not discharge that branch. Roll-up rows are not duplicated when propagation through these owners already reaches the rung. The l3 residual s5..s9 engines retain raw clean chains in JSONL and generate exact kernels in memory, so they remain under gap:kernel-generator-conformance rather than this serialized-catalogue gap; Phase 2 may narrow or expand this boundary with receipts.",
-  "deps": []
+  "statement": "OPEN outside the three named Phase-2 representatives: continuation abstraction must be a forward simulation -- an abstract record may over-generate, but must not omit any continuation of any raw member. The component-kernel and case/layout representatives pass all 2,110 differing-phase S1 fibres; the current S3 residual-forest representative separates every member pair in all 72 in-domain fibres, with the other 2,038 classified out of domain. These are finite scoped containments only. The 14 global and historical scopes named in the note remain unproved.",
+  "current_owner_bindings": [
+   "cellclass:d4-l1s1j3-metric",
+   "cellclass:d4-l1s2j3-f1pp",
+   "cellclass:d4-l1s3j3-delta2",
+   "cellclass:d4-l2j1-column",
+   "cellclass:d4-l2j2-s3",
+   "cellclass:d4-l2j2-s4",
+   "cellclass:d4-l2j2-s5",
+   "cellclass:d4-l2j2-s6",
+   "cellclass:d4-l2j2-s7",
+   "cellclass:d4-l2j2-s8",
+   "cellclass:d4-l2s1j2-metric",
+   "cellclass:d4-l2s2j2-column-end",
+   "cellclass:d4-l3s1-metric",
+   "cellclass:d4-l3s2",
+   "cellclass:d4-l3s3",
+   "cellclass:d4-l3s4",
+   "cellclass:d4-s1j2-twocolour",
+   "cellclass:d4-s2j2-twocolour",
+   "cellclass:d4-s3j2-twocolour",
+   "cellclass:d4-s4j2-twocolour"
+  ],
+  "current_owner_note": "The split produces 20 positive-count direct cell rows covering the same 22 cells and representing the same 15 logical Risk-D owner families. Every row listed above retains this O5 dependency; no positive O6 certificate removes or weakens it.",
+  "note": "Added 2026-07-28 to make Risk D visible to weakest-link propagation. Primary evidence: superperm_n6/audits/continuation_congruence/REPORT.md and its provenance receipt; superperm_n6/audits/sol_gaps_task_b_20260728/REPORT.md and task_b_dependency_manifest.json; superperm_n6/docs/REPORT_SOL_RECUT.md and ship/sol_recut_20260728/audits/CONTINUATION_SCOPE_EXTENSION.md. The direct consumer set is the clean-chain, component/metric-kernel, residual-incidence-forest, and case/layout families. Conservatively wired rows: cellclass:d4-l1s1j3-metric, d4-l1s3j3-delta2, d4-l2j1-column, d4-l2j2-column, d4-l2s1j2-metric, d4-l2s2j2-column-end, d4-l3s1-metric, d4-l3s2, d4-l3s3, d4-l3s4, d4-s1j2-twocolour, d4-s2j2-twocolour, d4-s3j2-twocolour, and d4-s4j2-twocolour. cellclass:d4-l1s2j3-f1pp is also wired fail-closed because its beta-zero overlay-to-packet-key branch consumes a packed interface and the alternative beta-one evidence does not discharge that branch. Roll-up rows are not duplicated when propagation through these owners already reaches the rung. The l3 residual s5..s9 engines retain raw clean chains in JSONL and generate exact kernels in memory, so they remain under gap:kernel-generator-conformance rather than this serialized-catalogue gap; Phase 2 may narrow or expand this boundary with receipts. *** PHASE 2 FINITE-CONTAINMENT UPDATE 2026-07-28. Three representative production interfaces now have V-orch receipts: finding:continuation-component-kernel-containment, finding:continuation-residual-forest-containment, and finding:continuation-case-layout-containment. No lost-field read occurs in those exact tested domains. The frozen S4 positional-loss defect is real but intersects zero of the 2,110 seed fibres, so it remains an explicit historical scope rather than an in-seed STOP. No existing cell-to-gap edge is removed: three representative consumers do not discharge any complete cellclass. The residual open surface is exactly the following 14 unexamined scopes from ship/sol_recut_20260728/audits/continuation_scope_extension_receipt.json: *** (1) a single alpha, successor relation, terminal predicate, and abstract continuation contract spanning all 21 frozen releases *** (2) raw-to-packed fibres and exact congruence for the frozen catalogues *** (3) frozen S4 one-colour/full parsing and enumeration, which remain invalid rather than repaired *** (4) the omitted historical S3 shard provenance and case attribution for the 3,280 retained old-only rows *** (5) semantic equivalence of every heterogeneous producer version outside the source-bound reruns named by the replacement manifests *** (6) chronological words, clean-slot arities, component multiplicities, and deficiency sectors outside the three S3 two-colour words and the corrected four-slot S4 branch checked here *** (7) nonempty HHKK/HKHK state-universe equality; only the reverse transfer and the empty-layout state sets are checked *** (8) a raw-case bijection explaining the equal HHKK/HKHK/HKKH empty state sets; bytewise equality is a downstream set fact *** (9) reversal equivariance for annotations not represented by permutation overlap and incidence flags, including unrelated kernel, phase, block-role, and producer metadata *** (10) Q-orbit, C5, and other symmetry actions not equal to the reversal and symbol relabeling audits already named *** (11) case/layout and shard completeness for retained S3 branch computations B1, portions of B2 and B4, and portions of B6 *** (12) producer completeness for releases and source families outside the three replacement directories *** (13) a global proof that every numeric abstraction in every release uses safe forward-simulation polarity *** (14) a global proof that every terminal acceptance predicate and every one-step successor predicate reads only its serialized signature.",
+  "deps": [
+   "finding:continuation-component-kernel-containment",
+   "finding:continuation-residual-forest-containment",
+   "finding:continuation-case-layout-containment"
+  ]
  },
  {
   "id": "gap:kernel-generator-conformance",
@@ -402,10 +474,22 @@
   "receipts": "audits/kernel_generator_conformance_20260728/SHA256SUMS"
  },
  {
+  "id": "gap:production-prune-certificates",
+  "kind": "lemma",
+  "tier": "L",
+  "statement": "OPEN O6 implementation obligation after inventory: Sol-C registered 190 certified sites, 7 insufficient sites, 6 failed sites, and 5 indexes; failed, insufficient, and partial owner surfaces remain fail-closed through their precise defect/gap edges.",
+  "current_inventory_note": "The source-bound site inventory is now complete as an audit record, but it is not a proof that every site passed. The temporary rung edge remains conservative until readback proves every failed, insufficient, and partial O6 surface reaches the rung through a precise owner edge. Positive bundle rows establish only their named local program-point prune obligations.",
+  "note": "This row owns implementation conformance, not the conditional theorem. Every site needs a filled certificate recording: exact source file, function, line range, cell and branch scope, and production order; the reachable incoming-frontier invariant after all earlier prunes; the full incoming state and every field read by later transitions, joins, prunes, and acceptance; the exact code keep/drop predicate, tie-breaking, grouping, and iteration order; category SUB, INV, BND, or a direct carrier-preservation proof; for SUB, a same-site dominator retained after the whole pass whose full downstream abstract language includes the dropped record's language; for INV, proof that every live carrier satisfies the invariant or that every earlier replacement preserves it; for BND, a correctly directed universal bound over every completion, with no refund, exact cap scope, and matching strict/non-strict comparison; interactions with earlier and later prunes; an independently specified unpruned raw universe, expected size, full-record comparison, and all dropped records checked when finite evidence is used; implementation-conformance checks for overflow, sentinels, unknown values, and cache keys; and a displayed carrier-preservation conclusion with evidence tier and artifact hash. Concrete SUB example: general_kernel_generator.py defines the full frozen _State at lines 105-112, set frontiers at 219-222, and next_levels.add(ns) at 251-281; equality dedup may drop a live duplicate because an equal final-kept carrier remains. Its separate final_seen edge-mask dedup at lines 204-248 needs its own downstream-read certificate. The proper-only omission is caught only by an independent raw transition alphabet, and the recorded deficiency prune only by a universal bound over every rejected raw fibre. SUB, INV, and BND prove the prune-preservation obligation at one site; they do not replace initialization, expansion closure, terminal acceptance, or a site inventory.",
+  "deps": [
+   "thm:prune-program-point-simulation",
+   "finding:production-prune-inventory-20260728"
+  ]
+ },
+ {
   "id": "gap:port-theorem-sketch",
   "kind": "lemma",
   "tier": "sketch",
-  "statement": "CONTESTED STATUS: is Q^4 = 1 in the surviving dependency closure? Our graph says no; a source audit says it is load-bearing in the packet and phase-cactus reductions. 2026-07-28 NAME SPLIT: the finite L4 premise is closed by lemma:pro-reset-l4-premise; the general multi-loop Q-chain (G1) remains open at tier sketch and remains outside the rung closure.",
+  "statement": "CONTESTED HISTORY RETAINED; NAME SPLIT RESOLVED 2026-07-28: the unrestricted global Q-chain through split or multi-block full components (G1) remains open at tier sketch. The finite boundary-local pair theorem is lemma:full-port-pair-Q, the proper ribbon theorem is lemma:proper-ribbon-incidence-cycle, and the valid canonical one-block run theorem is lemma:oneblock-full-q-run-wall. F1/pro-reset, BP, F2's one-block branch, and the repaired exact-boundary/F1++ consumers do not consume G1.",
   "note": "Recorded as an addressable row on 2026-07-28. It had been cited as a standing caveat in CLAIM.md and GAPS.md and referenced by the round-2 audit's risk C, but no ledger row owned it. *** THE GAP (G1): L2's Q-chain is verified only for single-loop STAR components. Once s >= 1, split classes merge loops into multi-loop full components, and the recurrence is unproved there -- which is precisely the regime s >= 1 creates. Closing (G1) would give a genuine second proof of a(6) >= 869; until then that rung rests on the computational route. *** IT REMAINS LOAD-BEARING in the packet and phase-cactus STRUCTURAL reductions. finding:portfolio-convolution-pass establishes only that the finite enumerations did not ADDITIONALLY divide out relative phases; it does not upgrade this theorem. The recommended treatment is to remove it from the trusted core rather than prove it: retain raw phase and port state, and use Q^4 = 1 only as an optional state compression. Failure to prove a symmetry should INCREASE the state space, never remove branches. *** A FIGURE IN 8.12 WAS ALSO WRONG AND IS CORRECTED: it described Houston's forest as containing a '21-loop component', contradicting 8.22.3 and 8.26.1 which say 25. Computed directly from the witness with our own parser, the component loop-counts are [25, 2, 1, 1] over v = 29 loops in kappa = 4 components, consistent with l = v - 24 = 5, e = 0, delta = 5, i.e. 872 = 867 + 5. So 25 is right. The figure is illustrative and the sketch's argument is unaffected, but a wrong number in published mathematics is worth correcting. Found by an agent cross-reading the sections while writing the publication package. *** A PAPER REVIEW RAISED THIS AS A CONTRADICTION IN OUR OWN LABELLING, and it is one. Under the weakest-link rule, if Q^4 = 1 is load-bearing then the effective tier of rung:872 is SKETCH, not L. The review named three possible resolutions: (1) it is load-bearing and the tier is sketch; (2) the tier is L and Q^4 = 1 is not in the surviving closure; (3) the VERIFIED FINITE Q facts and the unproved GENERAL structural theorem are two different claims sharing one name. *** WHAT OUR GRAPH SAYS: this row is NOT in rung:872's dependency closure. The packet and phase-cactus cells -- d4-delta1-exactboundary, d4-l1s2j3-f1pp, d4-l1s3j3-delta2 -- depend on lemma:block-packet and lemma:pro-reset, both V-orch and both proved independently of the port theorem. And finding:no-phase-transport (V-orch) records that an anomalous block induces NO map on Q-orbits, so the Q-orbit phase filter is DEAD and was abandoned rather than used. *** WHAT A SOURCE AUDIT SAYS: finding:portfolio-convolution-pass states Q^4 = 1 'remains load-bearing in the packet and phase-cactus STRUCTURAL reductions'. *** THESE DISAGREE, AND WE ARE NOT RESOLVING IT BY PICKING THE CONVENIENT SIDE. The dependency graph has already been wrong twice in exactly this way -- the hidden pro-L3 edge and the schema:obligation-hierarchy edge -- so 'the graph does not contain it' is weak evidence, not proof. Resolution (3) is the likely truth and is testable: state precisely what MATH 8.12 proves, what the packet reductions actually consume, and split the name accordingly into a finite verified claim and any genuinely more general one. Until that is done the paper must not assert 'mathematics complete, evidence incomplete' without qualification, because an unproved load-bearing lemma is a MATHEMATICAL gap, not an evidence gap.",
   "deps": []
  },
@@ -488,6 +572,24 @@
   ],
   "statement": "F2 3Delta+4delta+5(j-beta)>=20, via the exact tree-chain lemma N <= 4(D+1)",
   "note": "Pro's proof. INDEPENDENT OF THE RESET THEOREM, which matters: at delta=2 F2 kills every filter cell F1 does, so a proved F2 takes the unverified reset step 5.4 off the critical path for a(6)>=870. Finite steps verified here: TC1 (Q-orbits are exactly 180 of size 4, so a full run has length <=4); no improper skip in a full component (the alternating 4-cycle premise, 720/720); TC2 (after a four-full run the six possible incoming boundary loops share EXACTLY the profile (3,3,5,5,5,5) with the preceding class union of size 20, for all 720 states -- hence Delta_H >= 3); and the step-3 algebra 4(D+1)-(4m+t+4) = 4D-4m-t >= 7t >= 0. The A2 (j=0) branch is thus fully checked. The A3 anomaly-excision branch is NOT verified here. A3 BRANCH NOW CLOSED for the one cell that needed it: at (e,l,s,j)=(1,0,0,1), s=Delta=0 forces beta=0, B-kappa=1 puts exactly one component in two blocks, removing its two occurrences leaves <=3 packets, x=0 makes each an exact weight-3 chain, Delta=0 makes every component full, and TC1 caps each packet at 4 -- so kappa <= 1+12 = 13 against kappa = 24. Verified here. a(6)>=869 is now proved arithmetic end to end, with no search anywhere in it.",
+  "deps": [
+   "lemma:oneblock-full-q-run-wall"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:four-full-successor-overlap",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Finite P3 wall: for every one of the 720 break states, four successive Q-related full boundary loops use 20 classes, and the six candidate successor boundary loops overlap those classes in the exact profile (3,3,5,5,5,5); therefore any next component has local deficiency at least 3.",
+  "note": "Added 2026-07-28 as the separately named finite P3 premise required by the Sol-C dependency audit. src/verify_f2_proof.py constructs all 720 states and marked-loop class supports from package primitives, checks the four-full union has size 20, and obtains the exact six-entry overlap profile (3,3,5,5,5,5) in 720/720 cases. This row isolates the finite wall from the restricted run theorem and from the broader, unproved G1 chain.",
+  "deps": [
+   "lemma:reset-steps"
+  ],
+  "checker": [
+   "@PY",
+   "src/verify_f2_proof.py"
+  ],
   "checker_needs": "core"
  },
  {
@@ -552,7 +654,9 @@
   "deps": [
    "lemma:pro-reset",
    "lemma:pro-reset-l4-premise",
-   "lemma:reset-steps"
+   "lemma:reset-steps",
+   "lemma:proper-ribbon-incidence-cycle",
+   "lemma:full-port-pair-Q"
   ],
   "checker": [
    "/bin/sh",
@@ -604,7 +708,7 @@
   "id": "lemma:pro-L3",
   "kind": "lemma",
   "tier": "V-orch",
-  "statement": "t_H=1 + skip-free ==> interval macro A_q(z) with exit P^q(z), q=Delta_H -- needs neither beta_H=0 nor any local-surplus bound",
+  "statement": "In first-occurrence canonical scope, t_H=1 + skip-free ==> interval macro A_q(z) with exit P^q(z), q=Delta_H -- needs neither beta_H=0 nor any local-surplus bound",
   "deps": [
    "lemma:pro-L1",
    "lemma:pro-L2"
@@ -620,13 +724,65 @@
   "id": "lemma:pro-reset-l4-premise",
   "kind": "lemma",
   "tier": "V-orch",
-  "statement": "Exhaustive finite L4 premise: 518,400 ordered cut-state pairs; 4,320 at exact weight 3; 720 with class-disjoint boundary-loop incidence, every one with target exactly Q(source); zero counterexamples. Scope: the finite L4 premise of lemma:pro-reset; does NOT establish the general multi-loop Q-chain (G1).",
-  "note": "Added 2026-07-28 from the independently authored Task A audit and freshly re-run before packaging. The checker enumerates the full S_6 x S_6 ordered-pair universe, compares its complete JSON result to expected_output.json, and fails closed on any mismatch. The in-package artifact is hash-bound by audits/sol_gaps_task_a_20260728/SHA256SUMS. lemma:block-packet names this premise directly as well as transitively through lemma:pro-reset because its derivation consumes the same cut-state/Q-packet fact; the redundant edge is deliberate fail-closed over-inclusion.",
+  "statement": "SUPERSEDED NARROW NAME, retained for history: exhaustive finite L4 premise over 518,400 ordered cut-state pairs, with 720 exact-W3 class-disjoint boundary-loop pairs and target exactly Q(source). The consumer-facing pair theorem is lemma:full-port-pair-Q; neither row establishes G1.",
+  "note": "Added 2026-07-28 from the independently authored Task A audit and freshly re-run before registration. The checker enumerates the full S_6 x S_6 ordered-pair universe, compares its complete JSON result to expected_output.json, and fails closed on any mismatch. The artifact is hash-bound by audits/sol_gaps_task_a_20260728/SHA256SUMS. SUPERSEDED IN NAME AND CONSUMER SCOPE on 2026-07-28 by lemma:full-port-pair-Q, but deliberately retained rather than deleted so the original Task A registration, checker, hash binding, and historical dependency remain visible. New consumers name the broadened pairwise row.",
   "deps": [],
   "receipts": "audits/sol_gaps_task_a_20260728/SHA256SUMS",
   "checker": [
+   "/bin/sh",
+   "-c",
+   "@PY audits/sol_gaps_task_a_20260728/check_pro_reset_ports.py | cmp - audits/sol_gaps_task_a_20260728/expected_output.json"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:full-port-pair-Q",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "For any ordered states (u,v) with I(v)=O(u) and class-disjoint full boundary-loop supports, v=Q(u). This is a boundary-local pair theorem independent of component topology; actual adjacent distinct-full-component exact-W3 boundaries are a corollary, and the theorem does not establish G1.",
+  "note": "Added 2026-07-28 as the broadened consumer-facing name for the historical lemma:pro-reset-l4-premise row, which is retained rather than deleted. The historical row supplies the corrected registered 518,400-pair exhaustive checker. A second independent implementation constructs the six virtual-input candidates satisfying I(v)=O(u) for each of all 720 sources, rebuilds all 144 marked-loop supports from S_6 without importing the first implementation's port code, and finds exactly one class-disjoint candidate in every case, always Q(u), with zero failures. Consumers depend on this pairwise form because adjacency and component topology are unnecessary once the port equation and disjoint full supports are known.",
+  "deps": [
+   "lemma:pro-reset-l4-premise"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "@PY audits/sol_gaps_task_a_20260728/check_pro_reset_ports.py | cmp - audits/sol_gaps_task_a_20260728/expected_output.json && @PY audits/sol_verify_pro_20260728/independent_claim12_ports.py >/dev/null"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:oneblock-full-q-run-wall",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "In first-occurrence canonical scope, a chronological run of distinct one-block, skip-free, full components at exact-weight-3 boundaries has physical exits Q^i(z), has length at most four, and after four components has the P3 successor-overlap profile (3,3,5,5,5,5). This statement does not apply to split or multi-block full components.",
+  "note": "Added 2026-07-28 to replace the invalid arbitrary-full-component reading of the old port theorem. pro-L3 gives identity transfer for a one-block full canonical macro because d_H=0 and its physical exit is P^0(input)=input. lemma:full-port-pair-Q then maps that exit to the next virtual input, so exits iterate Q. The order-four Q premise and simple-path distinctness cap the run at four; lemma:four-full-successor-overlap supplies the terminal support wall. The explicit canonical, one-block, skip-free hypotheses are load-bearing and prevent this row from consuming the open global multi-loop/multi-block G1.",
+  "deps": [
+   "lemma:pro-L1",
+   "lemma:pro-L2",
+   "lemma:pro-L3",
+   "lemma:full-port-pair-Q",
+   "lemma:reset-steps",
+   "lemma:four-full-successor-overlap"
+  ],
+  "checker": [
    "@PY",
-   "audits/sol_gaps_task_a_20260728/check_pro_reset_ports.py"
+   "src/verify_f2_proof.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "lemma:proper-ribbon-incidence-cycle",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "For a reset-good incidence component with the package's natural class and loop cyclic orders, the proper-successor permutation is phi^2 on one orientation of the bipartite incidence darts. Since the ribbon-tree face permutation phi is one 2*i_H-cycle, proper successor is one i_H-cycle.",
+  "note": "Added 2026-07-28 to supply the dart/incidence bridge omitted by the archived pro-reset proof. Reset-goodness and the alternating-four-cycle premise exclude improper transitions, while beta_H=0 makes the connected incidence component a tree. The ribbon boundary permutation alternates the two bipartite dart orientations; its square restricted to class-to-loop darts is exactly the registered proper-successor map, so a single 2*i_H face yields a single i_H incidence cycle. The registered checker is bounded corroboration, not the universal proof: it verifies the actual incidence-level successor permutation on all anchored full design trees with one, two, or three loops (1, 15, and 260 kernels), obtaining one cycle of lengths 5, 10, and 15 with zero failures.",
+  "deps": [
+   "lemma:reset-steps"
+  ],
+  "checker": [
+   "@PY",
+   "audits/sol_verify_pro_20260728/check_proper_incidence_cycles.py"
   ],
   "checker_needs": "core"
  },
@@ -638,7 +794,9 @@
   "note": "PROVED, and this was the LAST standing hypothesis of the result. Pro's phase-packet argument, delivered 2026-07-26 in answer to SEND_TO_PRO_23. THE THEOREM: with h the number of reset-BAD components (positive cycle rank, or a marked-loop vertex of degree below five), g = kappa - h the reset-good ones, and eta = e - beta = eta_conn + eta_int + eta_rev, the inequality is g <= 4(1+h+eta), hence kappa <= 5h + 4(eta+1). Since each bad component consumes a unit of Delta or of beta, h <= Delta+beta, giving kappa <= 5Delta + beta + 4e + 4; with kappa = 24-4l+Delta+beta this is exactly Delta + delta >= 5, i.e. F1. VERIFIED HERE symbolically: the identity 5(Delta+beta)+4(eta+1) == 5Delta+beta+4e+4 holds identically, and 24-4l+Delta+beta <= 5Delta+beta+4e+4 <=> Delta+e+l >= 5 on every (Delta,e,l). THE MISSING STEP, now supplied: build an auxiliary graph on Omega = union of the Q-orbits of each good component's cut states, with a spanning tree on each Omega_H, one edge per internal chronological corridor of a bad component, and one edge per direct good-to-good boundary of weight >= 4. Exact weight-3 good-to-good boundaries need NO edge, because the full-loop port theorem puts their two cut states in the same Q-orbit. A left-to-right induction over the block sequence proves the graph connected; its edge count is bounded by h + eta; so q-1 <= h+eta, and since each Q-orbit holds exactly four states, g <= 4q. CHECKER (pro/theorems/pro_reset_release/verify_pro_reset.py, output matches his frozen JSON byte for byte, 18 internal checksums OK): 180 Q-orbits all of size 4; 720/720 skip-cycle premises with exactly two shared classes; 720/720 full/full port cases where the unique incidence-disjoint exact-W3 target is Q(z); 3,258 ribbon-tree embeddings each with exactly one boundary cycle; 2,785 abstract component-run words; 8,355 eta-decomposition checks. TIER: V-orch, not V-2impl, and Pro says why himself -- the checker validates every finite local premise, but the arbitrary-size CONNECTIVITY statement is the graph induction in the note, and a finite sweep cannot replace that universal bookkeeping. The induction is short and line-checkable.",
   "deps": [
    "lemma:reset-steps",
-   "lemma:pro-reset-l4-premise"
+   "lemma:pro-reset-l4-premise",
+   "lemma:proper-ribbon-incidence-cycle",
+   "lemma:full-port-pair-Q"
   ],
   "checker": [
    "@PY",
@@ -1006,13 +1164,27 @@
   "kind": "lemma",
   "tier": "V-orch",
   "statement": "an empty set at any reached refinement stage is conclusive, because a further refinement can only remove candidates",
-  "note": "The small theorem that REPLACES schema:obligation-hierarchy as the dependency of cellclass:d4-l3-s9. Fix a structural branch, let X be its genuine path candidates, and assume (H0) R0 completeness: every x in X induces a row rho0(x) in U0; (H1) R1 necessity: P1 holds of every R0 row induced by a genuine x; (H2) R2 lift completeness: the exact kernel/path-cover record induced by x occurs among the R2 lifts of rho0(x); (H3) completion soundness: that record passes the port-completion test. THEN either {u in U0 : P1(u)} = empty or {accepted R2 lifts of R1 survivors} = empty forces X = empty. PROOF: a genuine candidate produces a witness at every stage reached; contraposition. *** THE ASYMMETRY THAT LICENSES EARLY STOPPING is that a further refinement can only REMOVE candidates, never add one -- an empty set at R2 cannot be resurrected by R3. So no claim of the form 'R0..R3 are the only conceivable refinements' is made, and none is needed. The theorem asserts ONE-WAY CONTAINMENT of genuine candidates in the finite universes actually enumerated, nothing more. *** WHAT IT DOES NOT COVER, and these stay separate nodes: (H0)-(H3) themselves, the path-cover enumerator, port extraction, chronological skip obligations, symmetry quotienting, and every implementation prune. Given this campaign's repeated under-generation failures, pruning correctness must NOT be absorbed silently. *** VERIFIED HERE: the contraposition, and the s=9 branch arithmetic -- F_2(6)=17<18 kills beta=1 at R0 by capacity alone, Delta_A=1 and 2 end at R1 with zero survivors, and only Delta_A=0 reaches R2.",
+  "note": "The small theorem that REPLACES schema:obligation-hierarchy as the dependency of cellclass:d4-l3-s9. Fix a structural branch, let X be its genuine path candidates, and assume (H0) R0 completeness: every x in X induces a row rho0(x) in U0; (H1) R1 necessity: P1 holds of every R0 row induced by a genuine x; (H2) R2 lift completeness: the exact kernel/path-cover record induced by x occurs among the R2 lifts of rho0(x); (H3) completion soundness: that record passes the port-completion test. THEN either {u in U0 : P1(u)} = empty or {accepted R2 lifts of R1 survivors} = empty forces X = empty. PROOF: a genuine candidate produces a witness at every stage reached; contraposition. *** THE ASYMMETRY THAT LICENSES EARLY STOPPING is that a further refinement can only REMOVE candidates, never add one -- an empty set at R2 cannot be resurrected by R3. So no claim of the form 'R0..R3 are the only conceivable refinements' is made, and none is needed. The theorem asserts ONE-WAY CONTAINMENT of genuine candidates in the finite universes actually enumerated, nothing more. *** WHAT IT DOES NOT COVER, and these stay separate nodes: (H0)-(H3) themselves, the path-cover enumerator, port extraction, chronological skip obligations, symmetry quotienting, and every implementation prune, owned by gap:production-prune-certificates. Given this campaign's repeated under-generation failures, pruning correctness must NOT be absorbed silently. *** VERIFIED HERE: the contraposition, and the s=9 branch arithmetic -- F_2(6)=17<18 kills beta=1 at R0 by capacity alone, Delta_A=1 and 2 end at R1 with zero survivors, and only Delta_A=0 reaches R2.",
   "deps": [
    "table:M"
   ],
   "checker": [
    "@PY",
    "src/verify_refinement_zero.py"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "thm:prune-program-point-simulation",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "For the literal interleaving of implementation expansions and prunes, program-point carrier relations satisfying initialization coverage, expansion closure from every carrier, prune preservation on every reachable incoming frontier, and terminal acceptance imply U(C) nonempty => the pruned engine language nonempty.",
+  "note": "Corrected replacement for Pro Claim 8. Declare R_i(u,a) at every actual implementation program point, including sites inside expansion loops. Initialization: every live raw initial prefix has an R_0 carrier. Expansion: if R_i(u,a) and raw u extends to u', some implemented successor a' reachable from a satisfies the relation for u' at the next program point. Prune: for every pre-prune frontier reachable under the already installed earlier prunes and satisfying the declared incoming invariant, every live u with an incoming carrier has a retained carrier at the post-prune point; the carrier may change. Acceptance: a complete carried raw object reaches an accepted record. Induction over the literal schedule proves the implication; a non-functional relation is harmless because each step is existential. src/verify_prune_program_points.py is finite corroboration of this elementary conditional induction: it exhibits the missing-expansion countermodel to Claim 8 as written, exhausts 189 short expansion/prune schedules over one to three records with 6,489 terminal checks, exercises non-functional relations, and requires counterexamples when any one obligation is removed. It does not certify a production prune, inventory sites, or replace a filled SUB/INV/BND/direct certificate.",
+  "deps": [],
+  "checker": [
+   "@PY",
+   "-B",
+   "src/verify_prune_program_points.py"
   ],
   "checker_needs": "core"
  },
@@ -1089,8 +1261,48 @@
   "kind": "lemma",
   "tier": "V-orch",
   "receipts": "pro/r0r1/superperm_certificate_pipeline",
-  "statement": "the generic R0/R1 obligation filter, verified on our hardware",
-  "note": "Pro's delivery, tar.gz sha ad0fa38a... verified, 43/43 internal checksums OK, and `pipeline.py self-test --level obligations` passes here in 56s reproducing s=11 (1576 in -> 0 R0 -> 1576 R1 -> 0 residuals) and s=10 (2448 -> 0 -> 2448 -> 0) exactly. Checks six obligations per candidate: exact physical boundary weights; disjoint clean class/loop/incidence/permutation masks; every anomalous block start forces the incidence (rotClass(a), genLoop(a)); every full boundary loop forces all five; omega_H <= Delta_H; and CROSS-COLOUR ownership disjointness -- at j>=2 a class known to belong to colour K forces an omission in every boundary loop of colour H containing it, priced BEFORE omega_H. That last one is new and is exactly where a hand-rolled filter would be unsound. FALSE-ZERO CONTAINMENT: UNSAT is returned only when metadata says complete=true AND candidate_count matches the stream; a mismatch raises and anything partial returns UNKNOWN. That is the trust boundary letting R1 sit ahead of the exhaustive closure -- an R1 hole can only leave the closure MORE work, never create a false negative."
+  "statement": "The R0/R1 obligation filter as applied to the five hash-bound staged e1_l3_s5..s9_j1 streams whose sidecars encode complete as JSON boolean true; no provider-generic completeness or whole-family prune-site certification is claimed.",
+  "scope": "exactly the five frozen e1_l3_s5..s9_j1 stream/sidecar pairs listed in frozen_input_bindings",
+  "frozen_input_bindings": [
+   {
+    "cell": "e1_l3_s5_j1",
+    "candidate_count": 13094,
+    "stream_sha256": "d1fcf3145d12db6924acb6bf159736cb3cb381c78a725365b0b8ee08b157a0af",
+    "meta_sha256": "1a2fe21aaa4aff68dec142a9cafa7896c5d7fa21fa830788dd7d1b6472b37206"
+   },
+   {
+    "cell": "e1_l3_s6_j1",
+    "candidate_count": 8590,
+    "stream_sha256": "d7075c71f8a5d1dc98c6a359be1bee0ef83a7683206e7bc6c532d6c535e5d960",
+    "meta_sha256": "b38c5efe2b5917e1440a1068530b40d40520b037c5066c8612b7ebfbfe5020d3"
+   },
+   {
+    "cell": "e1_l3_s7_j1",
+    "candidate_count": 7288,
+    "stream_sha256": "6f9603411e22ce947bb438ac779785732106212115b717a6547129ae4c104e6e",
+    "meta_sha256": "728a6a3ef57f04e3fdd0c61598811bc5b586efc9e1d069c904a48704483c6b39"
+   },
+   {
+    "cell": "e1_l3_s8_j1",
+    "candidate_count": 9910,
+    "stream_sha256": "d3133f312071c6cdb7ef5df3d3edeaf477b8980aeadda308f07fed960f412c79",
+    "meta_sha256": "2d24c3ba832931e481f372228973a54b85d0048e8606410773872c36b31833e9"
+   },
+   {
+    "cell": "e1_l3_s9_j1",
+    "candidate_count": 752,
+    "stream_sha256": "091e6738eb1c774731ee5f1c6189985ad0f3264612fe82e84bbb69c3893b112f",
+    "meta_sha256": "28d60566e4cf61bbfa6cdc32cf1711cfab98b68d9dc213aea59b674ccdd2d36c"
+   }
+  ],
+  "current_status_note": "This field supersedes the historical generic wording in note. Current source requires meta[\"complete\"] to be the JSON boolean true or false, authorizes UNSAT only when it is exactly True, requires a nonnegative integer candidate_count on complete inputs, rejects bool/string coercions, and checks the exact count. The five staged sidecars are boolean true and hash-bound above. The five fail-stopped P4 sites remain INSUFFICIENT and receive no positive row or tier credit: CLEAN-OVERLAP, PORT-WEIGHT, SCHEMA-SUPPORT, OWNERSHIP-COLLISION, and OMEGA-BOUND. Provider-specific tails below r0_r1_known_adapters were not swept.",
+  "checker": [
+   "@PY",
+   "-B",
+   "pro/r0r1/superperm_certificate_pipeline/test_r0_r1_metadata_gate.py"
+  ],
+  "note": "Pro's delivery, tar.gz sha ad0fa38a... verified, 43/43 internal checksums OK, and `pipeline.py self-test --level obligations` passes here in 56s reproducing s=11 (1576 in -> 0 R0 -> 1576 R1 -> 0 residuals) and s=10 (2448 -> 0 -> 2448 -> 0) exactly. Checks six obligations per candidate: exact physical boundary weights; disjoint clean class/loop/incidence/permutation masks; every anomalous block start forces the incidence (rotClass(a), genLoop(a)); every full boundary loop forces all five; omega_H <= Delta_H; and CROSS-COLOUR ownership disjointness -- at j>=2 a class known to belong to colour K forces an omission in every boundary loop of colour H containing it, priced BEFORE omega_H. That last one is new and is exactly where a hand-rolled filter would be unsound. FALSE-ZERO CONTAINMENT: UNSAT is returned only when metadata says complete=true AND candidate_count matches the stream; a mismatch raises and anything partial returns UNKNOWN. That is the trust boundary letting R1 sit ahead of the exhaustive closure -- an R1 hole can only leave the closure MORE work, never create a false negative.",
+  "checker_needs": "bulk"
  },
  {
   "id": "update:no-positive-evidence",
@@ -1152,5 +1364,295 @@
    "witnesses/verify_witnesses.py"
   ],
   "checker_needs": "core"
+ },
+ {
+  "id": "defect:s5-fullfull-outer-empty-drop",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "The frozen S5 full/full relaxation maps a valid empty outer clean region to no carrier. An independent declarative universe contains 896 omitted case rows, or 645,120 normalized (hi,ci) configurations.",
+  "note": "A positive-tier defect row is evidence that the defect exists; it must not be used as though it supported the old zero. The bound expected JSON is byte-compared by the checker.",
+  "receipts": "audits/sol_prune_certs_20260728/certificates/P1-S5-FULLFULL-OUTER-EMPTY-DROP.md",
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "@PY -B audits/sol_prune_certs_20260728/receipts/check_outer_empty_layouts.py | cmp - audits/sol_prune_certs_20260728/receipts/outer_empty_layouts.expected.json"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "gap:s5-fullfull-outer-empty-repair",
+  "kind": "lemma",
+  "status": "resolved",
+  "tier": "V-orch",
+  "statement": "RESOLVED: source-regenerated empty-aware implementations exhaust all 21,960 declarative S5 full/full rows at all 720 normalized cuts (15,811,200 case/cut pairs), including the 896 rows / 645,120 pairs omitted by the frozen scan, and independently return the identical empty relaxed-survivor set and exact zero.",
+  "receipts": [
+   "audits/sol_s5s6_repair_20260728/REPORT.md",
+   "audits/sol_s5s6_repair_20260728/receipts/repair_bundle.expected.json"
+  ],
+  "note": "Implementation A searched 15,811,200 pairs and 30,961,085 nodes, produced zero survivors, receipted a complete 0-in = 0-out handoff, and invoked the fresh exact stage on that complete empty handoff. Independently written implementation B used a different columnar data layout and traversal order and reproduced the exact empty survivor set. Independence is code-level, not claimed tree-level. The defective frozen scan remains historical defect evidence and is not rehabilitated. HISTORY -- before this repair, this row required an empty-aware scan over every exact case/cut pair and a fresh exhaustive zero replay; the frozen scan's omission and the fail-closed reopening remain recorded in defect:s5-fullfull-outer-empty-drop and cellclass:d4-l2j2-s5.",
+  "deps": [
+   "defect:s5-fullfull-outer-empty-drop"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "@PY -B src/verify_s5s6_repair_bundle.py | cmp - audits/sol_s5s6_repair_20260728/receipts/repair_bundle.expected.json"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "defect:s6-fullfull-outer-empty-drop",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "The frozen S6 full/full candidate scan omits 352 valid case rows, or 253,440 normalized (hi,ci) pairs. The exact second stage receives only scan survivors and cannot restore them.",
+  "note": "A positive-tier defect row is evidence that the defect exists; it must not be used as though it supported the old zero. The bound expected JSON is byte-compared by the checker.",
+  "receipts": "audits/sol_prune_certs_20260728/certificates/P1-S6-FULLFULL-OUTER-EMPTY-DROP.md",
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "@PY -B audits/sol_prune_certs_20260728/receipts/check_outer_empty_layouts.py | cmp - audits/sol_prune_certs_20260728/receipts/outer_empty_layouts.expected.json"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "gap:s6-fullfull-outer-empty-repair",
+  "kind": "lemma",
+  "status": "resolved",
+  "tier": "V-orch",
+  "statement": "RESOLVED: source-regenerated empty-aware implementations exhaust all 8,445 declarative S6 full/full rows at all 720 normalized cuts (6,080,400 case/cut pairs), including the 352 rows / 253,440 pairs omitted by the frozen scan; their relaxed-survivor sets are identical, every survivor reaches the exact stage, and both fresh exact replays return zero.",
+  "receipts": [
+   "audits/sol_s5s6_repair_20260728/REPORT.md",
+   "audits/sol_s5s6_repair_20260728/receipts/repair_bundle.expected.json"
+  ],
+  "note": "Implementation A searched 6,080,400 pairs and 14,205,162 nodes and produced 1,223 survivors. The strict handoff was 1,223 in = 1,223 out; all 1,223 jobs and 5,715,360 exact K orientations were checked, with zero completions. Independently written implementation B used a different columnar data layout and traversal order, reproduced the identical 1,223-member semantic survivor set, handed all 1,223 to its exact stage, and returned zero. Independence is code-level, not claimed tree-level. The defective frozen scan remains historical defect evidence and is not rehabilitated. HISTORY -- before this repair, this row required an empty-aware scan, complete scan-to-exact handoff, and a fresh exact replay; the frozen scan's omission and the fail-closed reopening remain recorded in defect:s6-fullfull-outer-empty-drop and cellclass:d4-l2j2-s6.",
+  "deps": [
+   "defect:s6-fullfull-outer-empty-drop"
+  ],
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "@PY -B src/verify_s5s6_repair_bundle.py | cmp - audits/sol_s5s6_repair_20260728/receipts/repair_bundle.expected.json"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "defect:r0r1-complete-type-gate",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "The frozen generic r0_r1_plugin accepts the JSON string \"false\" as a true completeness witness and returns UNSAT for an empty stream.",
+  "note": "Historical defect evidence only; never support for a zero. Certificate sha256 25e953b25107d65ce77b76d729be1b30c6ddbbc964e0a77cc630061db5fa0c51; negative-control checker sha256 286379b92dccdbc009200952ba477ec0a7655466f73eb1ab35faccaba62b89de; expected JSON sha256 2d63cfac4bd7a26566ca62b97544c8c2e2883e9060e72449fffa050e66f3215b. The sealed negative control was run and byte-compared before the live gate repair; it binds the vulnerable historical source and is not post-repair evidence.",
+  "receipts": "audits/sol_prune_certs_20260728/certificates/P1-R0R1-COMPLETE-TYPE-GATE.md"
+ },
+ {
+  "id": "defect:l2j1-s1-full-hash-default-scope",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "The distributed s1_full_hash.py default [0,139) applies an exact-complement prune to four singleton kernels although that invariant is proved only for the 135 two-loop kernels [4,139).",
+  "note": "Positive evidence of a failed program point, never support for the old invocation. The cell is rescued separately by the direct four-singleton and regenerated [4,139) receipts in comparison.json sha256 44ec7ea2139f9ff1a7ebb3922e2f43b651852084a94f1e8c186f14ea1f71084a.",
+  "receipts": "audits/sol_prune_certs_20260728/certificates/P1-L2J1-HASH-EXACT-COMPLEMENT-SCOPE.md"
+ },
+ {
+  "id": "finding:l2j1-s1-cleanroom-rescue",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "The L2/J1 S1 verdict is supported by two explicit replacement surfaces: direct pairwise-disjoint checking of all four singleton kernels and the independently regenerated 135 two-loop hash stratum corresponding to driver range [4,139); the failed default [0,139) receives no credit.",
+  "note": "The direct singleton receipt covers 4 kernels, 27,264 configurations, and zero residuals (sha256 c6f3f73056b5e174dd149039a45c3c5496839b03a984052ef9f6261d5530a358). The clean-room two-loop receipt covers all 135 kernels, 920,160 layouts, and zero residuals under the exact-complement precondition (sha256 2fd01c10fac720e863f23d9abdb4ca9a11ef296d034ace7d184a5a27d542aed2). Any retained s1_full_hash.py invocation MUST pass --start 4.",
+  "receipts": "replay_1/evidence/l2_j1/comparison.json",
+  "checker": [
+   "@PY",
+   "-B",
+   "src/verify_l2j1_rescue_bindings.py"
+  ],
+  "checker_needs": "bulk"
+ },
+ {
+  "id": "defect:s3-empty-region-drop",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "The frozen S3 HKKH residual producer rejects every case containing an empty chronological region before expansion, omitting at least 5,614 concrete successor states from the frozen rich database.",
+  "note": "Historical failed-producer evidence only; never a zero premise. The mathematical branch consumes only finding:sol-recut-r1 and the empty-aware complete replacement recut.",
+  "receipts": "audits/sol_prune_certs_20260728/certificates/P1-S3-EMPTY-REGION-DROP.md"
+ },
+ {
+  "id": "defect:s4-positional-loader",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "The frozen S4 producer emits variable-arity compact CASE rows while its fixed-width consumer unconditionally extracts four IDs, corrupting the stream from the first one-empty case.",
+  "note": "Historical failed-producer evidence only; never a zero premise. The mathematical branch consumes only finding:sol-recut-r1 and the corrected positional four-slot replacement recut.",
+  "receipts": "audits/sol_prune_certs_20260728/certificates/P1-S4-CASE-ARITY-STREAM-DROP.md"
+ },
+ {
+  "id": "finding:production-prune-inventory-20260728",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "statement": "Sol-C's source-bound prune inventory contains 190 certified per-site documents, 7 insufficient sites, 6 failed sites, and 5 indexes over 15 logical Risk-D owners; fail-stopped tails receive no positive credit.",
+  "note": "The structural checker proves one-to-one inventory linkage for all 208 certificate documents, 44 index-child links, 15 logical Risk-D owners, no missing linked paths, and the exact 190 CERTIFIED / 7 INSUFFICIENT / 6 FAILED / 5 INDEX accounting. This is inventory and local certificate evidence, not a claim that the failed or insufficient sites are closed.",
+  "deps": [
+   "thm:prune-program-point-simulation"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/SHA256SUMS",
+  "checker": [
+   "@PY",
+   "-B",
+   "audits/sol_prune_certs_20260728/receipts/check_audit_bundle.py",
+   "--check"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "cert:prunes-l3-generator-residual-20260728",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "scope": "l3 s5-s11 production paths enumerated in L3_INVENTORY_FRAGMENT.md",
+  "statement": "Every inventoried production prune in the named l3 s5-s11 paths satisfies the corrected program-point carrier obligations; local corrected-schema O6/PM evidence only, and does not establish O5/raw-to-packed forward simulation.",
+  "note": "Source-bound to L3_INVENTORY_FRAGMENT.md, its per-site certificates, and the bounded general-kernel conformance receipt. It does not establish provider completeness or rehabilitate the failed generic sidecar gate.",
+  "deps": [
+   "finding:production-prune-inventory-20260728",
+   "gap:kernel-generator-conformance"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/L3_INVENTORY_FRAGMENT.md",
+  "checker": [
+   "/bin/sh",
+   "-c",
+   "@PY -B audits/sol_prune_certs_20260728/receipts/check_audit_bundle.py --check && @PY -B audits/kernel_generator_conformance_20260728/check_receipt.py >/dev/null"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "cert:prunes-l2j2-s7s8-20260728",
+  "kind": "lemma",
+  "tier": "V-orch",
+  "scope": "(2,2), j=2, s=7,8 production paths",
+  "statement": "Every active S7/S8 production prune, cache, early stop, and O7 quotient in COLUMN_INVENTORY_FRAGMENT.md is certified; local corrected-schema O6/PM evidence only, and does not establish O5/raw-to-packed forward simulation.",
+  "note": "This row is wired only to the split S7/S8 cells. It is deliberately absent from S5/S6, does not rehabilitate any stopped S3-S6 family, and does not discharge gap:continuation-abstraction.",
+  "deps": [
+   "finding:production-prune-inventory-20260728"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/COLUMN_INVENTORY_FRAGMENT.md",
+  "checker": [
+   "@PY",
+   "-B",
+   "audits/sol_prune_certs_20260728/receipts/check_audit_bundle.py",
+   "--check"
+  ],
+  "checker_needs": "core"
+ },
+ {
+  "id": "gap:l1s2-h3-sweep-provenance",
+  "kind": "lemma",
+  "status": "resolved",
+  "tier": "V-2impl",
+  "statement": "RESOLVED for the (3,1), s=2, j=3, beta=0, h=3, J_good=1 branch: two independently written engines derive the same 182,460-member branch from the 8,780-cover by 80-overlay declarative universe and return the identical empty terminal survivor set under the complete physical path-cover predicate.",
+  "receipts": [
+   "audits/sol_prune_certs_20260728/certificates/P1-L1S2-H3-SWEEP-PRODUCER-GAP.md",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/REPORT.md",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/overlay/TERMINAL_SPEC.md",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/receipts/sketch_gap_repairs.expected.json"
+  ],
+  "note": "Each implementation regenerates all 702,400 outer overlays from the six-symbol incidence definition, filters the branch rather than inheriting its count, and gives every branch identity a fail-closed terminal verdict. The retained cover-index mappings, branch identity files, shared coarse-transition checkpoint sets, and terminal survivor files compare literally between implementations. Independently bound search-node counts differ: Engine A has 118,532,145 DP nodes and Engine B has 308,239,325 route nodes. The terminal predicate admits all same-component physical weight-two arc transitions, so it is a safe superset of the canonical first-occurrence language and includes endpoint-bad and double-reset chronologies. Zero in the superset is conclusive.",
+  "checker": [
+   "@PY",
+   "-B",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/receipts/check_canonical_bundle.py",
+   "--bundle-root",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728"
+  ],
+  "checker_needs": "bulk",
+  "deps": []
+ },
+ {
+  "id": "gap:l1s3-packet-key-exactness",
+  "kind": "lemma",
+  "status": "resolved",
+  "tier": "V-orch",
+  "statement": "RESOLVED: a source-regenerated audit retained the complete canonical packet-owner key while inserting every one of the 134,750 rigid records entering the L1/S3 digest merge. All 39,300 SHA-256 buckets were checked by literal full-key equality and no bucket contained unequal keys; the durable table retains one literal representative plus the proved multiplicity.",
+  "receipts": [
+   "audits/sol_prune_certs_20260728/certificates/P1-L1S3-PACKET-KEY-DIGEST-IDENTITY.md",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/REPORT.md",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/receipts/packet_key_receipt.json",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/receipts/sketch_gap_repairs.expected.json"
+  ],
+  "note": "The historical digest expression covers exactly the ASCII/UTF-8 bytes of Python repr(full_key), where full_key is the ordered 180-by-4 packet-owner tuple; it is not a projection. The regenerated exact digest-to-member Counter equals the frozen Counter. Bucket sizes are 1:27170, 2:20, 4:6200, and 14:5910. The conclusion is literal equality, not assumed SHA-256 collision resistance.",
+  "checker": [
+   "@PY",
+   "-B",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728/receipts/check_canonical_bundle.py",
+   "--bundle-root",
+   "../../superperm_n6/audits/sol_sketch_gap_repairs_20260728"
+  ],
+  "checker_needs": "bulk",
+  "deps": []
+ },
+ {
+  "id": "cert:riskd-l1s1-j3-prunes-20260728",
+  "kind": "lemma",
+  "tier": "L",
+  "scope": "the 17 P1-J3 per-site certificates",
+  "statement": "The 17 P1-J3 source-bound certificates establish local corrected-schema prune preservation for cellclass:d4-l1s1j3-metric only; local O6/PM evidence only, and does not establish O5/raw-to-packed forward simulation.",
+  "deps": [
+   "finding:production-prune-inventory-20260728"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/RISK_D_INVENTORY_FRAGMENT.md"
+ },
+ {
+  "id": "cert:riskd-l1s2-inspectable-prunes-20260728",
+  "kind": "lemma",
+  "tier": "L",
+  "scope": "beta-one and beta-zero h=2 per-site certificates only",
+  "statement": "The inspectable L1/S2 beta-one and beta-zero h=2 sites establish their local corrected-schema prune preservation only; local O6/PM evidence only, and does not establish O5/raw-to-packed forward simulation.",
+  "deps": [
+   "finding:production-prune-inventory-20260728",
+   "gap:l1s2-h3-sweep-provenance"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/RISK_D_INVENTORY_FRAGMENT.md"
+ },
+ {
+  "id": "cert:riskd-l1s3-unaffected-prunes-20260728",
+  "kind": "lemma",
+  "tier": "L",
+  "scope": "entered-cover, pre-digest skeleton, and independent beta-one sites",
+  "statement": "The unaffected L1/S3 entered-cover, pre-digest skeleton, and independent beta-one sites establish local corrected-schema prune preservation only; local O6/PM evidence only, and does not establish O5/raw-to-packed forward simulation.",
+  "deps": [
+   "finding:production-prune-inventory-20260728",
+   "gap:l1s3-packet-key-exactness"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/RISK_D_INVENTORY_FRAGMENT.md"
+ },
+ {
+  "id": "cert:riskd-l2j1-prunes-20260728",
+  "kind": "lemma",
+  "tier": "L",
+  "scope": "unaffected per-site certificates plus the direct four-singleton and intended [4,139) clean-room rescue surfaces; excludes the failed distributed default",
+  "statement": "For cellclass:d4-l2j1-column, the unaffected sites plus the direct four-singleton surface and intended [4,139) clean-room surface establish local corrected-schema prune preservation only; the failed distributed default is excluded, and this does not establish O5/raw-to-packed forward simulation.",
+  "deps": [
+   "finding:production-prune-inventory-20260728",
+   "finding:l2j1-s1-cleanroom-rescue"
+  ],
+  "receipts": "replay_1/evidence/l2_j1/comparison.json"
+ },
+ {
+  "id": "cert:riskd-l3-low-prunes-20260728",
+  "kind": "lemma",
+  "tier": "L",
+  "scope": "23 RD-L3L per-site certificates for the canonical l3 s1-s4 paths",
+  "statement": "The 23 RD-L3L source-bound certificates establish local corrected-schema prune preservation for the canonical low-s l3 paths only; local O6/PM evidence only, and does not establish O5/raw-to-packed forward simulation.",
+  "deps": [
+   "finding:production-prune-inventory-20260728",
+   "gap:kernel-generator-conformance"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/RISK_D_L3_LOW_SHA256SUMS"
+ },
+ {
+  "id": "cert:riskd-packed-twocolour-prunes-20260728",
+  "kind": "lemma",
+  "tier": "L",
+  "scope": "RD-P one-site certificates and the nine transferred general-kernel certificates listed in RISK_D_TWOCOLOR_FRAGMENT.md",
+  "statement": "The RD-P and nine transferred general-kernel source-bound certificates establish local corrected-schema prune preservation for the named packed/two-colour owners only; local O6/PM evidence only, and does not establish O5/raw-to-packed forward simulation.",
+  "deps": [
+   "finding:production-prune-inventory-20260728",
+   "finding:residual-replay-r1",
+   "gap:kernel-generator-conformance"
+  ],
+  "receipts": "audits/sol_prune_certs_20260728/RISK_D_TWOCOLOR_FRAGMENT.md"
  }
 ]
