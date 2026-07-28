@@ -11,11 +11,11 @@
    "sha256": "9aac107911b3e704e7e511ceb6b14f1e481750b81cf887f4e853df586754018a"
   },
   {
-   "bytes": 2039,
+   "bytes": 2151,
    "mode": "0700",
    "path": ".zenodo.json",
    "role": "other",
-   "sha256": "106b3211f641305db47ca35a30268768ce8c7600a464413154eb65d491671495"
+   "sha256": "07a8b315cb88d54edf50ef6c6ab61a334692382a877bd34c3a446001993c2f50"
   },
   {
    "bytes": 28941,
@@ -3121,5 +3121,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 7533593
+ "total_bytes": 7533705
 }
