@@ -473,25 +473,25 @@
    "sha256": "75b5905fda3e831993fb608bf158ccbb2eb4ade322456b28a56ebb568b2f25d7"
   },
   {
-   "bytes": 112482,
+   "bytes": 110694,
    "mode": "0700",
    "path": "paper/a6_872.md",
    "role": "manuscript",
-   "sha256": "f04dca970d7abf93b341b6f2b62b0583a4fc99b26b495ef7e24cae5f208144f2"
+   "sha256": "ed6fc26932f9ea9cdd918cd7b29235f363aef98ff4af41606b98d136957475e5"
   },
   {
-   "bytes": 257490,
+   "bytes": 254862,
    "mode": "0644",
    "path": "paper/a6_872.pdf",
    "role": "manuscript",
-   "sha256": "d04e0258ade87ab73135803238e8a967c6ee34ad9533a72dc1e723e8e7f517be"
+   "sha256": "65594001f4609c62e94e18ecaacb89b84d21a62aa37b0c00ac137a162b58dffc"
   },
   {
-   "bytes": 138338,
+   "bytes": 136298,
    "mode": "0644",
    "path": "paper/a6_872.tex",
    "role": "manuscript",
-   "sha256": "da983545bd1c76682eb96d2d4471153cff36442acd560d3dbf1d29ac252b7fdc"
+   "sha256": "561b407152483d0dc20033fa7951fc06f1276aaf7f0d0c592485e9ccef92c317"
   },
   {
    "bytes": 12869,
@@ -923,5 +923,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 2294113
+ "total_bytes": 2287657
 }
