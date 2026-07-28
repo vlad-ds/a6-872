@@ -29,7 +29,7 @@
    "mode": "0700",
    "path": "CITATION.cff",
    "role": "other",
-   "sha256": "72043abac7ee26f4bd765d71fb78e3f87f19496897be54fbd968e1e56e0684e1"
+   "sha256": "d04336a0959affd614c752049501c815e8a302b0c5ee83c3f6bc37376bbac577"
   },
   {
    "bytes": 13217,
@@ -78,7 +78,7 @@
    "mode": "0700",
    "path": "README.md",
    "role": "other",
-   "sha256": "191cb95925346d7283298b13746666c9214d48fb764be14e6f81b10f1249c6fb"
+   "sha256": "ad29b4e302c621180bd10ed8b307789749fdefbf042839628c50dc21222331a4"
   },
   {
    "bytes": 19124,
