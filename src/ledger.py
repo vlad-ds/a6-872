@@ -40,6 +40,18 @@ USAGE
     python src/ledger.py show         # the ladder, with effective tiers
     python src/ledger.py render       # rewrite generated blocks in docs/
     python src/ledger.py check        # run every row's checker argv
+
+TRUSTED INPUT -- WHAT `validate` DOES NOT DO
+The ledger JSON and the checker programs it names are TRUSTED INPUTS, bound to a
+release by the git commit hash and, for out-of-tree data, by the sha256 entries
+in archives/BULK_MANIFEST.json.  `validate` is a STRUCTURAL check: schema,
+dependency closure, tier and scope propagation, cell-count coverage.  It cannot
+bind a checker's argv to what that checker actually verifies -- a row whose
+checker had been swapped for `/bin/true` is still structurally well-formed.
+Semantic binding is the job of the audit artifacts (AUDIT.md, audits/, verify/
+and the per-row `dead_for` evidence) read against the hash-pinned tree.
+`validate && check` green is a necessary, not a sufficient, condition on the
+evidence.
 """
 
 from __future__ import annotations
@@ -180,8 +192,20 @@ def cmd_validate(rows: dict) -> int:
             bad.append(f"{rid}: receipts must be a non-empty path "
                        f"or a list of non-empty paths, got "
                        f"{receipt_value!r}")
+        # A receipt must be a FILE.  A bare `exists()` accepted "." -- the
+        # repository root -- as a receipt for any row, which is a no-op evidence
+        # substitution.  A directory counts only where the row says so.
+        declared_dirs = set(row.get("receipt_dirs") or [])
         for receipt_path in receipt_paths:
-            if (ROOT / receipt_path).exists():
+            target = ROOT / receipt_path
+            if target.is_file():
+                continue
+            if target.is_dir():
+                if receipt_path in declared_dirs:
+                    continue
+                bad.append(f"{rid}: receipts path is a directory and is not "
+                           f"listed in this row's 'receipt_dirs': "
+                           f"{receipt_path}")
                 continue
             if receipt_path in _bulk():
                 continue      # in the data bundle, hash-bound
@@ -195,10 +219,38 @@ def cmd_validate(rows: dict) -> int:
         # means it was emptied through the L1 normal form, which is NOT cell-preserving:
         # such a class may be re-entered by a metric object of the same delta.  Only the
         # union over a whole delta level is then a sound conclusion.
+        # `count` feeds the generated cells table and `by_delta` feeds the rung
+        # coverage sum, so both must be nonnegative integers and must agree when
+        # both are present.  Neither was checked: count = -999 and count =
+        # "banana" both validated.
+        count = row.get("count")
+        count_ok = (isinstance(count, int) and not isinstance(count, bool)
+                    and count >= 0)
+        if count is not None and not count_ok:
+            bad.append(f"{rid}: count must be a nonnegative integer, "
+                       f"got {count!r}")
+        by_delta = row.get("by_delta")
+        if by_delta is not None:
+            if not isinstance(by_delta, dict) or not all(
+                    isinstance(v, int) and not isinstance(v, bool) and v >= 0
+                    for v in by_delta.values()):
+                bad.append(f"{rid}: by_delta must map delta -> nonnegative "
+                           f"integer, got {by_delta!r}")
+            elif count_ok and sum(by_delta.values()) != count:
+                bad.append(f"{rid}: by_delta sums to {sum(by_delta.values())} "
+                           f"but count is {count}")
         if row.get("kind") == "cellclass" and row.get("dead"):
             if row.get("dead_for") not in ("all-objects", "canonical-only"):
                 bad.append(f"{rid}: dead cell class needs dead_for "
                            f"'all-objects' or 'canonical-only', got {row.get('dead_for')!r}")
+            # The scope lives in `dead_for`; the human-readable statement must
+            # not outrun it.  cellclass:d4-l3s1-metric kept reading
+            # "METRIC/all-object UNSAT" after its all-object label had been
+            # withdrawn, leaving the machine field and the prose in conflict.
+            if (row.get("dead_for") == "canonical-only"
+                    and "all-object" in row.get("statement", "").lower()):
+                bad.append(f"{rid}: dead_for is 'canonical-only' but the "
+                           f"statement still claims an all-object kill")
         if row.get("kind") == "rung":
             if not row.get("deps"):
                 bad.append(f"{rid}: a rung must have deps -- it is nothing but its deps")
@@ -213,6 +265,13 @@ def cmd_validate(rows: dict) -> int:
             d = row.get("closes_delta")
             if d is None:
                 bad.append(f"{rid}: a rung must declare closes_delta")
+            elif d not in TOTAL_CELLS:
+                # An unsupported level silently DISABLED the coverage check
+                # below, because TOTAL_CELLS.get(d) returned None and the
+                # `want is not None` guard then skipped it.  A delta with no
+                # census is not a level this ledger can close.
+                bad.append(f"{rid}: closes_delta {d!r} has no cell census -- "
+                           f"TOTAL_CELLS covers {sorted(TOTAL_CELLS)}")
             else:
                 closure = dep_closure(rows, rid)
                 got = sum(rows[c].get("by_delta", {}).get(str(d), 0)

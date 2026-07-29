@@ -674,11 +674,27 @@ P(z)   = S^{-1}(z) = z1 z6 z2 z3 z4 z5
 Q(z)   = z1 z2 z4 z5 z6 z3         fixes the first two symbols, rotates the last four
 \end{verbatim}
 
-\textbf{Definition 5.3 (break state, physical port).} The \textbf{break state} of a block is its exit
-vertex \(z\). The \textbf{out-port} is \(O(z) := (z4, z5, z6)\) and the \textbf{in-port} is
-\(I(z) := (z3, z4, z5)\). A \textbf{physical port} is an actual pair (exit vertex, entry vertex) at a
-block boundary, as opposed to a port class; catalogues that record physical ports retain the
-permutation identity and not merely its orbit.
+\textbf{Definition 5.3 (break state, physical port).} Let a block have exposed gap \(g\) and physical
+exit vertex \(u\). Its \textbf{break state} is the \emph{virtual} state \(z := S^g(u)\); equivalently
+\(u = P^g(z) = T_{g}(z)\). At \(g = 0\) the break state and the physical exit coincide; for \(g \ge  1\)
+they are different permutations, so instrumentation must record both. The \textbf{out-port} is
+\(O(z) := (z4, z5, z6)\) and the \textbf{in-port} is \(I(z) := (z3, z4, z5)\). A \textbf{physical port} is an
+actual pair (physical exit vertex, entry vertex) at a block boundary, as opposed to a port
+class; catalogues that record physical ports retain the permutation identity and not merely its
+orbit.
+
+This is a correction, and it is recorded because an earlier draft got it wrong. MATH §8.19.1
+verifies \(\mathrm{unshift}(h^g(\mathrm{shift} x)) = S^g(x)\) over all 720 states and \(g = 0\,..\,4\) with 0 failures in
+3,600 cases each, and \(\mathrm{Mask}_{g}(S^g u)\) against the omitted classes in 31,256 of 31,256 terminal
+blocks. The earlier convention \(z :=\) physical exit was calibrated only against witnesses whose
+every component has \(d_{H} = 0\), where the two agree; for \(g \ge  1\) it contradicts Definition 5.5
+and misclassifies real objects. The bundled \texttt{witnesses/872\_nonsaturated\_counterexample.txt} has
+a one-loop component with \(d_{H} = 2\), entry \(412356\) and physical exit \(623541\): its break state
+is \(z = S^2(623541) = 654123\), which satisfies \(P^2(z) = 623541\) and \(tau2(z) = 412356\), and
+whose selected support is \(A_{2}(654123) = {123546, 123564, 162354}\) --- exactly the component's
+selected classes. The discarded reading gives \(P^2(623541) = 641235\) and
+\(A_{2}(623541) = {123564, 123654, 126354}\), neither of which is realized. No computed cell result
+moves: \texttt{src/port\_macros.py} already matches ports on \(u = T_{g}(z)\), which is the physical exit.
 
 \textbf{Definition 5.4 (boundary loop, gap, omitted classes, selected support).} For a break state
 \(z\), \(\Lambda(z) := \mathrm{genLoop}(\mathrm{shift}(z))\) is the boundary loop. For a non-negative integer \(g\),
@@ -689,11 +705,17 @@ Mask_g(z) := { rotClass(S^{-i} z) : 0 <= i < g }    the omitted classes
 A_g(z)  :=  Inc(Lambda(z)) \ Mask_g(z)              the selected support
 \end{verbatim}
 
-\(\mathrm{Mask}_{g}(z)\) is the \textbf{class mask}; \(|A_{g}(z)| = 5 - g\).
+\(\mathrm{Mask}_{g}(z)\) is the \textbf{class mask}. Because \(P\) has order 5, the admissible domain is bounded:
+the set identity \(|A_{g}(z)| = 5 - g\) holds exactly for \(0 \le  g \le  5\) and fails for \(g \ge  6\), where
+\(\mathrm{Mask}_{g}(z)\) has already saturated the five-cycle and \(|A_{g}(z)| = 0\). Every catalogue in this work
+enumerates only \(0 \le  g \le  4\) (\texttt{src/port\_macros.py}, \(\mathrm{qmax} = 4\)), which is the range a deficient
+loop can realize.
 
 \textbf{Definition 5.5 (interval macro).} A component \(H\) occupying a single block is an
 \textbf{interval macro} when its selected incidences form \(A_{g}(z)\) for some break state \(z\) and
-some \(g\), and its physical exit is \(T_{g}(z)\). Its \textbf{exposed gap} is \(g\), and \(g = d_{H}\).
+some \(g\), and its physical exit is \(T_{g}(z) = P^g(z)\), which equals \(z\) only when \(g = 0\)
+(Definition 5.3: \(z\) is the virtual break state, not the physical exit). Its \textbf{exposed gap}
+is \(g\), and \(g = d_{H}\).
 
 \textbf{Definition 5.6 (exact chain, exposed-gap budget).} An \textbf{exact weight-3 connector} from a
 macro at \(z\) with gap \(g\) to a macro at \(z'\) is the pair of conditions
@@ -731,9 +753,11 @@ Work in the first-occurrence canonical normal form. Then:
   a same-block improper skip forces \(\beta_{H} \ge  1\), so a component that occupies a single
   block and whose incidence graph is a tree is \textbf{skip-free};
 \item
-  a skip-free component occupying a single block has exactly one deficient loop, whose
-  selected generators form a single cyclic interval, and is therefore an \textbf{interval macro}
-  \((A_{g}(z), T_{g}(z))\) with \(g = d_{H}\).
+  a skip-free component occupying a single block has \textbf{at most one deficient loop, and exactly
+  one iff \(\Delta_{H} > 0\); at \(\Delta_{H} = 0\) every loop is full}. When there is a deficient loop its
+  selected generators form a single cyclic interval, so the component is in every case an
+  \textbf{interval macro} \((A_{g}(z), T_{g}(z))\) with \(g = d_{H}\) -- at \(\Delta_{H} = 0\) this is the \(g = 0\)
+  macro.
 \end{enumerate}
 
 Part 2 is proved by bijectivity of the shift on the component's selected incidences, and it
@@ -917,10 +941,13 @@ so in the coordinates \((\Delta, \delta, \Gamma)\) the two filters are the linea
 phi1 = (1, 1, 0) \qquad phi2 = (2, 4, 1).
 \end{gather*}\end{quote}
 
-They are supporting hyperplanes of the achievable region, and they are \textbf{tight on everything
-that exists}: \(phi1\) and \(phi2\) are equalities on the \(n = 4\) minimum, on both realizations
-of the \(n = 5\) minimum, and on Houston's 872, where they read 5 against 5 and 20 against 20.
-On our 873 both are slack (Appendix C). Tightness on the known optima is \emph{sharpness
+They are supporting hyperplanes of the achievable region, and they are \textbf{sharp: equality is
+attained by known objects}, not merely approached. \(phi1\) and \(phi2\) are equalities on the
+\(n = 4\) minimum, on both realizations of the \(n = 5\) minimum, and on Houston's 872, where they
+read 5 against 5 and 20 against 20. Equality does \textbf{not} hold on every known object, and not even
+on every known optimum: on our 873 both are slack, and on the nonsaturated length-872 minimum
+(\texttt{witnesses/872\_nonsaturated\_counterexample.txt}, \(\Delta = 2\), \(\delta = 5\), \(q = 0\)) \(F1\) reads 7
+against 5 and \(F2\) reads 26 against 20 (Appendix C). Equality on Houston's 872 is \emph{sharpness
 calibration}. It shows the filters are not weaker than the objects they must permit. It is
 not by itself proof against overfitting, and we do not claim it as such.
 
@@ -1375,8 +1402,12 @@ whose language is empty proves \(U(C)\) empty.
 \emph{Proof.} Induct on the length of a raw object using (S1) and (S2) to reach \(\alpha(u)\), then
 apply (S3). \(\blacksquare\)
 
-\textbf{(S1) to (S3) are exactly the statement \(\mathrm{Cont}(u) \mathrm{is} \mathrm{carried} \mathrm{into} \mathrm{Cont}\#(\alpha(u))\) of
-Definition 5.14.} Exact congruence between raw and abstract is not needed, and no engine here
+\textbf{(S1) to (S3) are sufficient to ensure the continuation-carrying statement \texttt{Cont(u)\ is\ carried\ into\ Cont\#(alpha(u))} of Definition 5.14}: (S2) and (S3) give, by induction on extension
+length, that every completion of \(u\) has its abstraction in \(\mathrm{Cont}\#(\alpha(u))\), and (S1) anchors
+the induction at \(\mathrm{Init}\). No converse is claimed or used. An abstraction can preserve
+non-emptiness of continuations while violating (S2) --- for instance by reaching some accepting
+record other than the abstraction of the completion --- so (S1) to (S3) are the forward-simulation
+schema every engine here is asked to meet, not a characterization of all sound abstractions. Exact congruence between raw and abstract is not needed, and no engine here
 achieves it. Over-generation is harmless: it costs time and can only produce spurious
 accepting records, which would be investigated, not believed. Under-generation is fatal and
 silent.
@@ -1405,8 +1436,8 @@ one-loop full, 720 one-loop deficiency-one, 1,080 full two-loop trees, 360 full 
 \(\beta = 1\)).
 
 \textbf{(O4) Kernel generator conformance.} Whether the \emph{production} generator honours (O3).
-\textbf{Open} (\texttt{gap:kernel-generator-conformance}). Two conditions are unverified, both in the
-unsound direction. First, a cyclic kernel may carry tree-like attachments, so the generator
+\emph{Discharged for the production path} (\texttt{gap:kernel-generator-conformance}, promoted to \(V-\mathrm{orch}\)
+on 28 July 2026). Two conditions had to be checked, both in the unsound direction. First, a cyclic kernel may carry tree-like attachments, so the generator
 must permit an addition of a single new incidence at every step even when the final kernel has
 \(\beta > 0\); requiring two would under-generate. We measured what that mistake costs at two
 loops and it costs \textbf{nothing}, because every two-loop cyclic kernel closes its cycle at the
@@ -1414,17 +1445,43 @@ second loop. \textbf{The mistake is therefore invisible to a small census} and b
 or more loops. Second, merging intermediate states on the selected-edge mask is sound only if
 future transitions depend on nothing but the edge set, the unused loop set and the remaining
 targets; ports, block roles, skip-order obligations and chronology labels must otherwise join
-the key. This is the sharpest under-generation risk we know of, and it needs a source audit
-rather than more computation.
+the key. Both conditions are now certified by an independent receipt
+(\texttt{audits/kernel\_generator\_conformance\_20260728/}): a from-scratch enumerator, importing nothing
+from production, agrees with the frozen production generator with \textbf{symmetric difference zero
+across all 423 \((\beta, \delta)\) strata over 10,219,660 work assignments} at three and four
+loops --- the regimes where the two-loop census is provably blind --- and a deliberately broken
+\(r \ge  2\) negative control misses 3,456 kernels, so the oracle detects exactly the feared
+under-generation. The source conditions are hash-bound in the ledger row note. The
+certification is scoped: it covers the named frozen generator and its \(l3\) residual consumer
+path, and promotes nothing else.
 
 \textbf{(O5) Continuation abstraction.} The catalogue compression satisfies Definition 5.14.
-\textbf{Open} (gap register §7b, risk D). Two finite tests are specified and queued. This is (O4)
-approached from the consumer side rather than the generator side.
+\textbf{Open} (\texttt{gap:continuation-abstraction}, gap register §2, risk D). This is (O4) approached
+from the consumer side rather than the generator side. Three representative production
+interfaces --- component-kernel, case/layout, and the current S3 residual-forest --- now carry
+\(V-\mathrm{orch}\) containment receipts over the collided-fibre danger set, and no lost field is read in
+those exact tested domains. They discharge no complete cell class, and fourteen enumerated
+global and historical scopes remain unproved, so the obligation stands open.
 
-\textbf{(O6) Prune monotonicity.} Every implementation prune removes only records with empty
-continuation. \emph{Not separately discharged.} Given this campaign's repeated under-generation
+\textbf{(O6) Prune monotonicity.} \textbf{No live raw prefix may lose every carrier}: after every
+implementation prune, each partial raw object still extendable to a member of \(U(C)\) must
+retain at least one abstract record covering it. This is strictly wider than the older wording
+--- that every dropped record has empty continuation --- which is \emph{not} the obligation: ordinary
+safe deduplication drops records with non-empty continuations, and the production kernel
+generator's frozen-state dedup is a concrete instance. \textbf{Open}
+(\texttt{gap:production-prune-certificates}). Given this campaign's repeated under-generation
 failures, pruning correctness is deliberately \textbf{not} absorbed into (O3), and each prune needs
-its own monotonicity proof.
+its own carrier-preservation proof. The schema is proved
+(\texttt{thm:prune-program-point-simulation}): program-point carrier relations satisfying
+initialization coverage, expansion closure, prune preservation on every reachable incoming
+frontier, and terminal acceptance imply that \(U(C)\) non-empty forces the pruned engine's
+language non-empty; a first submitted version of its composition step was found unsound under
+adversarial audit and replaced. The per-site programme has run over every inventoried
+production prune site --- \textbf{190 certified under the corrected schema, seven insufficient, and six
+failed} (208 documents, including five indexes). Each failure was resolved by an independent
+rescue or by the reopen-and-repair cycle of Section 7.4, so no failed site currently reopens a
+cell; the obligation stays open until the insufficient sites complete and the site-to-cell
+inventory replaces the conservative direct edge.
 
 \textbf{(O7) Symmetry quotient soundness.} Every quotient used is by a group action with a
 representative-selection rule, and no orbit is dropped. \emph{Discharged for the two named
@@ -1440,10 +1497,17 @@ add one. No claim that the recorded refinement levels exhaust the conceivable on
 needed.
 
 The honest summary is that (O1), (O3), (O7) and (O8) are proved with checkers, (O2) is proved
-conditionally, and \textbf{(O4), (O5) and (O6) are the open conformance obligations on which the
-end-to-end certification depends}. They are open in the sense that no artifact discharges
-them; current source-level analysis suggests each is in fact satisfied, and none is known to
-fail.
+conditionally, (O4) is discharged for the named production path by an independent receipt, and
+\textbf{(O5) and (O6) are the open conformance obligations on which the end-to-end certification
+depends}. They are open in the sense that no artifact discharges them in full: for (O5) the
+three tested interface representatives pass but fourteen enumerated scopes are unexamined, and
+for (O6) the per-site programme reached 190 certified sites with seven insufficient and six
+failed. The six failures are the honest part of the record: each was an implementation defect
+that the programme found, and each was resolved by an independent rescue or by the
+reopen-and-repair cycle, so no failed site currently reopens a cell. Current source-level
+analysis suggests both remaining obligations are in fact satisfied; the campaign's own detection
+record --- six silently narrowed universes, all caught, every one in \texttt{ERRATA.md} --- is why they are
+stated as open obligations with closure paths rather than assumed satisfied.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1580,10 +1644,16 @@ growth. It has a one-line explanation.
 Call an object \textbf{saturated} when \(\Delta = 0\), that is when the split tax is saturated,
 \(s = (n-1) l\).
 
-\textbf{Observation 10.1.} Every known minimum is saturated. Computed directly from the witnesses:
-the \(n = 4\) minimum has \((l, s) = (0, 0)\), both realizations of the \(n = 5\) minimum have
-\((0,0)\) and \((1,4)\), and Houston's 872 has \((5, 25)\). In each case \(\Delta = (n-1) l - s = 0\),
-and in each case \(d(n) = \delta\).
+\textbf{Observation 10.1.} Saturated minima exist at \(n = 4, 5, 6\), but \textbf{not every \(n = 6\) minimum is
+saturated}. Computed directly from the witnesses: the \(n = 4\) minimum has \((l, s) = (0, 0)\), both
+realizations of the \(n = 5\) minimum have \((0,0)\) and \((1,4)\), and Houston's 872 has \((5, 25)\). In
+each of those cases \(\Delta = (n-1) l - s = 0\), and in each case \(d(n) = \delta\). The converse fails
+at \(n = 6\): \texttt{witnesses/872\_nonsaturated\_counterexample.txt} is a genuine length-872
+superpermutation, hence a minimum, with \((e, l, s) = (0, 5, 23)\), so \(\Delta = 2\), \(\beta = 0\) and
+\(\kappa = 6\). It is not saturated. The stronger claim that every length-872 word is saturated
+(\texttt{thm:872-saturated}) was asserted and retracted; see \texttt{ERRATA.md} and \texttt{witnesses/README.md}. What
+survives, and all that Theorem 10.2 consumes, is that the saturated branch is \emph{occupied} at
+\(n = 4, 5, 6\).
 
 \textbf{Theorem 10.2 (saturated facet).} Suppose \(F1\) holds at \(n\), that is
 \(\Delta + \delta \ge  (n-3)! - 1\). Then a saturated optimum has \(d(n) = \delta \ge  (n-3)! - 1\).
@@ -1843,13 +1913,13 @@ definition
 \bottomrule\noalign{}
 \endlastfoot
 \(S, P, Q\) & \(S(z) = z1 z3 z4 z5 z6 z2\); \(P = S^{-1}\); \(Q(z) = z1 z2 z4 z5 z6 z3\), of order 4 \\
-break state & the exit vertex \(z\) of a block \\
+break state & the \emph{virtual} state \(z = S^g(u)\) of a block with exposed gap \(g\) and physical exit \(u\); equivalently \(u = T_{g}(z)\), and \(z = u\) exactly when \(g = 0\) (Definition 5.3, MATH §8.19.1) \\
 \(O(z), I(z)\) & out-port \((z4,z5,z6)\), in-port \((z3,z4,z5)\) \\
 physical port & an actual (exit, entry) pair, retaining permutation identity \\
 \(\Lambda(z)\) & boundary loop \(\mathrm{genLoop}(\mathrm{shift} z)\) \\
 \(T_{g}(z)\) & transfer \(S^{-g}(z) = P^g(z)\) of a component with exposed gap \(g\) \\
 \(\mathrm{Mask}_{g}(z)\) & class mask \({\mathrm{rotClass}(S^{-i} z) : 0 \le  i < g}\) \\
-\(A_{g}(z)\) & selected support \(\mathrm{Inc}(\Lambda(z)) \ \mathrm{Mask}_{g}(z)\); \(\|A_{g}(z)\| = 5 - g\) \\
+\(A_{g}(z)\) & selected support \(\mathrm{Inc}(\Lambda(z)) \ \mathrm{Mask}_{g}(z)\); \(\|A_{g}(z)\| = 5 - g\) for \(0 \le  g \le  5\), and the catalogues enumerate \(0 \le  g \le  4\) \\
 interval macro & one-block component realized as \((A_{g}(z), T_{g}(z))\) with \(g = d_{H}\) (Definition 5.5) \\
 exact chain & chronological run of interval macros joined by exact weight-3 connectors, \(I(z') = O(T_{g}(z))\) plus support disjointness \\
 exposed-gap budget & sum of exposed gaps along a chain \\
@@ -1919,8 +1989,18 @@ Its refinement by the block-packet lemma is \(J_{\mathrm{good}} \le  4(\Delta + 
 rather than per \textbf{component}, using that a good component's blocks come from cutting one
 proper boundary cycle at distinct cut states, that cut states from different blocks are
 distinct permutations on a simple path, and that each \(Q\)-orbit has exactly four states. It
-holds at exact equality on Houston with 1,440 labelled sharp witnesses, but no object we own
-exercises the regime where it is strictly stronger, so it is recorded at tier \(L\).
+holds at exact equality on Houston, where \(\mathrm{sum}_{H} t_{H} = 4 = 4(1 + h + \eta)\), and the regime where
+it is strictly stronger than component counting is now exercised. A constructed
+first-occurrence-normal split-component witness with \(h = 0\), \(\eta = 1\) has \textbf{seven good
+components occupying eight blocks} (one component split, \(t_{H} = 2\)) and attains
+\(\mathrm{sum}_{H} t_{H} = 8 = 4(1 + h + \eta)\) --- equality, so the bound is sharp --- with \(8 > 7\), strictly
+beyond anything the old component-counting bound can see. A second implementation enumerates
+the equality shape exhaustively and finds \textbf{1,440 labelled sharp witnesses}, and an independent
+replay of all 2,880 cut/\(q\) cases returns \(0, 720, 720, 0\), totalling the same 1,440. The
+sharpness witness is therefore two-implementation and the lemma is recorded at tier \(V-\mathrm{orch}\)
+(\texttt{lemma:block-packet}). This does not prove the lemma: the general graph implication --- the
+three steps above --- is still one prose argument with one implementation, which is why the row is
+\(V-\mathrm{orch}\) and not \(V-2impl\).
 
 \subsubsection{\texorpdfstring{C.2 \(F2\)}{C.2 F2}}\label{c.2-f2}
 
@@ -1980,6 +2060,7 @@ object & \(\Delta\) & \(\delta\) & \(F1\) & \(F2\) & \\
 \(n=5\) minimal 153, \((1,0)\) & 0 & 1 & 1 vs 1 & 3 vs 3 & equality \\
 \(n=5\) minimal 153, \((0,1)\) & 0 & 1 & 1 vs 1 & 3 vs 3 & equality \\
 Houston 872 & 0 & 5 & 5 vs 5 & 20 vs 20 & equality \\
+nonsaturated 872 & 2 & 5 & 7 vs 5 & 26 vs 20 & slack \\
 our 873 & 0 & 6 & 6 vs 5 & 24 vs 20 & slack \\
 \end{longtable}
 }
@@ -2230,6 +2311,20 @@ the release archive inventory & \texttt{archives/} \\
 the conditional \(a(7) \ge  5896\) bundle and its audit & \texttt{a7/} \\
 \end{longtable}
 }
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Acknowledgements}\label{acknowledgements}
+
+We thank \textbf{Uku Raudvere}, who --- within a day of this release, and on the same day as the
+announcement of his own Lean-formalized lower bound with Zach Hunter {[}HR26{]} --- ran an
+independent adversarial review of the published package and returned a detailed
+eleven-finding report. The review found no counterexample to the headline claim; what it
+found were inconsistencies between the paper, the test suite, and the evidence ledger,
+including a genuine specification defect in the positive-gap break-state convention. The
+repairs it prompted are recorded in \texttt{ERRATA.md} and in the repository history. A preliminary
+claim offered for refutation can receive no better response than a serious attempt at one,
+delivered promptly; we are grateful for it.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 

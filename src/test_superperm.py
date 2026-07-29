@@ -298,7 +298,13 @@ def test_hpv_accounting_on_real_witnesses():
     cases = {4: SMALL_WITNESS[4], 5: None}
     import pathlib
     root = pathlib.Path(__file__).resolve().parent.parent
-    for line in (root / "runs" / "table_n5.txt").read_text().splitlines():
+    table = root / "runs" / "table_n5.txt"
+    if not table.exists():
+        pytest.skip(
+            "runs/table_n5.txt is a frozen solver output not shipped in the bare clone; "
+            "regenerate with `./bin_chaffin 5 40` (see this test's docstring) to enable"
+        )
+    for line in table.read_text().splitlines():
         f = line.split()
         if f and f[0] == "W" and f[2] == "29":
             cases[5] = f[6]
@@ -565,54 +571,77 @@ def test_port_theorem_is_tight_on_houston():
 def test_kappa_formula_with_delta_term():
     """kappa = (n-2)! - (n-2)l + Delta + beta, where Delta = (n-1)l - s.
 
-    NOTE THE GAP THIS TEST CANNOT CLOSE: every witness in this repo is SATURATED
-    (Delta = 0), so it does not discriminate between this formula and the earlier
-    one that omitted +Delta.  An unsaturated witness is needed to make it bite.
-    See MATH.md 8.10 CORRECTION.
+    THE GAP THIS TEST USED TO HAVE, and no longer has: it built its own case list
+    from data/ -- all of it saturated -- and then asserted that no Delta > 0
+    witness exists.  One has been bundled since 2026-07-28
+    (witnesses/872_nonsaturated_counterexample.txt, word sha256 0beb1c3e...,
+    (e,l,s) = (0,5,23), Delta = 2, beta = 0, kappa = 6).  The universe here is now
+    components.load_cases(), which contains it, and the test asserts the opposite
+    of the old claim: a Delta > 0 witness IS present, and the earlier Delta-free
+    formula is WRONG on it (it predicts kappa = 4).  MATH.md 8.10 CORRECTION;
+    ERRATA.md, thm:872-saturated (withdrawn).
+    """
+    import components as C
+    import incidence
+
+    checked, unsaturated = 0, []
+    for name, n, s in C.load_cases():
+        d = incidence.analyse(s, n)
+        delta = (n - 1) * d["l"] - d["s"]
+        assert d["kappa"] == factorial(n - 2) - (n - 2) * d["l"] + delta + d["beta"], name
+        checked += 1
+        if delta:
+            unsaturated.append(name)
+            # the discriminating step: the Delta-free formula fails here
+            assert d["kappa"] != factorial(n - 2) - (n - 2) * d["l"] + d["beta"], name
+    assert checked >= 12, f"expected at least 12 witnesses, saw {checked}"
+    assert unsaturated, ("no Delta>0 witness in load_cases() -- this test has "
+                         "stopped discriminating the +Delta term")
+
+
+def test_reset_theorem_and_transfer_convention_on_all_loaded_witnesses():
+    """The reset bound and the CORRECTED transfer convention, on load_cases().
+
+    SCOPE IS THE NAME: this runs on every case components.load_cases() returns,
+    and asserts below that that universe still contains the object which
+    distinguishes the correct theorem from the obsolete one.
+
+    The RAW bound kappa <= (n-2)(1+eta) holds only for reset-good objects.  It is
+    refuted by witnesses/872_nonsaturated_counterexample.txt, where kappa = 6,
+    eta = 0 and (n-2)(1+eta) = 4.  The unconditional form charges the deficient or
+    cyclic components separately, kappa <= (n-1)h_reset + (n-2)(1+eta) with
+    h_reset <= Delta + beta -- paper App. C.1, MATH.md 8.23.1, ERRATA.md.
+
+    The break state is the VIRTUAL state z = S^g(physical exit), not the exit
+    (MATH.md 8.19.1).  Both distinctions are invisible on saturated witnesses, so
+    the Delta = 2 counterexample is pinned here by exact value.
     """
     import pathlib
 
-    import incidence
-
-    root = pathlib.Path(__file__).resolve().parent.parent
-    cases = [(4, SMALL_WITNESS[4])]
-    for name in ("houston_872_raw.txt", "superperm_n6_873.txt"):
-        f = root / "data" / name
-        if f.exists():
-            cases.append((6, f.read_text().strip()))
-    all_saturated = True
-    for n, s in cases:
-        d = incidence.analyse(s, n)
-        delta = (n - 1) * d["l"] - d["s"]
-        assert d["kappa"] == factorial(n - 2) - (n - 2) * d["l"] + delta + d["beta"]
-        all_saturated &= (delta == 0)
-    assert all_saturated, "a Delta>0 witness now exists -- tighten this test"
-
-
-def test_phase_cell_reset_theorem_on_every_witness():
-    """GPT-Pro's kappa <= (n-2)(1+eta), and the pinned transfer convention.
-
-    MATH.md 8.13.  Four of five witnesses sit exactly on the bound, and the
-    l = 0 consequence reproduces a(4) = 33 and a(5) = 153 rather than
-    overshooting them -- that is the R7 calibration the theorem has to pass.
-    """
     import components as C
 
-    seen, checked = set(), 0
+    seen, checked, unsaturated = set(), 0, 0
     for name, n, s in C.load_cases():
         if name in seen:
             continue
         seen.add(name)
         pth = C.Path(s, n)
         checked += 1
+        h = pth.h_reset()
+        unsaturated += (h > 0)
 
         # per-edge defects are a genuine decomposition of e
         assert sum(pth.defect) == pth.e, name
 
-        # the theorem
-        assert pth.kappa <= (n - 2) * (1 + pth.eta), (name, pth.kappa, pth.eta)
+        # the theorem, unconditionally -- and the raw form exactly where its
+        # reset-good hypothesis is met
+        assert h <= pth.Delta + pth.beta, (name, h, pth.Delta, pth.beta)
+        assert pth.kappa <= (n - 1) * h + (n - 2) * (1 + pth.eta), \
+            (name, pth.kappa, h, pth.eta)
+        if h == 0:
+            assert pth.kappa <= (n - 2) * (1 + pth.eta), (name, pth.kappa, pth.eta)
 
-        # the pinned convention: entry = tau2(exit) on every block
+        # the pinned convention: entry = tau2(z) on the VIRTUAL break state
         assert pth.one_face() == [], (name, pth.one_face())
 
         # eta splits into conn/int/rev exactly
@@ -620,16 +649,39 @@ def test_phase_cell_reset_theorem_on_every_witness():
 
         # transfers are powers of P except at genuine fresh resets, and where a
         # power fits it is exactly P^{Delta_H}
-        tr = pth.transfers()
-        for t in tr:
+        for t in pth.transfers():
             if t["d"] is not None:
                 assert t["d"] == t["Delta_H"], (name, t)
 
-        # phase cells are bounded by 1 + eta
-        cells = {pth.phase_cell(b["exit"]) for b in pth.blocks}
-        assert len(cells) <= 1 + pth.eta, (name, len(cells), pth.eta)
+        # phase cells: the first, plus one per eta charge, plus one per reset
+        # component -- the same charging as App. C.1
+        cells = {pth.phase_cell(pth.virtual_break_state(r))
+                 for r in pth.component_runs}
+        assert len(cells) <= 1 + pth.eta + h, (name, len(cells), pth.eta, h)
 
-    assert checked >= 4, f"expected at least 4 witnesses, saw {checked}"
+    assert checked >= 12, f"expected at least 12 witnesses, saw {checked}"
+    assert unsaturated >= 1, ("the Delta>0 witness is missing from load_cases(); "
+                              "this test is then a saturated-sector check only")
+
+    # Mandatory positive-gap regression fixture, pinned to exact values.
+    root = pathlib.Path(__file__).resolve().parent.parent
+    f = root / "witnesses" / "872_nonsaturated_counterexample.txt"
+    p = C.Path(f.read_text().strip(), 6)
+    assert (p.e, p.l, p.s, p.Delta, p.beta, p.kappa, p.eta) == (0, 5, 23, 2, 0, 6, 0)
+    assert p.h_reset() == 1
+    assert p.kappa == 6 > 4 == (6 - 2) * (1 + p.eta)       # the raw bound really fails
+    assert p.kappa <= 5 * p.h_reset() + 4 * (p.eta + 1) == 9
+    run = next(r for r in p.component_runs if p.cinfo[r["comp"]]["Delta"] == 2)
+    assert run["entry"] == (4, 1, 2, 3, 5, 6)              # 412356
+    assert run["exit"] == (6, 2, 3, 5, 4, 1)               # 623541, the PHYSICAL exit
+    z = p.virtual_break_state(run)
+    assert z == (6, 5, 4, 1, 2, 3)                         # 654123 = S^2(exit)
+    assert C.P(C.P(z)) == run["exit"]                      # physical exit = P^2(z)
+    assert C.P(C.P(run["exit"])) == (6, 4, 1, 2, 3, 5)     # 641235: the discarded state
+    assert C.tau2(z) == run["entry"]
+    assert {"".join(map(str, t)) for t in p.cinfo[run["comp"]]["classes"]} == \
+        {"123546", "123564", "162354"}                     # = A_2(654123)
+    assert [t["d"] for t in p.transfers()] == [0, 0, 0, 2, 0]
 
 
 def test_reset_theorem_reproduces_a4_and_a5_exactly():

@@ -29,7 +29,7 @@ Use this index, not the numbers.
 | 8.9.2 | model note: improper edges are legal here | [V] |
 | 8.11 | incidence decomposition `e = beta + eta` | [V] |
 | 8.12 | port theorem `Q^4 = 1` | **[SKETCH]** — gap (G1) |
-| 8.13 | **phase-cell reset theorem** `kappa <= (n-2)(1+eta)`; the transfer convention pinned; the 873's `eta = 6` split | [V] on all witnesses; the theorem itself is GPT-Pro's, its `l >= 1` extension is [?] |
+| 8.13 | **phase-cell reset theorem** `kappa <= (n-2)(1+eta)` — raw form, valid only when every component is full (`h_reset = 0`); the general form charges reset components: `kappa <= (n-1) h_reset + (n-2)(1+eta)` (§8.23.1); transfer convention pinned in the *virtual*-state dictionary of §8.19.1 | [V] on all witnesses including the nonsaturated 872 (raw form fails there, 6 > 4, exactly as the general form predicts); the theorem itself is GPT-Pro's, its `l >= 1` extension is [?] |
 | 8.35 | **four exact `(1,3)` closures** at `s=7,6,5,8`: all 21,698 residuals exhausted, zero four-port completions, fresh provider cross-checks and live independent replay; concurrent Pro rebase plus this sweep gives **185 dead / 24 open**; family-generic closure and deterministic sharding delivered with an explicit conditional-stream trust boundary | [V-orch] computation, [L] canonical reduction |
 | 8.34 | **`L`-tier audit**: fourteen items reduce to exactly two standing lemmas, `pro-L3` and the general reset inequality; missing dependency edge repaired; Pro's `Delta=6,j=1` closure gives `29 -> 28` | [V / L] |
 | 8.33 | frontier reductions `38 -> 36 -> 32 -> 31 -> 29`; separator producer and capacity sweep; the one-component diagonal programme reaches its boundary | [V-2impl / L] |
@@ -2684,10 +2684,12 @@ improper edge `u -> shift^2(u)` requires `shift(u)` to be old.
 
 **Lemma 2.** In that normal form, a same-block improper skip forces `beta_H >= 1`.
 **Corollary.** A one-block tree component is skip-free.
-**Lemma 3.** A one-block skip-free component has exactly one deficient loop, whose selected
-generators form a single cyclic `h`-interval, and its transfer is exactly `P^q` — established
-from bijectivity of `sigma` on the component's selected incidences, with no leaf-by-leaf case
-analysis.
+**Lemma 3.** A one-block skip-free component has at most one deficient loop — exactly one iff
+`Delta_H > 0`, and none when `Delta_H = 0` (then every loop is full) — whose selected
+generators, when present, form a single cyclic `h`-interval, and its transfer is exactly
+`P^q` — established from bijectivity of `sigma` on the component's selected incidences, with
+no leaf-by-leaf case analysis. (Wording aligned with `lemma:pro-L3`; the earlier "exactly one"
+phrasing was refuted by every full component of Houston's 872.)
 
 > **Every clean component is an interval-gap macro `(A_q(z), P^q z)` at arbitrary local surplus.**
 

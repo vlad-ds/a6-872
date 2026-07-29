@@ -64,8 +64,12 @@ kills consume packed-catalogue records — including, conservatively, classes wh
 not be proved — and it is what holds fourteen of them at effective `L`. The closure path is a
 scoped containment check per interface family, seeded from the 2,110 differing-phase fibres: for
 every collided fibre, either the consumer provably reads only packed fields, or the fibre is
-re-expanded and all raw members shown to continue identically. Those finite tests are the next
-scheduled computation.
+re-expanded and all raw members shown to continue identically. The first tranche of those tests
+has run: the tested consumer families (including the `mode_ok` family, probed with legal
+zero-gap suffixes across the 2,110 differing-phase fibres) produced no consumer-visible
+acceptance split (`audits/continuation_phase_fibres_20260728/`). That is evidence for the
+tested families only; the fourteen consumer scopes listed in that audit's README remain
+unexamined and are the next scheduled computation.
 
 **O6 — prune monotonicity.** Every implementation prune needs its own soundness proof, and this
 is deliberately not absorbed into the completeness theorem. The correct obligation is now stated

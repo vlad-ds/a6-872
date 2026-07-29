@@ -383,19 +383,52 @@ class Path:
             x = Q(x)
         return frozenset(out)
 
-    # ---- transfers, in the calibrated convention ------------------------- #
-    # The break state of a block is its EXIT vertex z.  Verified on every e=0
-    # witness we hold (n=4, n=5 (0,1), Houston 872):
-    #     within a block   entry = tau2(exit)
-    #     between blocks   exit_{i+1} = Q(exit_i)        i.e. T = I when full
-    # Pro's general relation is z_{i+1} = Q(T_i z_i), so T_i z_i = Qinv(z_{i+1}).
+    # ---- virtual break state, h_reset ------------------------------------ #
+    def virtual_break_state(self, run):
+        """z = S^g(physical exit), g = d_H.  MATH.md 8.19.1, identity L1.
+
+        The break state is NOT the physical exit when the block is truncated by a
+        gap: the physical exit is P^g(z) = T_g(z), and z = S^g(exit) recovers it.
+        At g = 0 the two coincide, which is why every Delta_H = 0 witness agreed
+        with the old convention and 0 of 36,659 positive-gap components did.
+
+        SCOPE: g is taken to be the component's total deficiency, which is the
+        exposed gap only for a component realized as ONE terminal contiguous
+        gapped block (r_H = t_H = 1).  Every witness in load_cases() satisfies
+        that.  A split or closed deficient block (MATH.md 8.19.3) needs a
+        per-block gap instead, so refuse rather than guess.
+        """
+        c = run["comp"]
+        g = self.cinfo[c]["Delta"]
+        if g and (self.r_H.get(c, 1) != 1 or self.t_H.get(c, 1) != 1):
+            raise AssertionError(
+                ("deficient component is not a single terminal block, so its "
+                 "exposed gap is not d_H -- supply a per-block gap",
+                 c, g, self.r_H.get(c), self.t_H.get(c)))
+        x = run["exit"]
+        for _ in range(g):
+            x = A(x)                            # A = S:  z1 z3 z4 z5 z6 z2
+        return x
+
+    def h_reset(self):
+        """Components that are deficient or cyclic -- the reset-bound charge."""
+        return sum(1 for d in self.cinfo.values()
+                   if d["Delta"] > 0 or d["beta"] > 0)
+
+    # ---- transfers, in the CORRECTED convention -------------------------- #
+    # The break state of a block with exposed gap g is the VIRTUAL state
+    # z = S^g(physical exit); the physical exit is P^g(z) = T_g(z).  Verified
+    # over all 720 states and g = 0..4 (3,600 cases each, 0 failures) and on
+    # 3,420 transitions of 36,659 positive-gap components -- MATH.md 8.19.1-2.
+    #     within a block   entry = tau2(z)
+    #     between blocks   z_{i+1} = Q(T_i z_i),  so T_i z_i = Qinv(z_{i+1})
     def transfers(self):
         """Per component-run transition: d with T=P^d, or None if no power fits."""
         out = []
         B = self.component_runs
         for i, (b1, b2) in enumerate(zip(B, B[1:])):
-            target = Qinv(b2["exit"])
-            d, x, found = 0, b1["exit"], None
+            target = Qinv(self.virtual_break_state(b2))
+            d, x, found = 0, self.virtual_break_state(b1), None
             for d in range(self.n):            # P has order dividing n-1 here
                 if x == target:
                     found = d
@@ -404,15 +437,17 @@ class Path:
             out.append(dict(i=i, frm=b1["comp"], to=b2["comp"],
                             Delta_H=self.cinfo[b1["comp"]]["Delta"],
                             beta_H=self.cinfo[b1["comp"]]["beta"],
+                            virtual_break_state=self.virtual_break_state(b1),
+                            physical_exit=b1["exit"],
                             d=found))
         return out
 
     def one_face(self):
-        """entry = tau2(exit) per component run -- the one-face test."""
+        """entry = tau2(z), z the VIRTUAL break state -- the one-face test."""
         return [
             run["comp"]
             for run in self.component_runs
-            if tau2(run["exit"]) != run["entry"]
+            if tau2(self.virtual_break_state(run)) != run["entry"]
         ]
 
     # ---- report ---------------------------------------------------------- #
@@ -445,7 +480,7 @@ class Path:
         # transfers, in the calibrated convention
         tr = self.transfers()
         bad = self.one_face()
-        print(f"  component-run one-face test (entry = tau2(exit)): "
+        print(f"  component-run one-face test (entry = tau2(z), z virtual): "
               f"{len(self.component_runs) - len(bad)}/{len(self.component_runs)} runs pass"
               + (f"  failures in components {sorted(set(bad))}" if bad else ""))
         dcount: dict = {}
@@ -464,22 +499,30 @@ class Path:
         # diagnostic, not a count of the paper's maximal weight-2 blocks.
         seen_cells = set()
         for run in self.component_runs:
-            seen_cells.add(self.phase_cell(run["exit"]))
+            seen_cells.add(self.phase_cell(self.virtual_break_state(run)))
+        _h = self.h_reset()
+        _cellcap = 1 + self.eta + _h
         print(f"  distinct phase cells encountered: {len(seen_cells)}   "
-              f"(Pro's bound: <= 1 + eta = {1 + self.eta})   "
-              f"{'OK' if len(seen_cells) <= 1 + self.eta else '*** VIOLATED ***'}")
+              f"(bound: <= 1 + eta + h_reset = {_cellcap}, h_reset = {_h})   "
+              f"{'OK' if len(seen_cells) <= _cellcap else '*** VIOLATED ***'}")
         # Computed outside the f-string: a nested same-quote f-string needs
         # PEP 701 (Python 3.12+), and this file must run on the oldest Python a
-        # reviewer is likely to have.
-        _cap = (self.n - 2) * (1 + self.eta)
+        # reviewer is likely to have.  The RAW bound (n-2)(1+eta) holds only for
+        # reset-good objects (h_reset = 0); the unconditional form charges the
+        # deficient or cyclic components separately -- paper App. C.1, MATH.md
+        # 8.23.1, ERRATA.md (thm:872-saturated, withdrawn).
+        _cap = (self.n - 1) * _h + (self.n - 2) * (1 + self.eta)
         if self.kappa > _cap:
             _verdict = "*** VIOLATED ***"
         elif self.kappa == _cap:
             _verdict = "OK (TIGHT)"
         else:
             _verdict = "OK"
-        print(f"  kappa <= (n-2)(1+eta) = {_cap}: "
-              f"kappa = {self.kappa}  {_verdict}")
+        print(f"  kappa <= (n-1)h_reset + (n-2)(1+eta) = {_cap}: "
+              f"kappa = {self.kappa}  {_verdict}"
+              + ("" if _h == 0 else
+                 f"   [raw (n-2)(1+eta) = {(self.n - 2) * (1 + self.eta)} does NOT "
+                 f"apply: h_reset = {_h}]"))
         prof = {}
         for i, d in self.cinfo.items():
             key = (d["Delta"], d["beta"], self.t_H.get(i, 0), len(d["loops"]))
@@ -557,6 +600,20 @@ def load_cases():
         f = root / "data" / fn
         if f.exists():
             cases.append((nm, 6, f.read_text().strip()))
+    # The ONLY witness we hold with Delta > 0 (word sha256 0beb1c3e...; see
+    # witnesses/README.md and ERRATA.md, thm:872-saturated).  Every case above is
+    # saturated, so WITHOUT it this universe cannot discriminate the +Delta term
+    # in kappa, the raw reset bound from its generalization, or the virtual break
+    # state from the physical exit -- the three places where the saturated sector
+    # and the general theorem disagree.  Omitting it is precisely the
+    # silently-narrowed-universe failure mode this campaign was burned by.
+    f = root / "witnesses" / "872_nonsaturated_counterexample.txt"
+    if f.exists():
+        cases.append(("n=6 nonsaturated 872 [Delta=2]", 6, f.read_text().strip()))
+    else:
+        print(f"WARNING: {f} absent -- load_cases() is returning a universe with "
+              "NO Delta>0 witness; any check over it is a saturated-sector check "
+              "only and proves less than it claims.", file=sys.stderr)
     return cases
 
 

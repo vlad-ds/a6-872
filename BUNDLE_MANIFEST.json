@@ -39,18 +39,18 @@
    "sha256": "5aee70caa3329cbdd480ecd2b61b107056060a38366dd34d926043db31feb018"
   },
   {
-   "bytes": 4812,
-   "mode": "0700",
+   "bytes": 8395,
+   "mode": "0755",
    "path": "ERRATA.md",
    "role": "retractions",
-   "sha256": "e567f2fcabae567fddbf708e6eedc58b52cc9ed4d08f8230ec86ca8354eb5990"
+   "sha256": "674c1fc7c6dbaae9b6de95f51f5541a68fafde3048aa6721642c764f4b6b63ab"
   },
   {
-   "bytes": 15291,
+   "bytes": 15675,
    "mode": "0700",
    "path": "GAPS.md",
    "role": "known-gaps",
-   "sha256": "db8161b83edcd8988c891451072ef150a762d5cb2ff4c78eeeca922dab99cf30"
+   "sha256": "33a24095861a13339909f87f4e14fc3cf73638a091674d0bf1960177ff36bc7a"
   },
   {
    "bytes": 1087,
@@ -2615,11 +2615,11 @@
    "sha256": "a508dbc423f21452afeb74f215b4620b4030366a5a5a30ddc99754add1f12883"
   },
   {
-   "bytes": 124005,
-   "mode": "0700",
+   "bytes": 123997,
+   "mode": "0755",
    "path": "ledger/cells.json",
    "role": "evidence-ledger",
-   "sha256": "ef923f962b70534e3e59836502779582898969e863ebbde136d0964c7a7afef4"
+   "sha256": "83a70b9a189ef218aa66339626e49c964c0b5d33e5bdaa1317ae52340e5c7e8e"
   },
   {
    "bytes": 233331,
@@ -2636,11 +2636,11 @@
    "sha256": "c036c3126ddc282576f5361cdfa4d63b3aff523f1f3f3451fbaefdf5e417e6e2"
   },
   {
-   "bytes": 322815,
-   "mode": "0700",
+   "bytes": 323329,
+   "mode": "0755",
    "path": "math/MATH.md",
    "role": "derivation-record",
-   "sha256": "2cb1cc5fcf2bfa156cca7d937bb774e96947f0f06d93b2f6e7e145e142ebe245"
+   "sha256": "34d8f052df3ea05d21f0c3db0bff83ebb378489ed9db97fca484f0818571aa0f"
   },
   {
    "bytes": 4829,
@@ -2657,25 +2657,25 @@
    "sha256": "80d215bc7c6a8410024bfe5da614818dbdc26f7e60619934079c9d7f595a1399"
   },
   {
-   "bytes": 112896,
-   "mode": "0700",
+   "bytes": 121357,
+   "mode": "0755",
    "path": "paper/a6_872.md",
    "role": "manuscript",
-   "sha256": "2a3ad03119ac753801012b3b05c5b3a9157e9ca7548552b0e5c7e6a507873e22"
+   "sha256": "d3db329a4a7725010280df98348481fe29ea84a64d4dd7b8feb5fdcfb1751bb9"
   },
   {
-   "bytes": 258986,
-   "mode": "0700",
+   "bytes": 271126,
+   "mode": "0755",
    "path": "paper/a6_872.pdf",
    "role": "manuscript",
-   "sha256": "37ed44aea4cf638a3c1de6dcb4c869917282b6209c4307f2082c69ca0543d75d"
+   "sha256": "ede74db3954fe99eaaab0b86c029ab9a2eabf510c473bdbddd8bba24c18c88c3"
   },
   {
-   "bytes": 138728,
-   "mode": "0700",
+   "bytes": 147764,
+   "mode": "0755",
    "path": "paper/a6_872.tex",
    "role": "manuscript",
-   "sha256": "68bf311c2d0f67c74ba707a970f4d585899fa25544021ed0c94f80152800a59e"
+   "sha256": "e6b63c2bca901a2d45012a818e50ee1dbb8783e1b3e46120efdd2469d67c1368"
   },
   {
    "bytes": 12869,
@@ -2713,11 +2713,11 @@
    "sha256": "1a90b935b4c25fbacbbbc5e947968b29381b865d593d5c2496b67daaa0b4489a"
   },
   {
-   "bytes": 24830,
-   "mode": "0700",
+   "bytes": 28263,
+   "mode": "0755",
    "path": "src/components.py",
    "role": "primitive",
-   "sha256": "f0bcc608443322ff84b18814ff76f1922e66b62ae74f58f3cf9a12bf615c16f5"
+   "sha256": "ac714115bce4b21ea787f48de6e7c513bd817d27858d724af1e708ab408783be"
   },
   {
    "bytes": 18862,
@@ -2748,11 +2748,11 @@
    "sha256": "ee57ea1133081f24d8e49853eb446088e83c333939074618d183087178b07c16"
   },
   {
-   "bytes": 18535,
-   "mode": "0700",
+   "bytes": 22149,
+   "mode": "0755",
    "path": "src/ledger.py",
    "role": "primitive",
-   "sha256": "5bee22e433437d087f86936017abaaf9b9a7769d87d8defa1c4744a11dbb32af"
+   "sha256": "7404d0d0eaedf64c548a5fb401c1dba4e55b992a1ee9d01bb6e1566cd313c526"
   },
   {
    "bytes": 3305,
@@ -2797,11 +2797,11 @@
    "sha256": "c6dd10f2bc0cb0d9ea285c5050a87831da2fe3c12a48c1aef08e2b50408c8922"
   },
   {
-   "bytes": 42447,
-   "mode": "0700",
+   "bytes": 45801,
+   "mode": "0755",
    "path": "src/test_superperm.py",
    "role": "primitive",
-   "sha256": "6f58a201cdab1b58b16f88abca7bafea396d3144a5b4eac46de0cefae46fc3cc"
+   "sha256": "c24099f7ee3def39765d57fca0797edf49eba86725e39d117d7b14f698f34e0a"
   },
   {
    "bytes": 4694,
@@ -3128,5 +3128,5 @@
  ],
  "note": "Bit-exact inventory of the payload. The manifest is the one file not listed in itself. Bulk artifacts that do not ship in git are in archives/BULK_MANIFEST.json instead.",
  "schema": "a6-872-bundle-manifest-v1",
- "total_bytes": 7550213
+ "total_bytes": 7594724
 }
